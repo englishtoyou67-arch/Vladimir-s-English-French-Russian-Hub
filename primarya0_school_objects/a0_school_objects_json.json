@@ -1,0 +1,156 @@
+{
+  "meta": {
+    "title": "Time for School!",
+    "lang": "en-GB",
+    "defaultRateSlow": 0.78,
+    "defaultRateNormal": 0.95
+  },
+  "stages": {
+    "desk": {
+      "title": "Discovery Desk",
+      "en_prompt": "Tap a picture and listen! What's this?",
+      "ru_hint": "Нажимай на картинки и слушай. Повторяй фразы вслух! Затем переключись на игру «Phonics Detective»."
+    },
+    "phonics": {
+      "title": "Phonics Detective",
+      "en_prompt": "Listen to the first sound! Tap the matching picture.",
+      "ru_hint": "Послушай первый звук слова. Для звука /p/ поднеси ладонь ко рту и почувствуй лёгкий ветерок!"
+    },
+    "pack": {
+      "title": "Pack the Schoolbag",
+      "en_prompt": "Time for school! Listen and tap the right items for your bag.",
+      "ru_hint": "Слушай задание (число + цвет + предмет) и нажимай на нужную карточку, чтобы сложить вещи в рюкзак."
+    },
+    "chant": {
+      "title": "Rhythm Chant",
+      "en_prompt": "Listen, clap, and chant together!",
+      "ru_hint": "Нажми «Play All», чтобы прослушать всю ритмическую считалку, или нажимай на отдельные строчки и повторяй движения."
+    },
+    "story": {
+      "title": "Where is My Rubber?",
+      "en_prompt": "Read and tap the pictures in the story!",
+      "ru_hint": "Слушай мини-историю и нажимай на предметы на картинке. На 3-й странице найди спрятавшийся розовый ластик!"
+    }
+  },
+  "deskItems": [
+    { "id": "pen", "word": "pen", "phrase": "What's this? It's a pen.", "color": "#2563EB", "group": "object" },
+    { "id": "pencil", "word": "pencil", "phrase": "What's this? It's a pencil.", "color": "#F59E0B", "group": "object" },
+    { "id": "ruler", "word": "ruler", "phrase": "What's this? It's a ruler.", "color": "#10B981", "group": "object" },
+    { "id": "schoolbag", "word": "schoolbag", "phrase": "What's this? It's a schoolbag.", "color": "#F97316", "group": "object" },
+    { "id": "book", "word": "book", "phrase": "What's this? It's a book.", "color": "#EF4444", "group": "object" },
+    { "id": "pencil_case", "word": "pencil case", "phrase": "What's this? It's a pencil case.", "color": "#8B5CF6", "group": "object" },
+    { "id": "rubber", "word": "rubber", "phrase": "What's this? It's a rubber.", "color": "#EC4899", "group": "object" },
+    { "id": "orange", "word": "orange", "phrase": "Orange!", "color": "#F97316", "group": "color" },
+    { "id": "green", "word": "green", "phrase": "Green!", "color": "#10B981", "group": "color" },
+    { "id": "red", "word": "red", "phrase": "Red!", "color": "#EF4444", "group": "color" },
+    { "id": "blue", "word": "blue", "phrase": "Blue!", "color": "#2563EB", "group": "color" },
+    { "id": "pink", "word": "pink", "phrase": "Pink!", "color": "#EC4899", "group": "color" },
+    { "id": "one", "word": "one", "phrase": "One!", "count": 1, "group": "number" },
+    { "id": "two", "word": "two", "phrase": "Two!", "count": 2, "group": "number" },
+    { "id": "three", "word": "three", "phrase": "Three!", "count": 3, "group": "number" },
+    { "id": "four", "word": "four", "phrase": "Four!", "count": 4, "group": "number" }
+  ],
+  "phonicsChallenges": [
+    {
+      "sound": "/p/",
+      "cue": "Listen! P-pen, P-pencil, P-pink! Feel the puff of air! Tap another picture that starts with /p/.",
+      "ru_tip": "Звук /p/ произносится с лёгким выдохом (как ветерок на ладони): pen, pencil, pink. Найди ещё одно слово на /p/!",
+      "answer": "pencil_case",
+      "options": ["pencil_case", "book", "ruler"]
+    },
+    {
+      "sound": "/r/",
+      "cue": "Listen! R-red, R-ruler! Tap another picture that starts with /r/.",
+      "ru_tip": "Послушай мягкий английский звук /r/: red, ruler. Какое ещё слово начинается на /r/?",
+      "answer": "rubber",
+      "options": ["pen", "rubber", "schoolbag"]
+    },
+    {
+      "sound": "/b/",
+      "cue": "Listen! B-blue! Tap the picture that starts with /b/.",
+      "ru_tip": "Послушай звук /b/: blue. Найди предмет, который тоже начинается на /b/!",
+      "answer": "book",
+      "options": ["book", "pencil", "rubber"]
+    }
+  ],
+  "packQuests": [
+    {
+      "prompt": "Time for school! Find one orange schoolbag.",
+      "targetId": "q1",
+      "choices": [
+        { "id": "q1", "item": "schoolbag", "color": "#F97316", "count": 1, "label": "one orange schoolbag" },
+        { "id": "q1_b", "item": "schoolbag", "color": "#2563EB", "count": 1, "label": "one blue schoolbag" },
+        { "id": "q1_c", "item": "book", "color": "#F97316", "count": 1, "label": "one orange book" }
+      ]
+    },
+    {
+      "prompt": "Find two blue pens.",
+      "targetId": "q2",
+      "choices": [
+        { "id": "q2_a", "item": "pen", "color": "#EF4444", "count": 2, "label": "two red pens" },
+        { "id": "q2", "item": "pen", "color": "#2563EB", "count": 2, "label": "two blue pens" },
+        { "id": "q2_c", "item": "pen", "color": "#2563EB", "count": 1, "label": "one blue pen" }
+      ]
+    },
+    {
+      "prompt": "Find three green books.",
+      "targetId": "q3",
+      "choices": [
+        { "id": "q3", "item": "book", "color": "#10B981", "count": 3, "label": "three green books" },
+        { "id": "q3_b", "item": "book", "color": "#10B981", "count": 2, "label": "two green books" },
+        { "id": "q3_c", "item": "ruler", "color": "#10B981", "count": 3, "label": "three green rulers" }
+      ]
+    },
+    {
+      "prompt": "Find four red pencils.",
+      "targetId": "q4",
+      "choices": [
+        { "id": "q4_a", "item": "pencil", "color": "#EF4444", "count": 3, "label": "three red pencils" },
+        { "id": "q4_b", "item": "pencil", "color": "#EC4899", "count": 4, "label": "four pink pencils" },
+        { "id": "q4", "item": "pencil", "color": "#EF4444", "count": 4, "label": "four red pencils" }
+      ]
+    },
+    {
+      "prompt": "Find one pink rubber.",
+      "targetId": "q5",
+      "choices": [
+        { "id": "q5_a", "item": "rubber", "color": "#2563EB", "count": 1, "label": "one blue rubber" },
+        { "id": "q5", "item": "rubber", "color": "#EC4899", "count": 1, "label": "one pink rubber" },
+        { "id": "q5_c", "item": "pencil_case", "color": "#EC4899", "count": 1, "label": "one pink pencil case" }
+      ]
+    }
+  ],
+  "chant": [
+    { "icon": "👏", "text": "One, two, three, four — Time for school!", "action": "Clap 4 times" },
+    { "icon": "👉", "text": "What's this? What's this? It's a blue pen!", "action": "Point to a pen" },
+    { "icon": "📏", "text": "What's this? What's this? It's a green ruler!", "action": "Stretch arms wide" },
+    { "icon": "🎒", "text": "What's this? What's this? It's an orange schoolbag!", "action": "Put on your bag" },
+    { "icon": "👀", "text": "Look again! Look again! It's a pink rubber!", "action": "Make binoculars with hands" }
+  ],
+  "storyPages": [
+    {
+      "page": 1,
+      "text": "Time for school! Look! It's an orange schoolbag.",
+      "scene": "bag_intro",
+      "interactive": "Tap the schoolbag to hear it!"
+    },
+    {
+      "page": 2,
+      "text": "What's this? One red book, two blue pens, three green pencils, and a ruler!",
+      "scene": "desk_items",
+      "interactive": "Tap each item on the desk!"
+    },
+    {
+      "page": 3,
+      "text": "Oh no! Where is my pink rubber? Look again!",
+      "scene": "hide_and_seek",
+      "interactive": "Find and tap the hidden pink rubber!"
+    },
+    {
+      "page": 4,
+      "text": "Aha! It's a pink rubber! One, two, three, four — Time for school!",
+      "scene": "celebration",
+      "interactive": "You did it! Now pick up one real thing on your desk and say: It's a...!"
+    }
+  ]
+}
