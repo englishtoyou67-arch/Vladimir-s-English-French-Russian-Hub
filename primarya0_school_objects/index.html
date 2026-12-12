@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Time for School! — Kids English Lab</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="a0_school_objects_css.css" />
 </head>
 <body>
 
@@ -428,7 +428,7 @@
       document.getElementById('ru-modal').classList.remove('open');
     });
 
-    fetch('lesson.json')
+    fetch('a0_school_objects_json.json')
       .then(r => r.json())
       .then(json => {
         DATA = json;
