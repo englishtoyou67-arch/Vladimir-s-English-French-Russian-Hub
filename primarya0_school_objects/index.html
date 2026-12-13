@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Time for School! — Kids English Lab</title>
+  <link rel="stylesheet" href="a0_school_objects_css.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand" id="brand-title"></div>
+    <div class="score-pill" id="score-pill" title="Star Score">
+      <span class="ui-ico" id="score-star-ico"></span>
+      <span id="star-score">0</span> / <span id="star-max">21</span>
+    </div>
+    <div class="controls">
+      <button class="pill-btn active" id="btn-speed"></button>
+      <button class="pill-btn active" id="btn-mode"></button>
+      <button class="pill-btn ru-btn" id="btn-ru">? Подсказка</button>
+    </div>
+  </header>
+
+  <nav class="stage-nav">
+    <button class="nav-tab active" data-stage="desk">1. Discovery Desk</button>
+    <button class="nav-tab" data-stage="pack">2. Pack the Bag</button>
+    <button class="nav-tab" data-stage="chant">3. Rhythm Chant</button>
+    <button class="nav-tab" data-stage="story">4. Story Book</button>
+    <button class="nav-tab prize-tab" data-stage="prize" id="tab-prize"></button>
+  </nav>
+
+  <main class="container" id="app">
+    <p style="text-align:center;font-weight:800;">Loading lesson...</p>
+  </main>
+
+  <div class="feedback-toast" id="toast"></div>
+  <div id="fx-layer"></div>
+
+  <!-- Big Enlarged Card Zoom Modal -->
+  <div class="modal-backdrop" id="zoom-modal">
+    <div class="zoom-card">
+      <div class="box-num" id="zoom-num">1</div>
+      <div class="zoom-visual" id="zoom-visual"></div>
+      <p class="zoom-word" id="zoom-word"></p>
+      <div class="zoom-actions" id="zoom-actions"></div>
+    </div>
+  </div>
+
+  <!-- Optional Russian Parent/Help Modal -->
+  <div class="modal-backdrop" id="ru-modal">
+    <div class="modal-box">
+      <h3 style="display:flex;align-items:center;gap:8px;">
+        <span class="ui-ico" id="ru-bulb-ico"></span>
+        <span>Подсказка для родителей / ученика</span>
+      </h3>
+      <p id="ru-hint-text" style="line-height:1.5;font-size:1.05rem;"></p>
+      <button class="action-btn secondary" id="close-ru" style="width:100%;margin-top:10px;">Понятно!</button>
+    </div>
+  </div>
+
+  <script>
+    let DATA = null;
+    let currentStage = 'desk';
+    let deskMode = 'explore';
+    let slowMode = true;
+    let wordsVisible = true;
+    let phonicsIndex = 0;
+    let packIndex = 0;
+    let packedItems = [];
+    let storyPage = 0;
+    let storyChoicesOpen = false;
+    let studentName = '';
+    let preferredVoice = null;
+
+    const earnedSet = new Set();
+    let chantPlaying = false;
+    let chantCursor = 0;
+
+    // 7 Slots inside the Open Schoolbag SVG
+    const BAG_SLOTS = [
+      { left: 26, top: 41 },
+      { left: 42, top: 39 },
+      { left: 58, top: 39 },
+      { left: 74, top: 41 },
+      { left: 32, top: 65 },
+      { left: 50, top: 66 },
+      { left: 68, top: 65 }
+    ];
+
+    // --- 0. Custom UI SVG Library (Zero Emojis Anywhere) ---
+    function getUISVG(name, size = 20) {
+      const icons = {
+        bag: `<path d="M9 7 C9 3.5 15 3.5 15 7" fill="none" stroke="#EA580C" stroke-width="2.4"/><rect x="5" y="7" width="14" height="14" rx="4" fill="#F97316"/><rect x="7.5" y="13" width="9" height="6" rx="2" fill="#FED7AA"/><rect x="10.5" y="12" width="3" height="2" rx="1" fill="#92400E"/>`,
+        star: `<polygon points="12,2 15,8.5 22,9.3 17,14 18.3,21 12,17.6 5.7,21 7,14 2,9.3 9,8.5" fill="#FACC15" stroke="#D97706" stroke-width="1.5" stroke-linejoin="round"/>`,
+        turtle: `<ellipse cx="12" cy="14" rx="7" ry="5" fill="#16A34A"/><path d="M5 14 H19" stroke="#14532D" stroke-width="2"/><circle cx="20" cy="13" r="2.5" fill="#4ADE80"/><rect x="7" y="18" width="2.5" height="3" rx="1" fill="#4ADE80"/><rect x="14.5" y="18" width="2.5" height="3" rx="1" fill="#4ADE80"/>`,
+        hare: `<ellipse cx="10" cy="6" rx="1.6" ry="4.5" fill="#F97316"/><ellipse cx="14" cy="6" rx="1.6" ry="4.5" fill="#F97316"/><circle cx="12" cy="14" r="5.5" fill="#FB923C"/><circle cx="10.2" cy="13" r="1" fill="#1E293B"/><circle cx="13.8" cy="13" r="1" fill="#1E293B"/><circle cx="12" cy="15.5" r="1.2" fill="#EC4899"/>`,
+        abc: `<rect x="2" y="3" width="20" height="18" rx="4" fill="#2563EB"/><text x="12" y="15.5" text-anchor="middle" font-size="9.5" font-weight="900" fill="#FFFFFF" font-family="sans-serif">ABC</text>`,
+        picture: `<rect x="2" y="3" width="20" height="18" rx="4" fill="#10B981"/><circle cx="8" cy="9" r="2" fill="#FACC15"/><polygon points="4,19 10,12 14,16 17,13 20,19" fill="#ECFDF5"/>`,
+        ear: `<path d="M9 6 C14 4 18 8 17 13 C16 17 13 18 12 20 C11 21 9 20 9 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M11 10 C13 9 14 11 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
+        speaker: `<polygon points="3,9 8,9 14,4 14,20 8,15 3,15" fill="currentColor"/><path d="M17 8 C19 10 19 14 17 16 M19.5 5.5 C22.5 9 22.5 15 19.5 18.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`,
+        bulb: `<path d="M9 18 H15 M10 21 H14 M12 3 C8 3 5 6 5 10 C5 12.6 6.5 14.5 8 16 H16 C17.5 14.5 19 12.6 19 10 C19 6 16 3 12 3 Z" fill="#FACC15" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round"/>`,
+        check: `<circle cx="12" cy="12" r="10" fill="#FFFFFF" opacity="0.25"/><polyline points="6.5,12.5 10.2,16 17.5,8.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`,
+        close: `<line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>`,
+        trophy: `<path d="M7 4 H17 V10 C17 13.5 14.8 16 12 16 C9.2 16 7 13.5 7 10 Z" fill="#F59E0B"/><path d="M7 6 H4 C3 6 3 10 6 11 M17 6 H20 C21 6 21 10 18 11" fill="none" stroke="#D97706" stroke-width="2"/><rect x="10.5" y="16" width="3" height="4" fill="#D97706"/><rect x="7" y="20" width="10" height="2.5" rx="1" fill="#B45309"/>`,
+        party: `<polygon points="4,20 10,6 18,14" fill="#F97316"/><circle cx="16" cy="5" r="1.8" fill="#EF4444"/><circle cx="20" cy="9" r="1.8" fill="#2563EB"/><circle cx="12" cy="3" r="1.5" fill="#10B981"/>`,
+        printer: `<rect x="6" y="3" width="12" height="5" fill="#E2E8F0" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="8" width="18" height="9" rx="2" fill="currentColor"/><rect x="6" y="14" width="12" height="7" fill="#FFFFFF" stroke="currentColor" stroke-width="1.6"/>`,
+        eyes: `<ellipse cx="8" cy="12" rx="4" ry="5.5" fill="#FFFFFF" stroke="currentColor" stroke-width="1.8"/><ellipse cx="16" cy="12" rx="4" ry="5.5" fill="#FFFFFF" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="12" r="2" fill="#1E293B"/><circle cx="17" cy="12" r="2" fill="#1E293B"/>`,
+        arrow_left: `<polyline points="15,5 8,12 15,19" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`,
+        arrow_right: `<polyline points="9,5 16,12 9,19" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`,
+        music: `<path d="M9 17 V6 L19 4 V15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.8" fill="currentColor"/><circle cx="16.5" cy="15.5" r="2.8" fill="currentColor"/>`,
+        play: `<polygon points="7,5 19,12 7,19" fill="currentColor"/>`,
+        pause: `<rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/>`,
+        refresh: `<path d="M20 11 A8 8 0 1 0 18 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><polygon points="20,5 20,12 13,12" fill="currentColor"/>`,
+        butterfly: `<ellipse cx="8" cy="9" rx="5.5" ry="4" transform="rotate(-25 8 9)" fill="#EC4899"/><ellipse cx="16" cy="9" rx="5.5" ry="4" transform="rotate(25 16 9)" fill="#F97316"/><ellipse cx="8.5" cy="15.5" rx="4.5" ry="3.2" transform="rotate(20 8.5 15.5)" fill="#FACC15"/><ellipse cx="15.5" cy="15.5" rx="4.5" ry="3.2" transform="rotate(-20 15.5 15.5)" fill="#38BDF8"/><rect x="11" y="6" width="2" height="12" rx="1" fill="#1E293B"/>`,
+        sparkle: `<path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z" fill="#FACC15"/>`,
+        medal_gold: `<polygon points="8,2 11,9 13,9 16,2" fill="#DC2626"/><circle cx="12" cy="15" r="7" fill="#FACC15" stroke="#D97706" stroke-width="1.8"/><polygon points="12,10.5 13.3,13.2 16.2,13.6 14.1,15.6 14.6,18.5 12,17.1 9.4,18.5 9.9,15.6 7.8,13.6 10.7,13.2" fill="#FFFFFF"/>`,
+        medal_silver: `<polygon points="8,2 11,9 13,9 16,2" fill="#2563EB"/><circle cx="12" cy="15" r="7" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/><polygon points="12,10.5 13.3,13.2 16.2,13.6 14.1,15.6 14.6,18.5 12,17.1 9.4,18.5 9.9,15.6 7.8,13.6 10.7,13.2" fill="#FFFFFF"/>`,
+        medal_retry: `<circle cx="12" cy="12" r="9.5" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/><path d="M16.5 11 A5 5 0 1 0 15 15.5" fill="none" stroke="#DC2626" stroke-width="2.4" stroke-linecap="round"/><polygon points="17,7 17,12 12,12" fill="#DC2626"/>`
+      };
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">${icons[name] || icons.star}</svg>`;
+    }
+
+    function getChantSVG(iconKey, size = 48) {
+      if (iconKey === 'four') return renderNumberSVG(4, false);
+      if (iconKey === 'pen_blue') return getSVG('pen', '#2563EB', size);
+      if (iconKey === 'ruler_green') return getSVG('ruler', '#10B981', size);
+      if (iconKey === 'schoolbag_orange') return getSVG('schoolbag', '#F97316', size);
+      if (iconKey === 'rubber_pink') return getSVG('rubber', '#EC4899', size);
+      return getSVG('book', '#EF4444', size);
+    }
+
+    function initStaticIcons() {
+      document.getElementById('brand-title').innerHTML = `${getUISVG('bag', 28)}<span>Time for School!</span>`;
+      document.getElementById('score-star-ico').innerHTML = getUISVG('star', 22);
+      document.getElementById('btn-speed').innerHTML = `${getUISVG('turtle', 20)}<span>Slow</span>`;
+      document.getElementById('btn-mode').innerHTML = `${getUISVG('abc', 20)}<span>Words On</span>`;
+      document.getElementById('tab-prize').innerHTML = `${getUISVG('trophy', 18)}<span>Prize</span>`;
+      document.getElementById('ru-bulb-ico').innerHTML = getUISVG('bulb', 24);
+    }
+
+    // --- 1. Uninterrupted British English TTS ---
+    function loadVoices() {
+      const voices = speechSynthesis.getVoices();
+      preferredVoice =
+        voices.find(v => v.lang === 'en-GB' && /Google|Natural|Sonia|Libby|Daniel/i.test(v.name)) ||
+        voices.find(v => v.lang.startsWith('en-GB')) ||
+        voices.find(v => v.lang.startsWith('en'));
+    }
+    speechSynthesis.onvoiceschanged = loadVoices;
+    loadVoices();
+
+    function speak(text, onEnd = null) {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      if (preferredVoice) u.voice = preferredVoice;
+      u.lang = DATA?.meta?.lang || 'en-GB';
+      u.rate = slowMode ? (DATA?.meta?.defaultRateSlow || 0.78) : (DATA?.meta?.defaultRateNormal || 0.95);
+      u.pitch = 1.05;
+      let finished = false;
+      const done = () => {
+        if (finished) return;
+        finished = true;
+        if (onEnd) onEnd();
+      };
+      u.onend = done;
+      u.onerror = done;
+      speechSynthesis.speak(u);
+    }
+
+    // --- 2. Chimes (Web Audio API) ---
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playChime(type) {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const notes =
+        type === 'victory' ? [523.25, 659.25, 783.99, 1046.5] :
+        type === 'success' ? [523.25, 659.25, 783.99] :
+        [330, 277.18];
+      notes.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.1);
+        gain.gain.setValueAtTime(0.15, now + i * 0.1);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.38);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + i * 0.1);
+        osc.stop(now + i * 0.1 + 0.39);
+      });
+    }
+
+    // --- 3. 3 Random Victory Animations: Confetti, SVG Butterflies, Fireworks ---
+    function launchVictoryFX() {
+      const fx = document.getElementById('fx-layer');
+      const modes = ['confetti', 'butterflies', 'fireworks'];
+      const pick = modes[Math.floor(Math.random() * modes.length)];
+      const colors = ['#EF4444', '#F97316', '#F59E0B', '#10B981', '#2563EB', '#EC4899', '#8B5CF6'];
+
+      if (pick === 'confetti') {
+        for (let i = 0; i < 42; i++) {
+          const el = document.createElement('div');
+          el.className = 'fx-confetti';
+          el.style.left = Math.random() * 100 + 'vw';
+          el.style.background = colors[i % colors.length];
+          el.style.animationDelay = (Math.random() * 0.5) + 's';
+          fx.appendChild(el);
+          setTimeout(() => el.remove(), 2600);
+        }
+      } else if (pick === 'butterflies') {
+        const shapes = ['butterfly', 'sparkle', 'butterfly', 'star'];
+        for (let i = 0; i < 16; i++) {
+          const el = document.createElement('div');
+          el.className = 'fx-butterfly';
+          el.innerHTML = getUISVG(shapes[i % shapes.length], 34);
+          el.style.left = (10 + Math.random() * 80) + 'vw';
+          el.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px');
+          el.style.animationDelay = (Math.random() * 0.45) + 's';
+          fx.appendChild(el);
+          setTimeout(() => el.remove(), 3100);
+        }
+      } else {
+        for (let b = 0; b < 3; b++) {
+          const cx = 20 + Math.random() * 60;
+          const cy = 20 + Math.random() * 40;
+          for (let s = 0; s < 18; s++) {
+            const el = document.createElement('div');
+            el.className = 'fx-spark';
+            el.style.left = cx + 'vw';
+            el.style.top = cy + 'vh';
+            el.style.background = colors[(s + b) % colors.length];
+            const angle = (Math.PI * 2 * s) / 18;
+            const dist = 70 + Math.random() * 90;
+            el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+            el.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+            el.style.animationDelay = (b * 0.18) + 's';
+            fx.appendChild(el);
+            setTimeout(() => el.remove(), 1500);
+          }
+        }
+      }
+    }
+
+    function awardStar(uniqueId, toastHTML) {
+      const isNew = !earnedSet.has(uniqueId);
+      earnedSet.add(uniqueId);
+      updateScoreUI();
+      playChime('victory');
+      launchVictoryFX();
+      showToast(isNew ? toastHTML : `${getUISVG('star', 18)}<span>Great job!</span>`);
+    }
+
+    function updateScoreUI() {
+      const max = (DATA?.phonicsChallenges?.length || 7) +
+                  (DATA?.packQuests?.length || 7) +
+                  (DATA?.storyPages?.length || 7);
+      document.getElementById('star-score').textContent = earnedSet.size;
+      document.getElementById('star-max').textContent = max;
+      const pill = document.getElementById('score-pill');
+      pill.classList.remove('bump');
+      void pill.offsetWidth;
+      pill.classList.add('bump');
+    }
+
+    function showToast(html) {
+      const t = document.getElementById('toast');
+      t.innerHTML = html;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1900);
+    }
+
+    // --- 4. Big Enlarged Card Modal ---
+    function openZoomModal({ num, visualHTML, labelText, speakText, actionBtnHTML = '' }) {
+      document.getElementById('zoom-num').textContent = num;
+      document.getElementById('zoom-visual').innerHTML = visualHTML;
+      document.getElementById('zoom-word').textContent = labelText;
+
+      const actions = document.getElementById('zoom-actions');
+      actions.innerHTML = `
+        <button class="action-btn secondary" id="zoom-listen-btn">${getUISVG('speaker', 20)}<span>Listen</span></button>
+        ${actionBtnHTML}
+        <button class="pill-btn" id="zoom-close-btn">${getUISVG('close', 16)}<span>Close</span></button>
+      `;
+
+      document.getElementById('zoom-listen-btn').onclick = () => speak(speakText);
+      document.getElementById('zoom-close-btn').onclick = closeZoomModal;
+      document.getElementById('zoom-modal').classList.add('open');
+      speak(speakText);
+    }
+
+    function closeZoomModal() {
+      document.getElementById('zoom-modal').classList.remove('open');
+    }
+    document.getElementById('zoom-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'zoom-modal') closeZoomModal();
+    });
+
+    // --- 5. Richer Children's Book Custom SVG Library ---
+    function getOpenSchoolbagSVG(isComplete = false) {
+      return `
+        <svg class="open-bag-svg" viewBox="0 0 360 340" role="img" aria-label="Open Schoolbag">
+          <!-- Shoulder Straps -->
+          <path d="M88 110 C42 135 38 245 78 285" fill="none" stroke="#1E3A8A" stroke-width="18" stroke-linecap="round"/>
+          <path d="M272 110 C318 135 322 245 282 285" fill="none" stroke="#1E3A8A" stroke-width="18" stroke-linecap="round"/>
+
+          <!-- Top Carry Loop -->
+          <path d="M148 34 C148 10 212 10 212 34" fill="none" stroke="#C2410C" stroke-width="12" stroke-linecap="round"/>
+
+          <!-- Open Top Flap Behind -->
+          <path d="M74 115 C74 35 286 35 286 115 Z" fill="#EA580C" stroke="#9A3412" stroke-width="3"/>
+          <path d="M94 110 C94 52 266 52 266 110 Z" fill="#FDBA74" opacity="0.45"/>
+
+          <!-- Main Backpack Body -->
+          <rect x="54" y="102" width="252" height="206" rx="44" fill="#F97316" stroke="#9A3412" stroke-width="3.5"/>
+
+          <!-- Side Pockets -->
+          <rect x="38" y="178" width="22" height="84" rx="11" fill="#2563EB" stroke="#1E3A8A" stroke-width="2.5"/>
+          <rect x="300" y="178" width="22" height="84" rx="11" fill="#2563EB" stroke="#1E3A8A" stroke-width="2.5"/>
+
+          <!-- Open Interior Pocket Mouth (Top Row of 4 Slots) -->
+          <rect x="68" y="106" width="224" height="72" rx="28" fill="#7C2D12" stroke="#431407" stroke-width="2.5"/>
+          <ellipse cx="180" cy="112" rx="108" ry="12" fill="#431407" opacity="0.55"/>
+
+          <!-- Front Large Zipper Pouch (Bottom Row of 3 Slots) -->
+          <rect x="82" y="186" width="196" height="96" rx="26" fill="#FB923C" stroke="#9A3412" stroke-width="2.5"/>
+          <rect x="92" y="194" width="176" height="78" rx="20" fill="#9A3412" opacity="0.32"/>
+          <line x1="96" y1="186" x2="264" y2="186" stroke="#FEF3C7" stroke-width="3.5" stroke-dasharray="6 4"/>
+
+          <!-- Golden Star Clasp on Front -->
+          <polygon
+            class="${isComplete ? 'bag-clasp-glow' : ''}"
+            points="180,276 185,287 197,288 188,296 191,308 180,301 169,308 172,296 163,288 175,287"
+            fill="#FACC15"
+            stroke="#B45309"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </svg>
+      `;
+    }
+
+    function getSVG(id, color = '#2563EB', size = 72) {
+      const map = {
+        pen: `
+          <g transform="rotate(-35 32 32)">
+            <rect x="26" y="10" width="12" height="37" rx="4" fill="${color}" stroke="#1E293B" stroke-width="1.6"/>
+            <rect x="24" y="16" width="16" height="4.5" rx="2" fill="#F8FAFC"/>
+            <path d="M38 18 H42 V31" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>
+            <polygon points="26,47 38,47 32,59" fill="#E2E8F0" stroke="#1E293B" stroke-width="1.4"/>
+            <polygon points="30,54 34,54 32,59" fill="#1E293B"/>
+            <line x1="29" y1="22" x2="29" y2="43" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+          </g>`,
+        pencil: `
+          <g transform="rotate(-35 32 32)">
+            <rect x="26" y="6" width="12" height="7" rx="2.5" fill="#F472B6" stroke="#9D174D" stroke-width="1.4"/>
+            <rect x="26" y="12" width="12" height="4" fill="#CBD5E1"/>
+            <rect x="26" y="16" width="12" height="30" fill="${color}" stroke="#1E293B" stroke-width="1.5"/>
+            <line x1="30" y1="16" x2="30" y2="46" stroke="#FFFFFF" stroke-width="1.8" opacity="0.4"/>
+            <polygon points="26,46 38,46 32,58" fill="#FDE68A" stroke="#92400E" stroke-width="1.4"/>
+            <polygon points="30,54 34,54 32,58" fill="#1E293B"/>
+          </g>`,
+        ruler: `
+          <rect x="7" y="21" width="50" height="22" rx="5" fill="${color}" stroke="#1E293B" stroke-width="1.6"/>
+          <rect x="9" y="23" width="46" height="4" rx="2" fill="#FFFFFF" opacity="0.3"/>
+          <path d="M15 21 V30 M21 21 V27 M27 21 V31 M33 21 V27 M39 21 V31 M45 21 V27 M51 21 V30" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="12" cy="36" r="2.2" fill="#FFFFFF"/>`,
+        schoolbag: `
+          <path d="M22 16 C22 8 42 8 42 16" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round"/>
+          <rect x="14" y="16" width="36" height="40" rx="11" fill="${color}" stroke="#1E293B" stroke-width="1.8"/>
+          <path d="M14 25 Q32 33 50 25" fill="none" stroke="#000000" stroke-width="2" opacity="0.22"/>
+          <rect x="20" y="34" width="24" height="16" rx="6" fill="#FFFFFF" opacity="0.32"/>
+          <rect x="28" y="31" width="8" height="6" rx="2" fill="#FACC15" stroke="#92400E" stroke-width="1.2"/>`,
+        book: `
+          <rect x="14" y="10" width="36" height="44" rx="5" fill="${color}" stroke="#1E293B" stroke-width="1.8"/>
+          <rect x="18" y="10" width="5" height="44" fill="#000000" opacity="0.2"/>
+          <rect x="26" y="17" width="18" height="11" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+          <line x1="29" y1="21" x2="41" y2="21" stroke="${color}" stroke-width="2" stroke-linecap="round"/>
+          <line x1="29" y1="25" x2="38" y2="25" stroke="${color}" stroke-width="2" stroke-linecap="round"/>
+          <polygon points="38,54 43,54 43,60 40.5,57.5 38,60" fill="#FACC15"/>`,
+        pencil_case: `
+          <rect x="8" y="20" width="48" height="26" rx="11" fill="${color}" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="12" y1="28" x2="52" y2="28" stroke="#FEF3C7" stroke-width="3" stroke-dasharray="4 3"/>
+          <circle cx="50" cy="28" r="4.5" fill="#FACC15" stroke="#92400E" stroke-width="1.4"/>
+          <rect x="15" y="34" width="24" height="4" rx="2" fill="#FFFFFF" opacity="0.3"/>`,
+        rubber: `
+          <g transform="rotate(-15 32 32)">
+            <rect x="13" y="20" width="38" height="24" rx="5" fill="${color}" stroke="#1E293B" stroke-width="1.6"/>
+            <rect x="13" y="20" width="15" height="24" rx="4" fill="#FFFFFF" opacity="0.55"/>
+            <line x1="28" y1="20" x2="28" y2="44" stroke="#1E293B" stroke-width="1.5"/>
+          </g>`,
+        color_blob: `
+          <path d="M32 10 C45 10 54 19 52 32 C51 44 43 53 31 53 C18 53 11 43 12 31 C13 18 21 10 32 10 Z" fill="${color}" stroke="#1E293B" stroke-width="1.8"/>
+          <circle cx="48" cy="16" r="4" fill="${color}"/>
+          <circle cx="15" cy="49" r="3" fill="${color}"/>
+          <path d="M21 22 Q25 16 33 17" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.55"/>`
+      };
+      return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" role="img" aria-label="${type}">${map[type] || map.color_blob}</svg>`;
+    }
+
+    function renderMultiSVG(item, color, count = 1, customSize = null) {
+      const size = customSize || (count >= 5 ? 36 : count === 4 ? 42 : count === 3 ? 48 : count === 2 ? 56 : 70);
+      return Array.from({ length: count }, () => getSVG(item, color, size)).join('');
+    }
+
+    function renderNumberSVG(num, big = false) {
+      const dotSize = big ? 18 : 11;
+      const fontSize = big ? '4.4rem' : '2.35rem';
+      const maxW = big ? '185px' : '116px';
+      const dots = Array.from({ length: num }, () =>
+        `<span style="width:${dotSize}px;height:${dotSize}px;border-radius:50%;background:#F97316;border:1.5px solid #C2410C;display:inline-block;"></span>`
+      ).join('');
+      return `
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="font-size:${fontSize};font-weight:900;color:#2563EB;line-height:1;">${num}</div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:8px;max-width:${maxW};">${dots}</div>
+        </div>
+      `;
+    }
+
+    function getDeskVisual(item, big = false) {
+      const sz = big ? 140 : 72;
+      if (item.group === 'object') return getSVG(item.id, item.color, sz);
+      if (item.group === 'color') return getSVG('color_blob', item.color, sz);
+      return renderNumberSVG(item.count, big);
+    }
+
+    // --- 6. Stage Renderers ---
+    function render() {
+      const app = document.getElementById('app');
+      if (currentStage === 'desk') renderDesk(app);
+      else if (currentStage === 'pack') renderPack(app);
+      else if (currentStage === 'chant') renderChant(app);
+      else if (currentStage === 'story') renderStory(app);
+      else if (currentStage === 'prize') renderPrize(app);
+    }
+
+    // STAGE 1: Discovery Desk (1-20, including 7 and 8) & Phonics Detective (7 Rounds)
+    function renderDesk(app) {
+      const st = deskMode === 'explore' ? DATA.stages.desk : DATA.stages.phonics;
+      let html = `
+        <div class="subtabs">
+          <button class="action-btn ${deskMode === 'explore' ? '' : 'secondary'}" onclick="setDeskMode('explore')">
+            ${getUISVG('abc', 20)}<span>Discovery Desk (1–20)</span>
+          </button>
+          <button class="action-btn ${deskMode === 'phonics' ? '' : 'secondary'}" onclick="setDeskMode('phonics')">
+            ${getUISVG('ear', 20)}<span>Phonics Detective (7 Rounds)</span>
+          </button>
+        </div>
+        <div class="prompt-banner">
+          <p class="prompt-text">${st.en_prompt}</p>
+          <button class="speak-btn" aria-label="Listen" onclick="speakPrompt('${deskMode === 'explore' ? 'desk' : 'phonics'}')">
+            ${getUISVG('speaker', 24)}
+          </button>
+        </div>
+      `;
+
+      if (deskMode === 'explore') {
+        html += `<div class="grid">` + DATA.deskItems.map((item, idx) => `
+          <div class="card" onclick="openDeskZoom(${idx})">
+            <div class="box-num">${idx + 1}</div>
+            <div class="svg-wrap">${getDeskVisual(item, false)}</div>
+            <div class="card-label">${item.word}</div>
+          </div>
+        `).join('') + `</div>`;
+      } else {
+        const ch = DATA.phonicsChallenges[phonicsIndex];
+        html += `
+          <div class="story-card" style="margin-bottom:16px;">
+            <div style="font-weight:800;color:#64748B;">Round ${phonicsIndex + 1} of ${DATA.phonicsChallenges.length}</div>
+            <div style="font-size:2.1rem;font-weight:900;color:#2563EB;margin:4px 0;">Letter ${ch.sound}</div>
+            <p style="font-size:1.15rem;font-weight:700;margin:8px 0 14px;">${ch.cue}</p>
+            <button class="action-btn secondary" onclick="speakPhonicsCue()">
+              ${getUISVG('speaker', 20)}<span>Listen Again</span>
+            </button>
+          </div>
+          <div class="grid-3">
+            ${ch.options.map((optId, idx) => {
+              const obj = DATA.deskItems.find(d => d.id === optId);
+              return `
+                <div class="card" onclick="openPhonicsZoom(${idx})">
+                  <div class="box-num">${idx + 1}</div>
+                  <div class="svg-wrap">${getDeskVisual(obj, false)}</div>
+                  <div class="card-label">${obj.word}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+      app.innerHTML = html;
+    }
+
+    function speakPrompt(key) { speak(DATA.stages[key].en_prompt); }
+    function speakPhonicsCue() { speak(DATA.phonicsChallenges[phonicsIndex].cue); }
+
+    function setDeskMode(mode) {
+      deskMode = mode;
+      render();
+      if (mode === 'phonics') speakPhonicsCue();
+    }
+
+    function openDeskZoom(idx) {
+      const item = DATA.deskItems[idx];
+      openZoomModal({
+        num: idx + 1,
+        visualHTML: getDeskVisual(item, true),
+        labelText: item.phrase,
+        speakText: item.phrase
+      });
+    }
+
+    function openPhonicsZoom(optIdx) {
+      const ch = DATA.phonicsChallenges[phonicsIndex];
+      const obj = DATA.deskItems.find(d => d.id === ch.options[optIdx]);
+      openZoomModal({
+        num: optIdx + 1,
+        visualHTML: getDeskVisual(obj, true),
+        labelText: obj.word,
+        speakText: obj.word,
+        actionBtnHTML: `<button class="action-btn" id="zoom-choose-btn">${getUISVG('check', 20)}<span>Choose This!</span></button>`
+      });
+      document.getElementById('zoom-choose-btn').onclick = () => {
+        closeZoomModal();
+        checkPhonics(obj.id);
+      };
+    }
+
+    function checkPhonics(picked) {
+      const ch = DATA.phonicsChallenges[phonicsIndex];
+      if (picked === ch.answer) {
+        awardStar(ch.id, `${getUISVG('star', 18)}<span>Super Detective! +1 Star!</span>`);
+        speak(`Great job! ${picked.replace('_', ' ')}!`, () => {
+          setTimeout(() => {
+            if (currentStage !== 'desk' || deskMode !== 'phonics') return;
+            phonicsIndex++;
+            if (phonicsIndex >= DATA.phonicsChallenges.length) {
+              phonicsIndex = 0;
+              showToast(`${getUISVG('party', 18)}<span>All 7 Phonics Rounds Done!</span>`);
+            }
+            render();
+            speakPhonicsCue();
+          }, 450);
+        });
+      } else {
+        playChime('tryagain');
+        speak('Look again! Listen to the first letter.');
+        showToast(`${getUISVG('eyes', 18)}<span>Look again!</span>`);
+      }
+    }
+
+    // STAGE 2: Large Custom SVG Open Schoolbag (7 Quests)
+    function renderPack(app) {
+      const q = DATA.packQuests[packIndex];
+      const isComplete = packedItems.length >= DATA.packQuests.length;
+
+      const slotsHTML = BAG_SLOTS.map((pos, i) => {
+        const item = packedItems[i];
+        if (item) {
+          return `
+            <div class="bag-slot filled"
+                 style="left:${pos.left}%; top:${pos.top}%;"
+                 title="${item.label}"
+                 onclick="speak('${item.label.replace(/'/g, "\\'")}')">
+              ${getSVG(item.item, item.color, 38)}
+              ${item.count > 1 ? `<span class="slot-count-badge">×${item.count}</span>` : ''}
+            </div>
+          `;
+        }
+        return `
+          <div class="bag-slot empty" style="left:${pos.left}%; top:${pos.top}%;">
+            ${i + 1}
+          </div>
+        `;
+      }).join('');
+
+      app.innerHTML = `
+        <div class="prompt-banner">
+          <p class="prompt-text">Quest ${packIndex + 1} / ${DATA.packQuests.length}: ${q.prompt}</p>
+          <button class="speak-btn" aria-label="Listen" onclick="speakPackPrompt()">
+            ${getUISVG('speaker', 24)}
+          </button>
+        </div>
+        <div class="grid-3">
+          ${q.choices.map((c, idx) => `
+            <div class="card" onclick="openPackZoom(${idx})">
+              <div class="box-num">${idx + 1}</div>
+              <div class="svg-wrap">${renderMultiSVG(c.item, c.color, c.count)}</div>
+              <div class="card-label">${c.label}</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="bag-dock">
+          <div style="font-size:1.3rem;font-weight:900;color:#C2410C;">
+            In Your Schoolbag (${packedItems.length} / ${DATA.packQuests.length})
+          </div>
+          <div class="open-bag-stage">
+            ${getOpenSchoolbagSVG(isComplete)}
+            ${slotsHTML}
+          </div>
+        </div>
+      `;
+    }
+
+    function speakPackPrompt() { speak(DATA.packQuests[packIndex].prompt); }
+
+    function openPackZoom(choiceIdx) {
+      const q = DATA.packQuests[packIndex];
+      const c = q.choices[choiceIdx];
+      openZoomModal({
+        num: choiceIdx + 1,
+        visualHTML: renderMultiSVG(c.item, c.color, c.count, c.count >= 4 ? 64 : c.count === 3 ? 74 : 96),
+        labelText: c.label,
+        speakText: c.label,
+        actionBtnHTML: `<button class="action-btn" id="zoom-pack-btn">${getUISVG('bag', 20)}<span>Put in Bag!</span></button>`
+      });
+      document.getElementById('zoom-pack-btn').onclick = () => {
+        closeZoomModal();
+        checkPack(c.id);
+      };
+    }
+
+    function checkPack(choiceId) {
+      const q = DATA.packQuests[packIndex];
+      if (choiceId === q.targetId) {
+        const chosen = q.choices.find(c => c.id === choiceId);
+        if (!packedItems.some(p => p.id === chosen.id)) packedItems.push(chosen);
+        awardStar(q.id, `${getUISVG('bag', 18)}<span>Packed! +1 Star!</span>`);
+        render();
+
+        const isLast = packIndex + 1 >= DATA.packQuests.length;
+        const winLine = isLast
+          ? `Yes! ${chosen.label}! Great job! Your schoolbag is ready! Time for school!`
+          : `Yes! ${chosen.label}!`;
+
+        speak(winLine, () => {
+          setTimeout(() => {
+            if (currentStage !== 'pack') return;
+            packIndex++;
+            if (packIndex >= DATA.packQuests.length) {
+              packIndex = 0;
+              packedItems = [];
+              showToast(`${getUISVG('bag', 18)}<span>Schoolbag Ready!</span>`);
+              render();
+            } else {
+              render();
+              speakPackPrompt();
+            }
+          }, 500);
+        });
+      } else {
+        playChime('tryagain');
+        speak('Look again!');
+        showToast(`${getUISVG('eyes', 18)}<span>Look again!</span>`);
+      }
+    }
+
+    // STAGE 3: Rhythm Chant (Play / Pause + Custom SVG Images)
+    function renderChant(app) {
+      app.innerHTML = `
+        <div class="prompt-banner">
+          <p class="prompt-text">${DATA.stages.chant.en_prompt}</p>
+          <div class="chant-controls">
+            <button class="action-btn" onclick="playChant()">${getUISVG('play', 18)}<span>Play</span></button>
+            <button class="action-btn warning" onclick="pauseChant()">${getUISVG('pause', 18)}<span>Pause</span></button>
+          </div>
+        </div>
+        <div class="chant-list">
+          ${DATA.chant.map((line, i) => `
+            <div class="chant-row ${chantPlaying && chantCursor === i ? 'speaking' : ''}" id="chant-${i}" onclick="openChantZoom(${i})">
+              <div class="box-num">${i + 1}</div>
+              <div class="chant-icon">${getChantSVG(line.icon, 50)}</div>
+              <div>
+                <p class="chant-text">${line.text}</p>
+                <div class="chant-action">${line.action}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function openChantZoom(i) {
+      pauseChant();
+      const line = DATA.chant[i];
+      openZoomModal({
+        num: i + 1,
+        visualHTML: line.icon === 'four' ? renderNumberSVG(4, true) : getChantSVG(line.icon, 130),
+        labelText: line.text,
+        speakText: line.text
+      });
+    }
+
+    function playChant() {
+      if (chantPlaying) return;
+      chantPlaying = true;
+      if (chantCursor >= DATA.chant.length) chantCursor = 0;
+      runChantStep();
+    }
+
+    function runChantStep() {
+      if (!chantPlaying) return;
+      document.querySelectorAll('.chant-row').forEach(r => r.classList.remove('speaking'));
+      const row = document.getElementById('chant-' + chantCursor);
+      if (row) row.classList.add('speaking');
+
+      speak(DATA.chant[chantCursor].text, () => {
+        if (!chantPlaying) return;
+        chantCursor++;
+        if (chantCursor < DATA.chant.length) {
+          runChantStep();
+        } else {
+          chantPlaying = false;
+          chantCursor = 0;
+          document.querySelectorAll('.chant-row').forEach(r => r.classList.remove('speaking'));
+          playChime('victory');
+          launchVictoryFX();
+          showToast(`${getUISVG('music', 18)}<span>Super Singer!</span>`);
+        }
+      });
+    }
+
+    function pauseChant() {
+      chantPlaying = false;
+      speechSynthesis.cancel();
+      document.querySelectorAll('.chant-row').forEach(r => r.classList.remove('speaking'));
+    }
+
+    // STAGE 4: 7-Page Socratic Storybook (All SVG Pictures)
+    function renderStory(app) {
+      const p = DATA.storyPages[storyPage];
+      let sceneHTML = '';
+
+      if (p.scene === 'bag_intro') {
+        sceneHTML = `<div class="scene-pair" onclick="speak('It is a schoolbag!')">${getSVG('schoolbag', '#F97316', 126)}</div>`;
+      } else if (p.scene === 'two_pens') {
+        sceneHTML = `<div class="scene-pair" onclick="speak('Blue pens!')">${renderMultiSVG('pen', '#2563EB', 2, 96)}</div>`;
+      } else if (p.scene === 'three_pencils') {
+        sceneHTML = `<div class="scene-pair" onclick="speak('Three pencils!')">${renderMultiSVG('pencil', '#10B981', 3, 86)}</div>`;
+      } else if (p.scene === 'five_books') {
+        sceneHTML = `<div class="scene-pair" onclick="speak('Red books!')">${renderMultiSVG('book', '#EF4444', 5, 68)}</div>`;
+      } else if (p.scene === 'green_ruler') {
+        sceneHTML = `<div class="scene-pair" onclick="speak('What is this?')">${getSVG('ruler', '#10B981', 126)}</div>`;
+      } else if (p.scene === 'hide_and_seek') {
+        sceneHTML = `
+          <div class="hide-wrap">
+            <div class="hidden-rubber" onclick="speak('Aha! A rubber!');playChime('success')">${getSVG('rubber', '#EC4899', 58)}</div>
+            <div style="position:relative;z-index:2;pointer-events:none;">${getSVG('pencil_case', '#8B5CF6', 124)}</div>
+          </div>
+        `;
+      } else {
+        sceneHTML = `
+          <div class="scene-pair" onclick="speak('Schoolbag!')">${getSVG('schoolbag', '#F97316', 64)}</div>
+          <div class="scene-pair" onclick="speak('Book!')">${getSVG('book', '#EF4444', 64)}</div>
+          <div class="scene-pair" onclick="speak('Pen!')">${getSVG('pen', '#2563EB', 64)}</div>
+          <div class="scene-pair" onclick="speak('Pencil!')">${getSVG('pencil', '#F59E0B', 64)}</div>
+          <div class="scene-pair" onclick="speak('Ruler!')">${getSVG('ruler', '#10B981', 64)}</div>
+          <div class="scene-pair" onclick="speak('Rubber!')">${getSVG('rubber', '#EC4899', 64)}</div>
+        `;
+      }
+
+      const solved = earnedSet.has(p.id);
+      app.innerHTML = `
+        <div class="story-card">
+          <div style="font-weight:900;color:#64748B;display:flex;align-items:center;justify-content:center;gap:6px;">
+            <span>Page ${p.page} of ${DATA.storyPages.length}</span>
+            ${solved ? getUISVG('star', 20) : ''}
+          </div>
+          <div class="story-scene">${sceneHTML}</div>
+          <p class="story-text">${p.text}</p>
+          <button class="action-btn secondary" onclick="speakStoryPage()">
+            ${getUISVG('speaker', 20)}<span>Read Page</span>
+          </button>
+
+          <div class="story-question-box">
+            <p class="story-q-title" style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;">
+              <span>Question: ${p.question}</span>
+              <button class="pill-btn" aria-label="Listen to question" onclick="speakStoryQuestion()">
+                ${getUISVG('speaker', 18)}
+              </button>
+            </p>
+            ${!storyChoicesOpen
+              ? `<button class="action-btn warning" onclick="revealStoryChoices()">${getUISVG('eyes', 20)}<span>Show Choices</span></button>`
+              : `<div class="mc-grid">
+                  ${p.options.map((opt, idx) => `
+                    <button class="mc-btn ${solved && opt.correct ? 'correct' : ''}" onclick="answerStory(this, ${idx})">
+                      <span class="box-num">${idx + 1}</span>
+                      ${opt.text}
+                    </button>
+                  `).join('')}
+                </div>`
+            }
+          </div>
+
+          <div class="story-nav">
+            <button class="pill-btn" ${storyPage === 0 ? 'disabled' : ''} onclick="turnPage(-1)">
+              ${getUISVG('arrow_left', 18)}<span>Back</span>
+            </button>
+            ${storyPage === DATA.storyPages.length - 1
+              ? `<button class="action-btn" onclick="goToStage('prize')">${getUISVG('trophy', 20)}<span>Get My Prize!</span></button>`
+              : `<button class="pill-btn" onclick="turnPage(1)"><span>Next</span>${getUISVG('arrow_right', 18)}</button>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function speakStoryPage() { speak(DATA.storyPages[storyPage].text); }
+    function speakStoryQuestion() { speak(DATA.storyPages[storyPage].question); }
+
+    function revealStoryChoices() {
+      storyChoicesOpen = true;
+      render();
+      speakStoryQuestion();
+    }
+
+    function answerStory(btn, optIdx) {
+      const p = DATA.storyPages[storyPage];
+      const opt = p.options[optIdx];
+      if (opt.correct) {
+        btn.classList.add('correct');
+        awardStar(p.id, `${getUISVG('star', 18)}<span>Correct! +1 Star!</span>`);
+        speak(`Yes! ${opt.text}!`, () => render());
+      } else {
+        btn.classList.add('wiggle');
+        playChime('tryagain');
+        speak(`${opt.text}. Look again!`);
+        showToast(`${getUISVG('eyes', 18)}<span>Look again!</span>`);
+        setTimeout(() => btn.classList.remove('wiggle'), 500);
+      }
+    }
+
+    function turnPage(dir) {
+      storyPage = Math.max(0, Math.min(DATA.storyPages.length - 1, storyPage + dir));
+      storyChoicesOpen = false;
+      render();
+      speakStoryPage();
+    }
+
+    // STAGE 5: Prize & Certificate (< 8 Stars => "Work harder! Do it again!")
+    function getCurrentPrize() {
+      const score = earnedSet.size;
+      let prize = DATA.prizes[0];
+      DATA.prizes.forEach((p) => {
+        if (score >= p.minStars) prize = p;
+      });
+      return prize;
+    }
+
+    function renderPrize(app) {
+      const score = earnedSet.size;
+      const max = DATA.phonicsChallenges.length + DATA.packQuests.length + DATA.storyPages.length;
+      const prize = getCurrentPrize();
+      const passed = score >= 8;
+
+      app.innerHTML = `
+        <div class="cert-box ${passed ? '' : 'retry-mode'}">
+          <div style="display:flex;justify-content:center;margin-bottom:4px;">
+            ${getUISVG(prize.medal || 'medal_retry', 96)}
+          </div>
+          <div class="cert-title">${passed ? 'SCHOOL STAR CERTIFICATE' : 'TRY AGAIN!'}</div>
+          <div class="cert-tier">${prize.tier}</div>
+
+          <label for="cert-name" style="font-weight:800;color:#64748B;">Name:</label>
+          <input
+            id="cert-name"
+            class="cert-name-input"
+            type="text"
+            placeholder="Type your name here..."
+            value="${studentName.replace(/"/g, '&quot;')}"
+            oninput="studentName = this.value"
+          />
+
+          <div class="cert-stars">
+            ${getUISVG('star', 24)}<span>${score} / ${max} Stars</span>
+          </div>
+          <p class="cert-msg">${prize.headline} ${prize.message}</p>
+
+          <div class="zoom-actions no-print">
+            ${passed
+              ? `<button class="action-btn" onclick="celebrateCert()">${getUISVG('party', 20)}<span>Celebrate!</span></button>
+                 <button class="action-btn secondary" onclick="window.print()">${getUISVG('printer', 20)}<span>Print / Save</span></button>`
+              : `<button class="action-btn danger" onclick="resetGame()">${getUISVG('refresh', 20)}<span>Play Again</span></button>
+                 <button class="action-btn secondary" onclick="celebrateCert()">${getUISVG('speaker', 20)}<span>Listen</span></button>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function celebrateCert() {
+      const score = earnedSet.size;
+      const namePart = studentName.trim() ? `${studentName.trim()}, ` : '';
+      if (score < 8) {
+        playChime('tryagain');
+        speak(`${namePart}Work harder! Do it again!`);
+      } else {
+        playChime('victory');
+        launchVictoryFX();
+        speak(`${namePart}Great job! Time for school!`);
+      }
+    }
+
+    function resetGame() {
+      earnedSet.clear();
+      phonicsIndex = 0;
+      packIndex = 0;
+      packedItems = [];
+      storyPage = 0;
+      storyChoicesOpen = false;
+      deskMode = 'explore';
+      updateScoreUI();
+      goToStage('desk');
+    }
+
+    // --- 7. Navigation & Controls ---
+    function goToStage(stageName) {
+      pauseChant();
+      closeZoomModal();
+      currentStage = stageName;
+      document.querySelectorAll('.nav-tab').forEach(b => {
+        b.classList.toggle('active', b.dataset.stage === stageName);
+      });
+      render();
+      if (stageName === 'pack') speakPackPrompt();
+      if (stageName === 'story') speakStoryPage();
+      if (stageName === 'prize') celebrateCert();
+    }
+
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => goToStage(btn.dataset.stage));
+    });
+
+    document.getElementById('btn-speed').addEventListener('click', (e) => {
+      slowMode = !slowMode;
+      const btn = e.currentTarget;
+      btn.innerHTML = slowMode
+        ? `${getUISVG('turtle', 20)}<span>Slow</span>`
+        : `${getUISVG('hare', 20)}<span>Normal</span>`;
+      btn.classList.toggle('active', slowMode);
+    });
+
+    document.getElementById('btn-mode').addEventListener('click', (e) => {
+      wordsVisible = !wordsVisible;
+      document.body.classList.toggle('picture-only', !wordsVisible);
+      const btn = e.currentTarget;
+      btn.innerHTML = wordsVisible
+        ? `${getUISVG('abc', 20)}<span>Words On</span>`
+        : `${getUISVG('picture', 20)}<span>Pictures Only</span>`;
+      btn.classList.toggle('active', wordsVisible);
+    });
+
+    document.getElementById('btn-ru').addEventListener('click', () => {
+      let hint = DATA.stages[currentStage]?.ru_hint || '';
+      if (currentStage === 'desk' && deskMode === 'phonics') {
+        hint = DATA.phonicsChallenges[phonicsIndex].ru_tip;
+      }
+      document.getElementById('ru-hint-text').textContent = hint;
+      document.getElementById('ru-modal').classList.add('open');
+    });
+
+    document.getElementById('close-ru').addEventListener('click', () => {
+      document.getElementById('ru-modal').classList.remove('open');
+    });
+
+    initStaticIcons();
+
+    fetch('a0_school_objects_json.json')
+      .then(r => r.json())
+      .then(json => {
+        DATA = json;
+        updateScoreUI();
+        render();
+      })
+      .catch(() => {
+        document.getElementById('app').innerHTML =
+          `<div class="story-card"><h3>Could not load a0_school_objects_json.json</h3><p>Check that <code>a0_school_objects_json.json</code> is in the same folder and has valid JSON.</p></div>`;
+      });
+  </script>
+</body>
+</html>
