@@ -1,0 +1,276 @@
+{
+  "meta": {
+    "title": "Christmas Alphabet!",
+    "lang": "en-GB",
+    "defaultRateSlow": 0.78,
+    "defaultRateNormal": 0.94
+  },
+  "stages": {
+    "desk": {
+      "title": "Alphabet Desk",
+      "en_prompt": "Tap any numbered card! Hear the letter, the sound, and the word!",
+      "ru_hint": "Нажимай на любую карточку с номером (1–26) — она увеличится и произнесёт название буквы, её звук и слово. Повторяй вслух!"
+    },
+    "phonics": {
+      "title": "Phonics Detective",
+      "en_prompt": "Listen to the sound! Tap a card to hear it, then choose the right one!",
+      "ru_hint": "Всего 7 раундов. Нажми на карточку, чтобы увеличить её и послушать слово, затем нажми «Choose This!», если звук подходит."
+    },
+    "tree": {
+      "title": "Decorate the Tree",
+      "en_prompt": "Merry Christmas! Listen and hang the right ornament on the tree!",
+      "ru_hint": "Послушай задание (буква и слово), нажми на карточку для проверки и повесь игрушку на ёлку кнопкой «Hang on Tree!»."
+    },
+    "chant": {
+      "title": "Christmas Chant",
+      "en_prompt": "Press Play or Pause, or tap any numbered box to chant!",
+      "ru_hint": "Нажми Play или Pause, чтобы прослушать всю рождественскую считалку, или нажимай на отдельные карточки с номерами."
+    },
+    "story": {
+      "title": "The Letters' Christmas Party",
+      "en_prompt": "Look at the picture, listen, and answer the question!",
+      "ru_hint": "В рождественской истории 7 страниц. Сначала послушай текст и посмотри на картинку, затем нажми «Show Choices» и выбери ответ."
+    },
+    "prize": {
+      "title": "Christmas Star Certificate",
+      "en_prompt": "Type your name to get your Christmas Alphabet Certificate!",
+      "ru_hint": "Впиши имя ученика в поле, чтобы получить именной рождественский сертификат за собранные звёздочки!"
+    }
+  },
+  "alphabet": [
+    { "id": "apple", "letter": "Aa", "phoneme": "/æ/", "word": "apple", "tts": "A! ah, ah, apple!" },
+    { "id": "bat", "letter": "Bb", "phoneme": "/b/", "word": "bat", "tts": "B! buh, buh, bat!" },
+    { "id": "cat", "letter": "Cc", "phoneme": "/k/", "word": "cat", "tts": "C! kuh, kuh, cat!" },
+    { "id": "dog", "letter": "Dd", "phoneme": "/d/", "word": "dog", "tts": "D! duh, duh, dog!" },
+    { "id": "elf", "letter": "Ee", "phoneme": "/e/", "word": "elf", "tts": "E! eh, eh, elf!" },
+    { "id": "frog", "letter": "Ff", "phoneme": "/f/", "word": "frog", "tts": "F! fff, fff, frog!" },
+    { "id": "giraffe", "letter": "Gg", "phoneme": "/dʒ/", "word": "giraffe", "tts": "G! juh, juh, giraffe!" },
+    { "id": "hat", "letter": "Hh", "phoneme": "/h/", "word": "hat", "tts": "H! huh, huh, hat!" },
+    { "id": "iguana", "letter": "Ii", "phoneme": "/ɪ/", "word": "iguana", "tts": "I! ih, ih, iguana!" },
+    { "id": "jam", "letter": "Jj", "phoneme": "/dʒ/", "word": "jam", "tts": "J! juh, juh, jam!" },
+    { "id": "koala", "letter": "Kk", "phoneme": "/k/", "word": "koala", "tts": "K! kuh, kuh, koala!" },
+    { "id": "leopard", "letter": "Ll", "phoneme": "/l/", "word": "leopard", "tts": "L! lll, lll, leopard!" },
+    { "id": "mouse", "letter": "Mm", "phoneme": "/m/", "word": "mouse", "tts": "M! mmm, mmm, mouse!" },
+    { "id": "nut", "letter": "Nn", "phoneme": "/n/", "word": "nut", "tts": "N! nnn, nnn, nut!" },
+    { "id": "orange", "letter": "Oo", "phoneme": "/ɒ/", "word": "orange", "tts": "O! oh, oh, orange!" },
+    { "id": "pig", "letter": "Pp", "phoneme": "/p/", "word": "pig", "tts": "P! puh, puh, pig!" },
+    { "id": "queen", "letter": "Qq", "phoneme": "/kw/", "word": "queen", "tts": "Q! kwuh, kwuh, queen!" },
+    { "id": "rabbit", "letter": "Rr", "phoneme": "/r/", "word": "rabbit", "tts": "R! rrr, rrr, rabbit!" },
+    { "id": "sun", "letter": "Ss", "phoneme": "/s/", "word": "sun", "tts": "S! sss, sss, sun!" },
+    { "id": "tea", "letter": "Tt", "phoneme": "/t/", "word": "tea", "tts": "T! tuh, tuh, tea!" },
+    { "id": "umbrella", "letter": "Uu", "phoneme": "/ʌ/", "word": "umbrella", "tts": "U! uh, uh, umbrella!" },
+    { "id": "violin", "letter": "Vv", "phoneme": "/v/", "word": "violin", "tts": "V! vvv, vvv, violin!" },
+    { "id": "wolf", "letter": "Ww", "phoneme": "/w/", "word": "wolf", "tts": "W! wuh, wuh, wolf!" },
+    { "id": "xylophone", "letter": "Xx", "phoneme": "/z/", "word": "xylophone", "tts": "X! zzz, zzz, xylophone!" },
+    { "id": "yoyo", "letter": "Yy", "phoneme": "/j/", "word": "yo-yo", "tts": "Y! yuh, yuh, yo-yo!" },
+    { "id": "zebra", "letter": "Zz", "phoneme": "/z/", "word": "zebra", "tts": "Z! zzz, zzz, zebra!" }
+  ],
+  "phonicsChallenges": [
+    {
+      "id": "ph1",
+      "sound": "/w/",
+      "cue": "Listen! Round your lips for W! Which picture starts with W, wuh?",
+      "ru_tip": "Для звука /w/ вытяни губы трубочкой (как будто дуешь на свечку). Какое слово начинается на W?",
+      "answer": "wolf",
+      "options": ["violin", "wolf", "frog"]
+    },
+    {
+      "id": "ph2",
+      "sound": "/h/",
+      "cue": "Listen! Soft breath out! Which picture starts with H, huh?",
+      "ru_tip": "Английский звук /h/ — это лёгкий тёплый выдох (не русский «х»). Найди слово на H!",
+      "answer": "hat",
+      "options": ["hat", "cat", "bat"]
+    },
+    {
+      "id": "ph3",
+      "sound": "/r/",
+      "cue": "Listen! Soft English R! Which animal starts with R, rrr?",
+      "ru_tip": "Мягкий английский звук /r/ (кончик языка не дрожит). Какое животное начинается на R?",
+      "answer": "rabbit",
+      "options": ["leopard", "rabbit", "pig"]
+    },
+    {
+      "id": "ph4",
+      "sound": "/p/",
+      "cue": "Listen! Puff of air! Which animal starts with P, puh?",
+      "ru_tip": "Поднеси ладонь ко рту — на звуке /p/ чувствуется ветерок! Найди слово на P.",
+      "answer": "pig",
+      "options": ["bat", "dog", "pig"]
+    },
+    {
+      "id": "ph5",
+      "sound": "/v/",
+      "cue": "Listen! Top teeth touch bottom lip! Which picture starts with V, vvv?",
+      "ru_tip": "Верхние зубки слегка касаются нижней губы: vvv. Найди слово на V!",
+      "answer": "violin",
+      "options": ["wolf", "violin", "umbrella"]
+    },
+    {
+      "id": "ph6",
+      "sound": "/kw/",
+      "cue": "Listen! Kwuh, kwuh! Which picture starts with Q?",
+      "ru_tip": "Буква Q звучит как /kw/. Найди картинку на букву Q!",
+      "answer": "queen",
+      "options": ["koala", "queen", "cat"]
+    },
+    {
+      "id": "ph7",
+      "sound": "/æ/",
+      "cue": "Listen! Open wide for A! Which picture starts with A, ah?",
+      "ru_tip": "Широко открой рот для звука /æ/. Какое слово начинается на A?",
+      "answer": "apple",
+      "options": ["elf", "apple", "orange"]
+    }
+  ],
+  "treeQuests": [
+    {
+      "id": "tr1",
+      "prompt": "Hang E for elf on the Christmas tree!",
+      "targetId": "elf",
+      "options": ["elf", "apple", "orange"]
+    },
+    {
+      "id": "tr2",
+      "prompt": "Hang H for hat on the Christmas tree!",
+      "targetId": "hat",
+      "options": ["cat", "hat", "bat"]
+    },
+    {
+      "id": "tr3",
+      "prompt": "Hang X for xylophone on the Christmas tree!",
+      "targetId": "xylophone",
+      "options": ["violin", "yoyo", "xylophone"]
+    },
+    {
+      "id": "tr4",
+      "prompt": "Hang Q for queen on the Christmas tree!",
+      "targetId": "queen",
+      "options": ["queen", "koala", "rabbit"]
+    },
+    {
+      "id": "tr5",
+      "prompt": "Hang Z for zebra on the Christmas tree!",
+      "targetId": "zebra",
+      "options": ["giraffe", "leopard", "zebra"]
+    }
+  ],
+  "chant": [
+    { "icon": "🍎", "text": "A, B, C, D — Apple, bat, cat, dog!", "action": "Clap 4 times" },
+    { "icon": "🧝", "text": "E, F, G, H — Elf, frog, giraffe, hat!", "action": "Put on a Santa hat" },
+    { "icon": "🐨", "text": "I, J, K, L — Iguana, jam, koala, leopard!", "action": "Wave both hands" },
+    { "icon": "🍊", "text": "M, N, O, P — Mouse, nut, orange, pig!", "action": "Rub your tummy" },
+    { "icon": "👑", "text": "Q, R, S, T — Queen, rabbit, sun, tea!", "action": "Hop like a rabbit" },
+    { "icon": "🎻", "text": "U, V, W — Umbrella, violin, wolf!", "action": "Play air violin" },
+    { "icon": "🎄", "text": "X, Y, Z — Xylophone, yo-yo, zebra! Merry Christmas!", "action": "Jump and cheer!" }
+  ],
+  "storyPages": [
+    {
+      "id": "st1",
+      "page": 1,
+      "text": "It is Christmas! Look! The elf has a Christmas hat.",
+      "scene": "elf_hat",
+      "question": "What letter is for elf?",
+      "options": [
+        { "text": "A", "correct": false },
+        { "text": "E", "correct": true },
+        { "text": "O", "correct": false }
+      ]
+    },
+    {
+      "id": "st2",
+      "page": 2,
+      "text": "Look! Cat, dog, and rabbit come to the Christmas party!",
+      "scene": "cat_yoyo",
+      "question": "Look at the picture! Who has a yo-yo?",
+      "options": [
+        { "text": "Cat", "correct": true },
+        { "text": "Dog", "correct": false },
+        { "text": "Rabbit", "correct": false }
+      ]
+    },
+    {
+      "id": "st3",
+      "page": 3,
+      "text": "Yum! Christmas food! Apple, nut, and orange are on the table.",
+      "scene": "party_food",
+      "question": "Look carefully! What is red?",
+      "options": [
+        { "text": "Apple", "correct": true },
+        { "text": "Nut", "correct": false },
+        { "text": "Orange", "correct": false }
+      ]
+    },
+    {
+      "id": "st4",
+      "page": 4,
+      "text": "Music time! Frog and pig play Christmas music!",
+      "scene": "music_time",
+      "question": "Look at the frog! What does the frog play?",
+      "options": [
+        { "text": "Violin", "correct": false },
+        { "text": "Xylophone", "correct": true },
+        { "text": "Hat", "correct": false }
+      ]
+    },
+    {
+      "id": "st5",
+      "page": 5,
+      "text": "It is snowing! Queen and koala walk to the Christmas tree.",
+      "scene": "snow_walk",
+      "question": "Look at the queen! What does she have?",
+      "options": [
+        { "text": "Umbrella", "correct": true },
+        { "text": "Sun", "correct": false },
+        { "text": "Bat", "correct": false }
+      ]
+    },
+    {
+      "id": "st6",
+      "page": 6,
+      "text": "Look! Giraffe, leopard, and zebra come to the tree!",
+      "scene": "safari_guests",
+      "question": "Who has black and white stripes?",
+      "options": [
+        { "text": "Giraffe", "correct": false },
+        { "text": "Zebra", "correct": true },
+        { "text": "Leopard", "correct": false }
+      ]
+    },
+    {
+      "id": "st7",
+      "page": 7,
+      "text": "Merry Christmas, A to Z! Mouse and wolf drink warm tea!",
+      "scene": "warm_tea",
+      "question": "Count! How many cups of tea?",
+      "options": [
+        { "text": "One", "correct": false },
+        { "text": "Two", "correct": true },
+        { "text": "Three", "correct": false }
+      ]
+    }
+  ],
+  "prizes": [
+    {
+      "minStars": 0,
+      "tier": "Bronze Christmas Explorer",
+      "medal": "🥉",
+      "headline": "Good job!",
+      "message": "You know A to Z! Play again to get more stars!"
+    },
+    {
+      "minStars": 8,
+      "tier": "Silver Christmas Star",
+      "medal": "🥈",
+      "headline": "Great job!",
+      "message": "Your Christmas tree is bright! You are an Alphabet Star!"
+    },
+    {
+      "minStars": 15,
+      "tier": "Gold Christmas Champion",
+      "medal": "🥇",
+      "headline": "Super! Merry Christmas!",
+      "message": "You are a Gold A to Z Champion!"
+    }
+  ]
+}
