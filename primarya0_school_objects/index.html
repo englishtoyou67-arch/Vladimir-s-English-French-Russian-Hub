@@ -394,7 +394,7 @@
           <circle cx="15" cy="49" r="3" fill="${color}"/>
           <path d="M21 22 Q25 16 33 17" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.55"/>`
       };
-      return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" role="img" aria-label="${type}">${map[type] || map.color_blob}</svg>`;
+      return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" role="img" aria-label="${id}">${map[id] || map.color_blob}</svg>`;
     }
 
     function renderMultiSVG(item, color, count = 1, customSize = null) {
@@ -971,9 +971,10 @@
         updateScoreUI();
         render();
       })
-      .catch(() => {
+      .catch((err) => {
+        console.error(err);
         document.getElementById('app').innerHTML =
-          `<div class="story-card"><h3>Could not load a0_school_objects_json.json</h3><p>Check that <code>a0_school_objects_json.json</code> is in the same folder and has valid JSON.</p></div>`;
+          `<div class="story-card"><h3>Could not load a0_school_objects_json.json</h3><p>${err.message}</p></div>`;
       });
   </script>
 </body>
