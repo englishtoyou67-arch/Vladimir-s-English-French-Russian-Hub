@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GCSE English Language Paper 1 Simulation — Susan Hill (Q1 &amp; Q2 · 15-Min Exam Sprint)</title>
+<style>
+  :root {
+    --bg-page: #f1f5f9;
+    --bg-card: #ffffff;
+    --aqa-navy: #0f172a;
+    --aqa-blue: #1d4ed8;
+    --aqa-teal: #0f766e;
+    --border-subtle: #cbd5e1;
+    --text-dark: #0f172a;
+    --text-muted: #475569;
+    --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    --font-serif: Georgia, 'Times New Roman', serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-dark);
+    line-height: 1.65;
+    padding-bottom: 64px;
+  }
+
+  /* Top Official-Style GCSE Exam Bar */
+  .exam-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--aqa-navy);
+    color: #ffffff;
+    padding: 12px 24px;
+    border-bottom: 3px solid #3b82f6;
+    box-shadow: 0 3px 14px rgba(15, 23, 42, 0.22);
+  }
+
+  .topbar-inner {
+    max-width: 1220px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    display: block;
+  }
+
+  .brand-sub {
+    font-size: 0.78rem;
+    color: #93c5fd;
+  }
+
+  .controls-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mode-switch {
+    display: inline-flex;
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 7px;
+    padding: 2px;
+  }
+
+  .mode-btn {
+    background: transparent;
+    color: #cbd5e1;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .mode-btn.active {
+    background: #2563eb;
+    color: #ffffff;
+  }
+
+  .candidate-field {
+    background: #1e293b;
+    border: 1px solid #64748b;
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    width: 185px;
+  }
+
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #1e293b;
+    border: 1px solid #3b82f6;
+    padding: 6px 12px;
+    border-radius: 8px;
+  }
+
+  .timer-lbl {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #93c5fd;
+  }
+
+  .timer-clock {
+    font-family: 'Courier New', monospace;
+    font-size: 1.08rem;
+    font-weight: 700;
+    min-width: 56px;
+    text-align: center;
+    color: #ffffff;
+  }
+
+  .timer-clock.warn { color: #fbbf24; }
+  .timer-clock.end { color: #f87171; }
+
+  .btn-ctrl {
+    background: #2563eb;
+    color: #ffffff;
+    border: 1px solid #60a5fa;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-ctrl:hover { background: #1d4ed8; }
+
+  /* Split-Screen GCSE Exam Workspace */
+  .workspace {
+    max-width: 1220px;
+    margin: 24px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1.12fr 1.08fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (max-width: 960px) {
+    .workspace { grid-template-columns: 1fr; }
+  }
+
+  .pane {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    overflow: hidden;
+  }
+
+  .pane-header {
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pane-header h2 {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--aqa-navy);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .pill-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .pane-body {
+    padding: 20px 22px;
+  }
+
+  /* Official GCSE Insert Credit Box */
+  .source-banner {
+    background: #f8fafc;
+    border: 1.5px solid #94a3b8;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    color: #0f172a;
+    margin-bottom: 14px;
+  }
+
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 12px;
+  }
+
+  .legend-q1 {
+    border-left: 4px solid #2563eb;
+    padding-left: 7px;
+  }
+
+  .legend-q2 {
+    border-left: 4px solid #0f766e;
+    padding-left: 7px;
+  }
+
+  .prose-extract {
+    font-family: var(--font-serif);
+    font-size: 0.99rem;
+    line-height: 1.84;
+    color: #0f172a;
+    max-height: 620px;
+    overflow-y: auto;
+    padding-right: 6px;
+  }
+
+  .prose-line {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 3px;
+  }
+
+  .ln {
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #64748b;
+    min-width: 28px;
+    user-select: none;
+  }
+
+  .q1-bracket {
+    border-left: 3.5px solid #2563eb;
+    padding-left: 10px;
+    background: #eff6ff;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 10px;
+    transition: all 0.2s ease;
+  }
+
+  .q2-bracket {
+    border-left: 3.5px solid #0f766e;
+    padding-left: 10px;
+    background: #f0fdfa;
+    border-radius: 0 6px 6px 0;
+    margin: 10px 0;
+    transition: all 0.2s ease;
+  }
+
+  .mid-prose {
+    padding-left: 13px;
+    margin-bottom: 8px;
+  }
+
+  /* Strict Exam Mode Overrides (Unannotated Official Insert Look) */
+  body.exam-mode .legend-row,
+  body.exam-mode .svg-card,
+  body.exam-mode .vocab-drawer {
+    display: none;
+  }
+
+  body.exam-mode .q1-bracket,
+  body.exam-mode .q2-bracket {
+    border-left: none;
+    background: transparent;
+    padding-left: 13px;
+    border-radius: 0;
+  }
+
+  body.exam-mode .target-phrase {
+    font-weight: normal;
+  }
+
+  body.study-mode .target-phrase {
+    font-weight: 700;
+  }
+
+  /* High-Quality SVG Illustration */
+  .svg-card {
+    margin-top: 18px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 16px;
+  }
+
+  /* 7 Target Expressions Glossary with Delayed Russian Toggle */
+  .vocab-drawer {
+    margin-top: 18px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 16px;
+  }
+
+  .vocab-row {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    background: #f8fafc;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .vocab-term {
+    font-weight: 700;
+    font-size: 0.89rem;
+    color: #0f172a;
+  }
+
+  .btn-ru {
+    background: #ffffff;
+    border: 1px solid #94a3b8;
+    color: #1e293b;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .btn-ru:hover { background: #e2e8f0; }
+
+  .ru-hidden {
+    display: none;
+    width: 100%;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #0f766e;
+    background: #f0fdfa;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-top: 4px;
+  }
+
+  .ru-hidden.show { display: block; }
+
+  /* Question 1 & Question 2 Blocks */
+  .q-section {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    background: #ffffff;
+  }
+
+  .q-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+
+  .q-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .q-marks {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #1d4ed8;
+    background: #eff6ff;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .q-prompt {
+    font-size: 0.93rem;
+    color: #1e293b;
+    margin-bottom: 12px;
+  }
+
+  .q1-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .q1-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .q1-num {
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: #1d4ed8;
+    min-width: 22px;
+  }
+
+  .q1-input {
+    width: 100%;
+    padding: 8px 11px;
+    border: 1.5px solid #94a3b8;
+    border-radius: 7px;
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    color: #0f172a;
+  }
+
+  .q1-input:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #2563eb;
+  }
+
+  .q2-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .metric-pill {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .q2-textarea {
+    width: 100%;
+    min-height: 230px;
+    padding: 13px 15px;
+    border: 1.5px solid #94a3b8;
+    border-radius: 8px;
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    line-height: 1.72;
+    color: #0f172a;
+    resize: vertical;
+  }
+
+  .q2-textarea:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #2563eb;
+  }
+
+  /* Action Bar & Mark Scheme Drawer */
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .btn-mark {
+    background: var(--aqa-navy);
+    color: #ffffff;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-mark:hover { background: #1e293b; }
+
+  .btn-txt {
+    background: var(--aqa-teal);
+    color: #ffffff;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-txt:hover { background: #115e59; }
+
+  .btn-reset {
+    background: #ffffff;
+    color: #334155;
+    border: 1.5px solid #cbd5e1;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-reset:hover { background: #f1f5f9; }
+
+  .mark-scheme-box {
+    display: none;
+    margin-top: 18px;
+    padding: 18px 20px;
+    border-radius: 10px;
+    background: #eff6ff;
+    border: 1.5px solid #93c5fd;
+    font-size: 0.91rem;
+    line-height: 1.68;
+  }
+
+  .mark-scheme-box.open { display: block; }
+</style>
+</head>
+<body class="exam-mode">
+
+  <!-- Top Official-Style GCSE Exam Header -->
+  <header class="exam-topbar">
+    <div class="topbar-inner">
+      <div>
+        <span class="brand-title">GCSE English Language Paper 1 Simulation — Section A: Questions 1 &amp; 2</span>
+        <span class="brand-sub">Source A: Susan Hill (1983) · Exam-Length Unseen Extract (~515 Words · 34 Lines) · 15-Minute Timer</span>
+      </div>
+
+      <div class="controls-group">
+        <div class="mode-switch" role="group" aria-label="Simulation Mode">
+          <button type="button" id="btnExamMode" class="mode-btn active" onclick="setMode('exam')">Exam Mode</button>
+          <button type="button" id="btnStudyMode" class="mode-btn" onclick="setMode('study')">Guided Study</button>
+        </div>
+        <input type="text" id="candidateName" class="candidate-field" value="Student (L1 Russian)" aria-label="Candidate Name">
+        <div class="timer-box">
+          <span class="timer-lbl">Time Left:</span>
+          <span id="clockReadout" class="timer-clock">15:00</span>
+          <button type="button" class="btn-ctrl" onclick="startClock()">Start</button>
+          <button type="button" class="btn-ctrl" onclick="pauseClock()">Pause</button>
+          <button type="button" class="btn-ctrl" onclick="resetClock()">Reset</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Split-Screen Unseen Literary Extract & Q1/Q2 Response Workspace -->
+  <main class="workspace">
+
+    <!-- Left Pane: Exam-Length Unseen Literary Extract (~515 Words, 34 Lines) -->
+    <section class="pane" aria-label="Unseen Literary Prose Extract by Susan Hill">
+      <div class="pane-header">
+        <h2>Source A: 20th-Century Literary Prose</h2>
+        <span class="pill-badge">~515 Words · 34 Lines</span>
+      </div>
+
+      <div class="pane-body">
+        <div class="source-banner">
+          <strong>Source A:</strong> Adapted from the Gothic novel <em>The Woman in Black</em> by British writer <strong>Susan Hill</strong> (published in 1983). Young solicitor Arthur Kipps walks along the tidal causeway toward Eel Marsh House as sea mist rolls across the salt marshes.
+        </div>
+
+        <div class="legend-row">
+          <span class="legend-q1">Blue Band: Lines 1–6 (Question 1 Focus)</span>
+          <span class="legend-q2">Teal Band: Lines 16–26 (Question 2 Focus)</span>
+        </div>
+
+        <div class="prose-extract">
+          <!-- LINES 1–6: Q1 RETRIEVAL ZONE -->
+          <div class="q1-bracket">
+            <div class="prose-line"><span class="ln">1</span><span>I stood at the edge of the shingle causeway at dusk, <span class="target-phrase">gazing at</span> the vast flat</span></div>
+            <div class="prose-line"><span class="ln">2</span><span>expanse of salt marsh stretching toward the estuary. In the distance, Eel Marsh</span></div>
+            <div class="prose-line"><span class="ln">3</span><span>House was <span class="target-phrase">barely visible</span> through the creeping sea haze, though I could just</span></div>
+            <div class="prose-line"><span class="ln">4</span><span><span class="target-phrase">make out</span> its tall stone chimneys and dark slate roof against the pale sky. Over</span></div>
+            <div class="prose-line"><span class="ln">5</span><span>the reed beds, a solitary curlew wheeled low in the cold wind before dropping</span></div>
+            <div class="prose-line"><span class="ln">6</span><span>into the reeds with a thin, mournful cry.</span></div>
+          </div>
+
+          <!-- LINES 7–15: NARRATIVE BRIDGE -->
+          <div class="mid-prose">
+            <div class="prose-line"><span class="ln">7</span><span>For several minutes I remained by the water's edge, listening to the slow</span></div>
+            <div class="prose-line"><span class="ln">8</span><span>sucking sound of the receding tide among the mudflats. No carriage road led</span></div>
+            <div class="prose-line"><span class="ln">9</span><span>across this lonely stretch of coast; only the narrow Nine Lives Causeway linked</span></div>
+            <div class="prose-line"><span class="ln">10</span><span>the mainland to the isolated house on its gravel spit. The air tasted sharply of</span></div>
+            <div class="prose-line"><span class="ln">11</span><span>salt and rotting seaweed, and a chill dampness began to seep through the wool of</span></div>
+            <div class="prose-line"><span class="ln">12</span><span>my overcoat. Telling myself that the old house held nothing more sinister than</span></div>
+            <div class="prose-line"><span class="ln">13</span><span>bundles of dusty legal papers, I tightened my grip on my leather satchel and</span></div>
+            <div class="prose-line"><span class="ln">14</span><span>stepped briskly onto the crunching stones before the evening fog thickened</span></div>
+            <div class="prose-line"><span class="ln">15</span><span>further.</span></div>
+          </div>
+
+          <!-- LINES 16–26: Q2 LANGUAGE ANALYSIS ZONE -->
+          <div class="q2-bracket">
+            <div class="prose-line"><span class="ln">16</span><span>Halfway across the causeway, I <span class="target-phrase">caught a glimpse of</span> a pale, motionless figure</span></div>
+            <div class="prose-line"><span class="ln">17</span><span>standing beside the ruined burial ground and stopped dead in my tracks.</span></div>
+            <div class="prose-line"><span class="ln">18</span><span>Suddenly, a woman dressed entirely in faded black <span class="target-phrase">came into view</span> near the</span></div>
+            <div class="prose-line"><span class="ln">19</span><span>broken churchyard wall, her gaunt face framed by a dark bonnet. She stood</span></div>
+            <div class="prose-line"><span class="ln">20</span><span>utterly rigid among the crooked gravestones, <span class="target-phrase">eyeing</span> me <span class="target-phrase">warily</span> with sunken,</span></div>
+            <div class="prose-line"><span class="ln">21</span><span>unblinking eyes as wisps of grey mist curled around the hem of her skirt. Not a</span></div>
+            <div class="prose-line"><span class="ln">22</span><span>fold of her heavy cloak stirred in the wind; her pale hands remained clasped</span></div>
+            <div class="prose-line"><span class="ln">23</span><span>together like cold marble against the shadows of the yew trees. Then, before I</span></div>
+            <div class="prose-line"><span class="ln">24</span><span>could call out a greeting across the wet gravel, she stepped backward behind a</span></div>
+            <div class="prose-line"><span class="ln">25</span><span>leaning headstone and <span class="target-phrase">vanished into thin air</span>, leaving the desolate graveyard</span></div>
+            <div class="prose-line"><span class="ln">26</span><span>completely deserted once more.</span></div>
+          </div>
+
+          <!-- LINES 27–34: CONCLUDING PARAGRAPH -->
+          <div class="mid-prose">
+            <div class="prose-line"><span class="ln">27</span><span>I hurried forward to the low stone wall and peered between the mossy slabs,</span></div>
+            <div class="prose-line"><span class="ln">28</span><span>fully expecting to find her sheltering from the wind behind the monument. Yet</span></div>
+            <div class="prose-line"><span class="ln">29</span><span>there were no footprints in the damp earth and no rustle among the brambles.</span></div>
+            <div class="prose-line"><span class="ln">30</span><span>Overhead, the sea mist closed in like a heavy curtain, blotting out the</span></div>
+            <div class="prose-line"><span class="ln">31</span><span>mainland shoreline behind me and leaving only the dark silhouette of Eel</span></div>
+            <div class="prose-line"><span class="ln">32</span><span>Marsh House ahead. My heart hammered against my ribs as I turned the iron</span></div>
+            <div class="prose-line"><span class="ln">33</span><span>key in the heavy oak door, acutely aware that the rising tide had already begun</span></div>
+            <div class="prose-line"><span class="ln">34</span><span>to lap over the stones I had just crossed.</span></div>
+          </div>
+        </div>
+
+        <!-- High-Quality Vector SVG Scene (Shown in Guided Study Mode) -->
+        <div class="svg-card">
+          <svg viewBox="0 0 520 140" width="100%" height="auto" role="img" aria-label="Eel Marsh Causeway Haze and Churchyard Figure Illustration">
+            <defs>
+              <linearGradient id="marshSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#cbd5e1"/>
+                <stop offset="100%" stop-color="#f8fafc"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="516" height="136" rx="10" fill="url(#marshSky)" stroke="#94a3b8" stroke-width="1.5"/>
+            <!-- Left: Lines 1-6 Salt Marsh & Eel Marsh House -->
+            <rect x="14" y="14" width="238" height="112" rx="8" fill="#ffffff" stroke="#bfdbfe"/>
+            <text x="133" y="33" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e3a8a">Lines 1–6: Salt Marsh &amp; House</text>
+            <!-- House Silhouette -->
+            <rect x="108" y="54" width="46" height="28" fill="#334155"/>
+            <polygon points="104,54 158,54 131,39" fill="#1e293b"/>
+            <rect x="114" y="42" width="6" height="12" fill="#1e293b"/>
+            <rect x="142" y="42" width="6" height="12" fill="#1e293b"/>
+            <!-- Creeping Sea Haze -->
+            <path d="M 30 74 Q 90 66 150 74 T 236 72" stroke="#94a3b8" stroke-width="3" fill="none" stroke-dasharray="6,4"/>
+            <path d="M 28 88 Q 130 82 238 88" stroke="#64748b" stroke-width="2" fill="none"/>
+            <text x="133" y="118" font-size="10.5" text-anchor="middle" fill="#334155">House barely visible through sea haze</text>
+
+            <!-- Right: Lines 16-26 Churchyard & Figure -->
+            <rect x="268" y="14" width="238" height="112" rx="8" fill="#ffffff" stroke="#99f6e4"/>
+            <text x="387" y="33" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f766e">Lines 16–26: Churchyard Wall</text>
+            <!-- Gravestones & Figure -->
+            <rect x="318" y="68" width="12" height="24" rx="5" fill="#64748b"/>
+            <rect x="434" y="72" width="12" height="20" rx="4" fill="#64748b" transform="rotate(8 434 72)"/>
+            <circle cx="386" cy="54" r="6" fill="#0f172a"/>
+            <polygon points="376,92 396,92 391,61 381,61" fill="#0f172a"/>
+            <line x1="286" y1="92" x2="488" y2="92" stroke="#475569" stroke-width="2.5"/>
+            <text x="387" y="118" font-size="10.5" text-anchor="middle" fill="#334155">Eyeing warily → vanished into thin air</text>
+          </svg>
+        </div>
+
+        <!-- 7 Target Expressions Reference (Shown in Guided Study Mode) -->
+        <div class="vocab-drawer">
+          <h3 style="font-size:0.93rem;color:#0f172a;margin-bottom:8px;">7 Target Expressions from Class (Click to Reveal Russian)</h3>
+          <div class="vocab-row">
+            <span class="vocab-term">1. gaze at [something]</span>
+            <button type="button" class="btn-ru" onclick="toggleRu('ru1', this)">Translate into Russian</button>
+            <div id="ru1" class="ru-hidden">пристально смотреть / любоваться чем-либо</div>
+          </div>
+          <div class="vocab-row">
+            <span class="vocab-term">2. barely visible</span>
+            <button type="button" class="btn-ru" onclick="toggleRu('ru2', this)">Translate into Russian</button>
+            <div id="ru2" class="ru-hidden">едва видимый</div>
+          </div>
+          <div class="vocab-row">
+            <span class="vocab-term">3. make [something] out</span>
+            <button type="button" class="btn-ru" onclick="toggleRu('ru3', this)">Translate into Russian</button>
+            <div id="ru3" class="ru-hidden">разглядеть / разобрать с трудом</div>
+          </div>
+          <div class="vocab-row">
+            <span class="vocab-term">4. catch a glimpse of [something]</span>
+            <button type="button" class="btn-ru" onclick="toggleRu('ru4', this)">Translate into Russian</button>
+            <div id="ru4" class="ru-hidden">увидеть мельком / бросить беглый взгляд на</div>
+          </div>
+          <div class="vocab-row">
+            <span class="vocab-term">5. come into view</span>
+            <button type="button" class="btn-ru" onclick="toggleRu('ru5', this)">Translate into Russian</button>
+            <div id="ru5" class="ru-hidden">появиться в поле зрения / показаться</div>
+          </div>
+          <div class="vocab-row">
+            <span class="vocab-term">6. eye [someone] warily</span>
+            <button type="button" class="btn-ru" onclick="toggleRu('ru6', this)">Translate into Russian</button>
+            <div id="ru6" class="ru-hidden">настороженно разглядывать / поглядывать с опаской</div>
+          </div>
+          <div class="vocab-row">
+            <span class="vocab-term">7. vanish into thin air</span>
+            <button type="button" class="btn-ru" onclick="toggleRu('ru7', this)">Translate into Russian</button>
+            <div id="ru7" class="ru-hidden">исчезнуть бесследно / раствориться в воздухе</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Pane: Section A Q1 (4 Marks) & Q2 (8 Marks) + Mark Scheme + .TXT Extractor -->
+    <section class="pane" aria-label="GCSE Paper 1 Questions 1 and 2">
+      <div class="pane-header">
+        <h2>Section A: Reading Responses (12 Marks Total)</h2>
+        <span class="pill-badge">15 Mins Total</span>
+      </div>
+
+      <div class="pane-body">
+
+        <!-- QUESTION 1: Retrieval & Deduction (4 Marks · AO1 · 5 mins) -->
+        <div class="q-section">
+          <div class="q-head">
+            <span class="q-title">Question 1 — Retrieval &amp; Deduction</span>
+            <span class="q-marks">4 Marks · AO1 · ~5 Mins</span>
+          </div>
+          <p class="q-prompt">Read again the first part of the source, from <strong>lines 1 to 6</strong>. List <strong>four</strong> things about the landscape and Eel Marsh House from this part of the source.</p>
+
+          <div class="q1-grid">
+            <div class="q1-row">
+              <span class="q1-num">1.</span>
+              <input type="text" class="q1-input" id="q1_1" oninput="autoStart()" placeholder="Fact 1 from lines 1–6..." aria-label="Question 1 Point 1">
+            </div>
+            <div class="q1-row">
+              <span class="q1-num">2.</span>
+              <input type="text" class="q1-input" id="q1_2" oninput="autoStart()" placeholder="Fact 2 from lines 1–6..." aria-label="Question 1 Point 2">
+            </div>
+            <div class="q1-row">
+              <span class="q1-num">3.</span>
+              <input type="text" class="q1-input" id="q1_3" oninput="autoStart()" placeholder="Fact 3 from lines 1–6..." aria-label="Question 1 Point 3">
+            </div>
+            <div class="q1-row">
+              <span class="q1-num">4.</span>
+              <input type="text" class="q1-input" id="q1_4" oninput="autoStart()" placeholder="Fact 4 from lines 1–6..." aria-label="Question 1 Point 4">
+            </div>
+          </div>
+        </div>
+
+        <!-- QUESTION 2: Language Analysis (8 Marks · AO2 · 10 mins) -->
+        <div class="q-section">
+          <div class="q-head">
+            <span class="q-title">Question 2 — Language Analysis</span>
+            <span class="q-marks">8 Marks · AO2 · ~10 Mins</span>
+          </div>
+          <p class="q-prompt">Look in detail at this extract, from <strong>lines 16 to 26</strong> of the source. How does the writer use language here to describe the woman in black and create an eerie atmosphere?</p>
+          <p class="q-prompt" style="font-size:0.86rem;color:#334155;">You could include the writer's choice of:</p>
+          <ul style="margin-left:20px;margin-bottom:12px;font-size:0.86rem;color:#334155;">
+            <li>words and phrases</li>
+            <li>language features and techniques</li>
+            <li>sentence forms.</li>
+          </ul>
+
+          <div class="q2-metrics">
+            <span class="metric-pill">Q2 Word Count: <span id="q2Words">0</span> words (Aim: 140–190)</span>
+            <span class="metric-pill">Micro-Quotes Detected: <span id="q2Quotes">0</span></span>
+          </div>
+
+          <textarea id="q2Response" class="q2-textarea" oninput="analyzeQ2Live()" placeholder="Write 2–3 focused analytical paragraphs referring to the writer (Susan Hill / Hill), embedding short quotations from lines 16–26, and analyzing how word choices, imagery, and sentence forms create an eerie atmosphere..."></textarea>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-bar">
+          <button type="button" class="btn-mark" onclick="revealMarkScheme()">Submit &amp; View Official Mark Scheme</button>
+          <button type="button" class="btn-txt" onclick="exportTxtReport()">Extract Results (.TXT File)</button>
+          <button type="button" class="btn-reset" onclick="resetSimulation()">Reset Exam</button>
+        </div>
+
+        <!-- Official GCSE Mark Scheme & Model Grade 7-8 Answers -->
+        <div id="markSchemeBox" class="mark-scheme-box">
+          <h3 style="color:#0f172a;font-size:1.04rem;margin-bottom:8px;">GCSE Paper 1 Mark Scheme &amp; Model Grade 7–8 Answers</h3>
+
+          <p><strong>Question 1 — Indicative Content (AO1 · 1 mark per valid point from lines 1–6, max 4 marks):</strong></p>
+          <ul style="margin-left:20px;margin-top:4px;margin-bottom:12px;">
+            <li>A vast flat expanse of salt marsh stretched toward the estuary (lines 1–2).</li>
+            <li>Eel Marsh House was barely visible through the creeping sea haze (lines 2–3).</li>
+            <li>The house had tall stone chimneys and a dark slate roof (line 4).</li>
+            <li>A solitary curlew wheeled low in the cold wind / dropped into the reeds with a thin, mournful cry (lines 4–6).</li>
+          </ul>
+
+          <p><strong>Question 2 — Model Grade 7–8 AO2 Response (8 Marks · Credits Susan Hill):</strong></p>
+          <p style="margin-top:6px;font-family:var(--font-serif);">Initially, the writer Susan Hill builds quiet unease through verbs of gradual discovery. Writing that the narrator "caught a glimpse of a pale, motionless figure" conveys a fleeting, uncertain sight that immediately alerts the reader, before the woman "came into view" beside the broken wall. Hill's contrast between brief peripheral motion and sudden visibility heightens the narrator's shock.</p>
+          <p style="margin-top:6px;font-family:var(--font-serif);">Furthermore, Hill intensifies the Gothic atmosphere by describing the figure "eyeing me warily with sunken, unblinking eyes." The verb "eyeing" paired with the cautious adverb "warily" creates an unsettling sense of mutual suspicion, while the simile "clasped together like cold marble" associates her stillness with a tomb statue. Finally, the figurative idiom "vanished into thin air" accelerates the sentence's pace, making her disappearance behind the headstone feel supernatural and leaving the graveyard "utterly deserted."</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+<script>
+  /* =========================================================================
+     1. EXAM MODE VS GUIDED STUDY MODE TOGGLE
+  ========================================================================= */
+  function setMode(mode) {
+    const body = document.body;
+    const btnExam = document.getElementById('btnExamMode');
+    const btnStudy = document.getElementById('btnStudyMode');
+    if (mode === 'study') {
+      body.classList.remove('exam-mode');
+      body.classList.add('study-mode');
+      btnStudy.classList.add('active');
+      btnExam.classList.remove('active');
+    } else {
+      body.classList.remove('study-mode');
+      body.classList.add('exam-mode');
+      btnExam.classList.add('active');
+      btnStudy.classList.remove('active');
+    }
+  }
+
+  /* =========================================================================
+     2. DELAYED RUSSIAN TRANSLATION TOGGLE
+  ========================================================================= */
+  function toggleRu(id, btn) {
+    const el = document.getElementById(id);
+    const open = el.classList.toggle('show');
+    btn.textContent = open ? 'Hide Russian' : 'Translate into Russian';
+  }
+
+  /* =========================================================================
+     3. 15-MINUTE GCSE Q1 + Q2 COUNTDOWN TIMER (900 SECONDS)
+  ========================================================================= */
+  const TOTAL_SEC = 900;
+  let secLeft = TOTAL_SEC;
+  let timerId = null;
+
+  function fmtTime(s) {
+    const m = String(Math.floor(s / 60)).padStart(2, '0');
+    const r = String(s % 60).padStart(2, '0');
+    return m + ':' + r;
+  }
+
+  function renderClock() {
+    const el = document.getElementById('clockReadout');
+    el.textContent = fmtTime(secLeft);
+    el.classList.remove('warn', 'end');
+    if (secLeft === 0) el.classList.add('end');
+    else if (secLeft <= 180) el.classList.add('warn');
+  }
+
+  function startClock() {
+    if (timerId || secLeft <= 0) return;
+    timerId = setInterval(() => {
+      if (secLeft > 0) {
+        secLeft--;
+        renderClock();
+      } else {
+        pauseClock();
+        revealMarkScheme();
+      }
+    }, 1000);
+  }
+
+  function pauseClock() {
+    clearInterval(timerId);
+    timerId = null;
+  }
+
+  function resetClock() {
+    pauseClock();
+    secLeft = TOTAL_SEC;
+    renderClock();
+  }
+
+  function autoStart() {
+    if (!timerId && secLeft === TOTAL_SEC) startClock();
+  }
+
+  /* =========================================================================
+     4. LIVE Q2 WORD & MICRO-QUOTE TRACKER
+  ========================================================================= */
+  function analyzeQ2Live() {
+    autoStart();
+    const text = document.getElementById('q2Response').value;
+    const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+    document.getElementById('q2Words').textContent = words;
+
+    const quoteMatches = text.match(/["'“”‘’][^"'“”‘’]{2,65}["'“”‘’]/g);
+    document.getElementById('q2Quotes').textContent = quoteMatches ? quoteMatches.length : 0;
+  }
+
+  function revealMarkScheme() {
+    pauseClock();
+    document.getElementById('markSchemeBox').classList.add('open');
+  }
+
+  function resetSimulation() {
+    resetClock();
+    ['q1_1', 'q1_2', 'q1_3', 'q1_4'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('q2Response').value = '';
+    document.getElementById('markSchemeBox').classList.remove('open');
+    analyzeQ2Live();
+  }
+
+  /* =========================================================================
+     5. CLEAN .TXT RESULT EXTRACTOR
+  ========================================================================= */
+  function exportTxtReport() {
+    pauseClock();
+    const candidate = document.getElementById('candidateName').value.trim() || 'Student';
+    const usedSec = TOTAL_SEC - secLeft;
+
+    const q1Lines = [
+      '1. ' + (document.getElementById('q1_1').value.trim() || '[blank]'),
+      '2. ' + (document.getElementById('q1_2').value.trim() || '[blank]'),
+      '3. ' + (document.getElementById('q1_3').value.trim() || '[blank]'),
+      '4. ' + (document.getElementById('q1_4').value.trim() || '[blank]')
+    ];
+
+    const q2Text = document.getElementById('q2Response').value.trim() || '[No Question 2 response entered]';
+    const q2Words = document.getElementById('q2Words').textContent;
+    const q2Quotes = document.getElementById('q2Quotes').textContent;
+
+    const report = [
+      '======================================================================',
+      'GCSE ENGLISH LANGUAGE PAPER 1 SIMULATION (Q1 & Q2) — SUBMISSION REPORT',
+      '======================================================================',
+      'Candidate: ' + candidate,
+      'Paper: Paper 1 — Explorations in Creative Reading (Section A: Q1 & Q2)',
+      'Source A: Adapted from "The Woman in Black" by Susan Hill (1983)',
+      'Date: ' + new Date().toLocaleString(),
+      'Time Used: ' + fmtTime(usedSec) + ' / 15:00',
+      '======================================================================',
+      '',
+      'QUESTION 1 — RETRIEVAL & DEDUCTION (LINES 1-6 · AO1 · 4 MARKS):',
+      ...q1Lines,
+      '',
+      'Q1 OFFICIAL MARK SCHEME KEY:',
+      '- A vast flat expanse of salt marsh stretched toward the estuary.',
+      '- Eel Marsh House was barely visible through the creeping sea haze.',
+      '- The house had tall stone chimneys and a dark slate roof.',
+      '- A solitary curlew wheeled low in the cold wind / dropped into the reeds with a thin, mournful cry.',
+      '',
+      '----------------------------------------------------------------------',
+      'QUESTION 2 — LANGUAGE ANALYSIS (LINES 16-26 · AO2 · 8 MARKS):',
+      'Word Count: ' + q2Words + ' words | Micro-Quotes Cited: ' + q2Quotes,
+      '----------------------------------------------------------------------',
+      q2Text,
+      '',
+      '======================================================================'
+    ].join('\n');
+
+    const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'GCSE_Paper1_Susan_Hill_Homework_' + candidate.replace(/[^a-zA-Z0-9]/g, '_') + '.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+</script>
+</body>
+</html>
