@@ -15,19 +15,22 @@
       background-color: #f7fafc;
     }
     .container {
-      background: #ffffff;
+      background-color: rgba(255, 255, 255, 0.6);
       padding: 30px;
       border-radius: 12px;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.7);
     }
     h1 {
-      color: #1a202c;
-      font-size: 1.8rem;
+      color: #1a365d;
+      text-align: center;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
       margin: 0 0 8px 0;
     }
     p.subtitle {
-      color: #718096;
-      margin: 0 0 28px 0;
+      text-align: center;
+      color: #1a365d;
+      font-size: 1.2rem;
+      margin-bottom: 24px;
     }
     h2 {
       font-size: 1.2rem;
@@ -43,7 +46,13 @@
     ul.game-list li {
       margin-bottom: 10px;
     }
-
+body {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)), url("bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
     /* Common Button Structure */
     ul.game-list a {
       display: flex;
@@ -132,10 +141,10 @@
     }
   </style>
   <link rel="stylesheet" href="https://www.htmlcommentbox.com/static/skins/bootstrap/twitter-bootstrap.css?v=0">
-</head>
+ </head>
 <body>
   <div class="container">
-    <h1>Vladimir's Language Games Hub</h1>
+    <h1>🎓 Vladimir's Language Learning Lab</h1>
     <img src="myphoto.jpeg" alt="my photo" style="width: 320px; max-width: 100%; height: auto; border-radius: 12px; border: 4px solid #1a365d; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15); display: block; margin: 0 auto 16px;">
     <p class="subtitle"><strong>Select a file to practice vocabulary, grammar, and idioms.</strong></p>
 
@@ -175,21 +184,33 @@
       <h2> English For Academic Exams /Level A2-C1</h2>
       <ul class="game-list">
         <li>
+           <li>
+          <a href="C1_GCSE_P1_Q1_Q2_Simul_Susan_Hill.html">
+            <span>C1 GCSE Paper 1 Questions 1-2. Susan Hill. The Woman In Black (Sight).</span>
+            <span>→</span>
+          </a>
+        <li>
           <li>
           <a href="C1TOEFL_Listening-Task_D_Wave_Mechanics.html">
-            <span>C1 TOEFL_Listening_AcademicTalk_WaveMechanics</span>
+            <span>C1 TOEFL Listening Simulation: Academic Talk - Wave Mechanics</span>
+            <span>→</span>
+          </a>
+        <li>
+          <li>
+          <a href="C1_TOEFLSimul_Reading_TaskC_Electricity.html">
+            <span>C1 TOEFL Reading Simulation: Task C - Electricity</span>
             <span>→</span>
           </a>
         </li>
         <li>
           <a href="C1TOEFLMotion.html">
-            <span>C1 TOEFL_Motion and Modern Spaces_Writing Task C</span>
+            <span> C1 TOEFL Writing Simulation: Task C - Motion and Modern Spaces.</span>
             <span>→</span>
           </a>
         </li>
         <li>
           <a href="21.1.IELTS_Speaking_Identity_and_Curated_Travel.html">
-            <span>21.1.IELTS Speaking: Identity & Travel</span>
+            <span>21.1.IELTS Speaking Practice Guide: Identity & Travel</span>
             <span>→</span>
           </a>
         </li>
