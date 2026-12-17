@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Academic Listening Part 2 Simulation — Working as a Makeup Trainee (Max · Band 6.0 → 7.5)</title>
+<style>
+  :root {
+    --bg-page: #f1f5f9;
+    --bg-card: #ffffff;
+    --ielts-navy: #0f172a;
+    --ielts-red: #b91c1c;
+    --ielts-blue: #1d4ed8;
+    --ielts-teal: #0f766e;
+    --border-subtle: #cbd5e1;
+    --text-dark: #0f172a;
+    --text-muted: #475569;
+    --ok-bg: #dcfce7;
+    --ok-border: #16a34a;
+    --ok-text: #14532d;
+    --err-bg: #fee2e2;
+    --err-border: #dc2626;
+    --err-text: #7f1d1d;
+    --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    --font-serif: Georgia, 'Times New Roman', serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-dark);
+    line-height: 1.65;
+    padding-bottom: 64px;
+  }
+
+  /* Official-Style Top IELTS Exam Bar */
+  .exam-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--ielts-navy);
+    color: #ffffff;
+    padding: 12px 24px;
+    border-bottom: 3px solid #dc2626;
+    box-shadow: 0 3px 14px rgba(15, 23, 42, 0.25);
+  }
+
+  .topbar-inner {
+    max-width: 1220px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    display: block;
+  }
+
+  .brand-sub {
+    font-size: 0.78rem;
+    color: #cbd5e1;
+  }
+
+  .controls-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .candidate-field {
+    background: #1e293b;
+    border: 1px solid #64748b;
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    width: 195px;
+  }
+
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #1e293b;
+    border: 1px solid #f87171;
+    padding: 6px 12px;
+    border-radius: 8px;
+  }
+
+  .timer-lbl {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #fca5a5;
+  }
+
+  .timer-clock {
+    font-family: 'Courier New', monospace;
+    font-size: 1.08rem;
+    font-weight: 700;
+    min-width: 56px;
+    text-align: center;
+    color: #ffffff;
+  }
+
+  .timer-clock.warn { color: #fbbf24; }
+  .timer-clock.end { color: #f87171; }
+
+  .btn-ctrl {
+    background: #dc2626;
+    color: #ffffff;
+    border: 1px solid #f87171;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-ctrl:hover { background: #b91c1c; }
+
+  /* Main Container */
+  .container {
+    max-width: 1180px;
+    margin: 24px auto;
+    padding: 0 20px;
+  }
+
+  /* Audio Player Bar */
+  .audio-console {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn-play {
+    background: #0f766e;
+    color: #ffffff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 7px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-play:hover { background: #115e59; }
+
+  .btn-sub {
+    background: #ffffff;
+    color: #1e293b;
+    border: 1.5px solid #94a3b8;
+    padding: 7px 13px;
+    border-radius: 7px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-sub:hover { background: #f1f5f9; }
+
+  /* Split-Screen Exam Workspace */
+  .workspace {
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr;
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 26px;
+  }
+
+  @media (max-width: 960px) {
+    .workspace { grid-template-columns: 1fr; }
+  }
+
+  .pane {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    overflow: hidden;
+  }
+
+  .pane-header {
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pane-header h2 {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--ielts-navy);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .pill-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .pane-body {
+    padding: 20px 22px;
+  }
+
+  /* Questions 11-16 */
+  .q-block {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 13px;
+    background: #ffffff;
+  }
+
+  .q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+
+  .q-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .q-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .opt-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .choice-btn {
+    text-align: left;
+    width: 100%;
+    padding: 9px 13px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 7px;
+    background: #f8fafc;
+    color: #1e293b;
+    font-family: var(--font-sans);
+    font-size: 0.91rem;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .choice-btn:hover:not(:disabled) {
+    background: #eff6ff;
+    border-color: #60a5fa;
+  }
+
+  .choice-btn.picked {
+    background: #dbeafe;
+    border-color: #2563eb;
+    color: #1e3a8a;
+    font-weight: 600;
+  }
+
+  .choice-btn.ans-ok {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok-text);
+    font-weight: 700;
+  }
+
+  .choice-btn.ans-bad {
+    background: var(--err-bg);
+    border-color: var(--err-border);
+    color: var(--err-text);
+  }
+
+  .rationale {
+    display: none;
+    margin-top: 9px;
+    padding: 10px 13px;
+    border-radius: 7px;
+    background: #f8fafc;
+    border-left: 4px solid var(--ielts-blue);
+    font-size: 0.86rem;
+    color: #1e293b;
+  }
+
+  .rationale.show { display: block; }
+
+  /* Questions 17-20 Box & Matching */
+  .code-box {
+    border: 2px solid #0f172a;
+    border-radius: 8px;
+    padding: 12px 16px;
+    background: #f8fafc;
+    margin-bottom: 14px;
+  }
+
+  .code-box ul {
+    list-style: none;
+    font-weight: 700;
+    font-size: 0.92rem;
+    line-height: 1.75;
+  }
+
+  .match-item {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 11px 14px;
+    margin-bottom: 10px;
+    background: #ffffff;
+  }
+
+  .match-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .match-select {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1.5px solid #94a3b8;
+    font-weight: 700;
+    font-size: 0.88rem;
+    background: #f8fafc;
+  }
+
+  .match-select.ans-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+  .match-select.ans-bad { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+
+  /* Gated Transcript & 5 Collocations with Delayed Russian Toggle */
+  .transcript-drawer {
+    display: none;
+    margin-top: 16px;
+    padding: 16px 18px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border-left: 4px solid #0f766e;
+    font-family: var(--font-serif);
+    font-size: 0.93rem;
+    line-height: 1.72;
+  }
+
+  .transcript-drawer.open { display: block; }
+  .transcript-drawer p { margin-bottom: 10px; }
+
+  .vocab-row {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    background: #f8fafc;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .vocab-term {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: #0f172a;
+  }
+
+  .btn-ru {
+    background: #ffffff;
+    border: 1px solid #94a3b8;
+    color: #1e293b;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .btn-ru:hover { background: #e2e8f0; }
+
+  .ru-hidden {
+    display: none;
+    width: 100%;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #0f766e;
+    background: #f0fdfa;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-top: 4px;
+  }
+
+  .ru-hidden.show { display: block; }
+
+  /* Score Summary Banner */
+  .score-banner {
+    display: none;
+    background: #eff6ff;
+    border: 1.5px solid #93c5fd;
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-top: 14px;
+  }
+
+  .score-banner.show { display: block; }
+
+  .band-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .band-box {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 9px 12px;
+  }
+
+  .band-box strong {
+    display: block;
+    font-size: 0.73rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .band-val {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--ielts-navy);
+    margin-top: 2px;
+  }
+
+  /* =========================================================================
+     METACOGNITIVE SELF-EVALUATION SECTION (REQUIRED EVEN AT 100%)
+  ========================================================================= */
+  .self-eval-card {
+    background: #ffffff;
+    border: 2px solid #93c5fd;
+    border-radius: 14px;
+    padding: 24px 26px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+
+  .self-eval-header {
+    border-bottom: 1.5px solid #e2e8f0;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+
+  .self-eval-header h2 {
+    font-size: 1.18rem;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+
+  .protocol-guide {
+    background: #f8fafc;
+    border-left: 4px solid #1d4ed8;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 0.91rem;
+  }
+
+  .protocol-guide ol {
+    margin-left: 20px;
+    margin-top: 6px;
+  }
+
+  .protocol-guide li {
+    margin-bottom: 5px;
+  }
+
+  .scheme-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 0.87rem;
+  }
+
+  .scheme-table th, .scheme-table td {
+    border: 1px solid #cbd5e1;
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .scheme-table th {
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-weight: 800;
+  }
+
+  .audit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .audit-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 12px;
+  }
+
+  .audit-box label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 6px;
+  }
+
+  .audit-box select {
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid #94a3b8;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: #ffffff;
+  }
+
+  .reflection-label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 10px 0 5px;
+  }
+
+  .reflection-box {
+    width: 100%;
+    min-height: 76px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1.5px solid #94a3b8;
+    font-family: var(--font-sans);
+    font-size: 0.91rem;
+    resize: vertical;
+  }
+
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .btn-submit {
+    background: var(--ielts-navy);
+    color: #ffffff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-submit:hover { background: #1e293b; }
+
+  .btn-export {
+    background: var(--ielts-teal);
+    color: #ffffff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-export:hover { background: #115e59; }
+
+  .btn-reset {
+    background: #ffffff;
+    color: #334155;
+    border: 1.5px solid #cbd5e1;
+    padding: 11px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-reset:hover { background: #f1f5f9; }
+</style>
+</head>
+<body>
+
+  <!-- Sticky Top IELTS Exam Header -->
+  <header class="exam-topbar">
+    <div class="topbar-inner">
+      <div>
+        <span class="brand-title">IELTS Academic Listening Simulation — Part 2 (Questions 11–20)</span>
+        <span class="brand-sub">Candidate: Max (18, L1 Russian · B1–B2) · Target: Band 6.0 → 7.5 · Official Part 2 Timing: 06:30</span>
+      </div>
+
+      <div class="controls-group">
+        <input type="text" id="candidateName" class="candidate-field" value="Max (18, L1 Russian)" aria-label="Candidate Name">
+        <div class="timer-box">
+          <span class="timer-lbl">Time Left:</span>
+          <span id="clockReadout" class="timer-clock">06:30</span>
+          <button type="button" class="btn-ctrl" onclick="startClock()">Start</button>
+          <button type="button" class="btn-ctrl" onclick="pauseClock()">Pause</button>
+          <button type="button" class="btn-ctrl" onclick="resetClock()">Reset</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Audio Simulation Console -->
+    <div class="audio-console">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+        <strong style="font-size:0.93rem;color:#0f172a;">Part 2 Podcast Audio (Ian &amp; Claire Lemarre):</strong>
+        <button type="button" class="btn-play" onclick="playFullPart2()">▶ Play Part 2 Audio</button>
+        <button type="button" class="btn-sub" onclick="pauseFullPart2()">❚❚ Pause</button>
+        <button type="button" class="btn-sub" onclick="stopFullPart2()">■ Stop</button>
+        <span id="ttsStatus" style="font-size:0.84rem;font-weight:700;color:#0f766e;">Ready</span>
+      </div>
+      <button type="button" class="btn-sub" onclick="toggleTranscript()">Show / Hide Full Audio Script (Post-Test Audit)</button>
+    </div>
+
+    <!-- Split-Screen Questions 11-16 & Questions 17-20 -->
+    <div class="workspace">
+
+      <!-- Left Pane: Questions 11-16 (3-Option Official IELTS Format) -->
+      <section class="pane" aria-label="Questions 11 to 16">
+        <div class="pane-header">
+          <h2>Questions 11–16: Working as a Makeup Trainee</h2>
+          <span class="pill-badge">Choose A, B or C</span>
+        </div>
+
+        <div class="pane-body">
+          <!-- Q11 (Static key: A) -->
+          <div class="q-block" data-qnum="11" data-qlabel="Q11 (Low-budget films)">
+            <div class="q-head">
+              <span class="q-title">11. What should trainees always expect to get when working on low budget short films?</span>
+              <span class="q-tag">Q11 · Paraphrase</span>
+            </div>
+            <div class="opt-stack">
+              <button type="button" class="choice-btn" data-ok="true" onclick="pickMCQ(this, 11)">A) travel expenses</button>
+              <button type="button" class="choice-btn" data-ok="false" onclick="pickMCQ(this, 11)">B) a minimum wage</button>
+              <button type="button" class="choice-btn" data-ok="false" onclick="pickMCQ(this, 11)">C) meals</button>
+            </div>
+            <div class="rationale" id="rat-11"></div>
+          </div>
+
+          <!-- Q12 (Static key: B) -->
+          <div class="q-block" data-qnum="12" data-qlabel="Q12 (Big budget films)">
+            <div class="q-head">
+              <span class="q-title">12. According to the speaker, on big budget films trainees may get experience of</span>
+              <span class="q-tag">Q12 · Exclusion Trap</span>
+            </div>
+            <div class="opt-stack">
+              <button type="button" class="choice-btn" data-ok="false" onclick="pickMCQ(this, 12)">A) makeup for special effects.</button>
+              <button type="button" class="choice-btn" data-ok="true" onclick="pickMCQ(this, 12)">B) working with different ethnicities.</button>
+              <button type="button" class="choice-btn" data-ok="false" onclick="pickMCQ(this, 12)">C) creating a variety of hair styles.</button>
+            </div>
+            <div class="rationale" id="rat-12"></div>
+          </div>
+
+          <!-- Q13 (Static key: C -> wait: let's keep exact official options A, B, C and shuffle at runtime!) -->
+          <div class="q-block" data-qnum="13" data-qlabel="Q13 (Department problem)">
+            <div class="q-head">
+              <span class="q-title">13. The speaker says a problem for makeup artists is</span>
+              <span class="q-tag">Q13 · Contrast Clause</span>
+            </div>
+            <div class="opt-stack">
+              <button type="button" class="choice-btn" data-ok="false" onclick="pickMCQ(this, 13)">A) being shouted at by their supervisor.</button>
+              <button type="button" class="choice-btn" data-ok="false" onclick="pickMCQ(this, 13)">B) waiting around for hours doing nothing.</button>
+              <button type="button" class="choice-btn" data-ok="true" onclick="pickMCQ(this, 13)">C) dealing with difficult directors.</button>
+            </div>
+            <div class="rationale" id="rat-13"></div>
+          </div>
+
+          <!-- Q14 (Static key: B) -->
+          <div class="q-block" data-qnum="14" data-qlabel="Q14 (Meeting famous actors)">
+            <div class="q-head">
+              <span class="q-title">14. How did the speaker feel when she met famous actors for the first time?</span>
+              <span class="q-tag">Q14 · Behavioural Cue</span>
+            </div>
+            <div class="opt-stack">
+              <button type="button" class="choice-btn" data-ok="false" onclick="pickMCQ(this, 14)">A) very proud</button>
+              <button type="button" class="choice-btn" data-ok="true" onclick="pickMCQ(this, 14)">B) very shy</button>
+              <button type="button" class="choice-btn" data-ok="false" onclick="pickMCQ(this, 14)">C) very disappointed</button>
+            </div>
+            <div class="rationale" id="rat-14"></div>
+          </div>
+
+          <!-- Q15 (Static key: A) -->
+          <div class="q-block" data-qnum="15" data-qlabel="Q15 (Makeup kits)">
+            <div class="q-head">
+              <span class="q-title">15. What advice does the speaker give about makeup kits?</span>
+              <span class="q-tag">Q15 · Scope Trap</span>
+            </div>
+            <div class="opt-stack">
+              <button type="button" class="choice-btn" data-ok="true" onclick="pickMCQ(this, 15)">A) Always carry a basic kit with you.</button>
+              <button type="button" class="choice-btn" data-ok="false" onclick="pickMCQ(this, 15)">B) Only buy the best products for a makeup kit.</button>
+              <button type="button" class="choice-btn" data-ok="false" onclick="pickMCQ(this, 15)">C) Ask other makeup artists to check your kit.</button>
+            </div>
+            <div class="rationale" id="rat-15"></div>
+          </div>
+
+          <!-- Q16 (Static key: C) -->
+          <div class="q-block" data-qnum="16" data-qlabel="Q16 (Creating a portfolio)">
+            <div class="q-head">
+              <span class="q-title">16. What advice does the speaker give about creating a portfolio?</span>
+              <span class="q-tag">Q16 · Synonym Match</span>
+            </div>
+            <div class="opt-stack">
+              <button type="button" class="choice-btn" data-ok="false" onclick="pickMCQ(this, 16)">A) Keep print and digital photos.</button>
+              <button type="button" class="choice-btn" data-ok="false" onclick="pickMCQ(this, 16)">B) Only include a small selection of photos.</button>
+              <button type="button" class="choice-btn" data-ok="true" onclick="pickMCQ(this, 16)">C) Get permission to use photos.</button>
+            </div>
+            <div class="rationale" id="rat-16"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Pane: Questions 17-20 Feature Matching + Score Banner + 5 Expressions -->
+      <section class="pane" aria-label="Questions 17 to 20 and Score Summary">
+        <div class="pane-header">
+          <h2>Questions 17–20: Duties &amp; Required Abilities</h2>
+          <span class="pill-badge">Write A, B or C</span>
+        </div>
+
+        <div class="pane-body">
+          <p style="font-size:0.9rem;color:#334155;margin-bottom:10px;">What ability is required for each of the following duties? Choose the correct letter, <strong>A</strong>, <strong>B</strong>, or <strong>C</strong>, next to Questions 17–20. <em>(You may choose any letter more than once.)</em></p>
+
+          <div class="code-box">
+            <ul>
+              <li>A &nbsp;&nbsp; being well-organised</li>
+              <li>B &nbsp;&nbsp; being flexible</li>
+              <li>C &nbsp;&nbsp; working quickly</li>
+            </ul>
+          </div>
+
+          <!-- Q17 -->
+          <div class="match-item">
+            <div class="match-row">
+              <span><strong>17.</strong> Prepping an actor</span>
+              <select id="m17" class="match-select" onchange="autoStart()" aria-label="Question 17">
+                <option value="">-- Select --</option>
+                <option value="A">A — being well-organised</option>
+                <option value="B">B — being flexible</option>
+                <option value="C">C — working quickly</option>
+              </select>
+            </div>
+            <div class="rationale" id="rat-17"></div>
+          </div>
+
+          <!-- Q18 -->
+          <div class="match-item">
+            <div class="match-row">
+              <span><strong>18.</strong> Continuity</span>
+              <select id="m18" class="match-select" onchange="autoStart()" aria-label="Question 18">
+                <option value="">-- Select --</option>
+                <option value="A">A — being well-organised</option>
+                <option value="B">B — being flexible</option>
+                <option value="C">C — working quickly</option>
+              </select>
+            </div>
+            <div class="rationale" id="rat-18"></div>
+          </div>
+
+          <!-- Q19 -->
+          <div class="match-item">
+            <div class="match-row">
+              <span><strong>19.</strong> General</span>
+              <select id="m19" class="match-select" onchange="autoStart()" aria-label="Question 19">
+                <option value="">-- Select --</option>
+                <option value="A">A — being well-organised</option>
+                <option value="B">B — being flexible</option>
+                <option value="C">C — working quickly</option>
+              </select>
+            </div>
+            <div class="rationale" id="rat-19"></div>
+          </div>
+
+          <!-- Q20 -->
+          <div class="match-item">
+            <div class="match-row">
+              <span><strong>20.</strong> Applying makeup</span>
+              <select id="m20" class="match-select" onchange="autoStart()" aria-label="Question 20">
+                <option value="">-- Select --</option>
+                <option value="A">A — being well-organised</option>
+                <option value="B">B — being flexible</option>
+                <option value="C">C — working quickly</option>
+              </select>
+            </div>
+            <div class="rationale" id="rat-20"></div>
+          </div>
+
+          <!-- Submit & Score Summary -->
+          <div class="action-bar">
+            <button type="button" class="btn-submit" onclick="gradeSimulation()">Submit &amp; Unlock Answer Keys</button>
+            <button type="button" class="btn-reset" onclick="resetSimulation()">Reset Test</button>
+          </div>
+
+          <div id="scoreBanner" class="score-banner">
+            <h3 style="font-size:1rem;color:#0f172a;">Part 2 Simulation Score Summary</h3>
+            <div class="band-grid">
+              <div class="band-box">
+                <strong>Part 2 Score</strong>
+                <div class="band-val" id="rawScoreOut">0 / 10 (0%)</div>
+              </div>
+              <div class="band-box">
+                <strong>Projected IELTS Band</strong>
+                <div class="band-val" id="bandOut">—</div>
+              </div>
+              <div class="band-box">
+                <strong>Time Used</strong>
+                <div class="band-val" id="timeOut">00:00 / 06:30</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 Essential Collocations with Delayed Russian Toggle -->
+          <div style="margin-top:20px;border-top:1px solid #e2e8f0;padding-top:16px;">
+            <h3 style="font-size:0.94rem;color:#0f172a;margin-bottom:8px;">5 Key Expressions from Audio (Click to Reveal Russian)</h3>
+            <div class="vocab-row">
+              <span class="vocab-term">1. high-pressure environment</span>
+              <button type="button" class="btn-ru" onclick="toggleRu('ru1', this)">Translate into Russian</button>
+              <div id="ru1" class="ru-hidden">среда с высоким уровнем стресса / напряжённая рабочая обстановка</div>
+            </div>
+            <div class="vocab-row">
+              <span class="vocab-term">2. get behind schedule</span>
+              <button type="button" class="btn-ru" onclick="toggleRu('ru2', this)">Translate into Russian</button>
+              <div id="ru2" class="ru-hidden">отставать от графика / выбиваться из расписания</div>
+            </div>
+            <div class="vocab-row">
+              <span class="vocab-term">3. kept in good order</span>
+              <button type="button" class="btn-ru" onclick="toggleRu('ru3', this)">Translate into Russian</button>
+              <div id="ru3" class="ru-hidden">содержаться в полном порядке / систематизироваться</div>
+            </div>
+            <div class="vocab-row">
+              <span class="vocab-term">4. keep up a swift pace</span>
+              <button type="button" class="btn-ru" onclick="toggleRu('ru4', this)">Translate into Russian</button>
+              <div id="ru4" class="ru-hidden">поддерживать быстрый темп</div>
+            </div>
+            <div class="vocab-row">
+              <span class="vocab-term">5. be in awe (of)</span>
+              <button type="button" class="btn-ru" onclick="toggleRu('ru5', this)">Translate into Russian</button>
+              <div id="ru5" class="ru-hidden">испытывать благоговение / восторг и трепет (перед кем-либо)</div>
+            </div>
+          </div>
+
+          <!-- Full Transcript Drawer (for Post-Test Self-Evaluation Audit) -->
+          <div id="transcriptDrawer" class="transcript-drawer">
+            <p><strong>MAN (IAN):</strong> Hello and welcome to the film making podcast. In this week's episode, Claire Lemarre talks to us about how to become a makeup artist. Claire's been working as a makeup artist in the film industry for over 20 years and has lots of useful advice about how to get started.</p>
+            <p><strong>WOMAN (CLAIRE):</strong> Thanks Ian. Well, before you can become a makeup artist on films you have to spend about 2 years working as a makeup trainee.</p>
+            <p>A good place to get your first job would be on a low budget short film. Of course, this means that you'll be working for free. But it's often worth it for the experience. <u>Make sure your transport costs are covered</u> – and remember, there's very unlikely to be any catering provided, so bring plenty of food. <strong>[Q11]</strong></p>
+            <p>If you're lucky, you might start out on a big budget film where you'll get the most useful experience. On productions like this, makeup and hair styling are separate departments – so you won't need to bring your curling tongs! <u>But you're likely to get the opportunity to work with a range of age groups, as well as different ethnicities.</u> Doing makeup for special effects is highly specialised, so don't expect to be offered any practical experience in that. <strong>[Q12]</strong></p>
+            <p>One problem with working in the makeup department is that it's a high-pressure environment. There are very few times when you'll be bored or have nothing to do. It can be stressful but you'll see that the top makeup artists are very professional – <u>even when they're having to work with directors who are impatient, or unhappy</u> with the makeup artist's work. Follow your supervisor's lead and try to remain calm at all times. <strong>[Q13]</strong></p>
+            <p>I've worked with many very famous actors over the years. <u>At first, I found it overwhelming and could hardly speak, I was so in awe.</u> That's preferable, by the way, to becoming too excited and asking for selfies. Now meeting the talent is just a normal part of the job and to be honest most actors don't look that special without all the makeup! <strong>[Q14]</strong></p>
+            <p>Every makeup trainee will need a makeup kit, <u>which they'll be expected to have with them at all times. Just the essentials</u> will do for the kinds of tasks you'll be given – it won't be anything complicated. It's worth looking at what the other makeup artists have in their kits – but whatever you do, don't borrow anything without asking first. <strong>[Q15]</strong></p>
+            <p>It's very important to build your portfolio. You should take photos of all the work you do and ideally show the different stages of makeup application if you can. <u>But remember you'll need to get approval</u> from the makeup designer in charge of the department. As you'll be sending your portfolio digitally, you won't need to get photos printed. <strong>[Q16]</strong></p>
+            <p>So what does a makeup trainee actually do? You need to think about whether you're the right kind of person to do the job and whether you'd enjoy it. So, to give you some idea, here are some of the things you might be required to do.</p>
+            <p>You may be asked to help prep an actor ready for makeup. Some actors will arrive having already cleansed and moisturized their skin. But sometimes you'll need to step in and <u>get this done without wasting any time</u>, otherwise the makeup artist will get behind schedule. <strong>[Q17]</strong></p>
+            <p>Trainees play a useful role in continuity. It will be your responsibility to take photos, log them digitally and print out a hard copy to put in each actor's file. <u>This information needs to be kept in good order</u> as a reshoot can mean replicating makeup months later. <strong>[Q18]</strong></p>
+            <p>General duties mean doing anything from getting the teas and coffees to putting on a wash. <u>Having a positive attitude and being willing to do whatever is asked</u> of you will help you get your next film job. <strong>[Q19]</strong></p>
+            <p>You won't be asked to apply makeup to any of the principal cast, only the extras. If there are dozens of extras involved <u>you'll need to keep up a swift pace and not spend too long on each person.</u> It takes quite a lot of confidence to be able to do this well. <strong>[Q20]</strong></p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         SELF-EVALUATION & METACOGNITIVE DIAGNOSTIC REPORT (REQUIRED EVEN AT 100%)
+    ====================================================================== -->
+    <section class="self-eval-card" aria-label="Student Post-Test Self-Evaluation Section">
+      <div class="self-eval-header">
+        <h2>Post-Test Self-Evaluation Protocol &amp; Diagnostic Scheme (Mandatory Even at 100% / 10/10)</h2>
+        <p style="font-size:0.9rem;color:#475569;">In IELTS preparation, scoring 10/10 on a practice set does not automatically guarantee Band 7.5+ on exam day if 2–3 answers relied on lucky guesses or single-word traps. Follow the 4-step audit protocol below and complete your self-evaluation report before exporting your <code>.TXT</code> file.</p>
+      </div>
+
+      <!-- How the Student Must Analyze His Answers -->
+      <div class="protocol-guide">
+        <strong>How to Analyze Every Answer (Step-by-Step Audit Protocol):</strong>
+        <ol>
+          <li><strong>Step 1 — Open the Audio Script &amp; Locate the Exact Cue (Q11–Q20):</strong> Click <em>Show / Hide Full Audio Script</em> above. For every question—including questions you answered right—underline or quote the exact phrase Claire said (e.g., <em>"transport costs are covered"</em> for Q11).</li>
+          <li><strong>Step 2 — Verify Paraphrase vs. Lucky Guess (100% Score Check):</strong> Ask yourself: <em>"Did I catch the synonym bridge (e.g., 'get approval' = 'get permission' in Q16), or did I guess between two options?"</em> Any lucky guess must be logged as a <strong>Fragile Win</strong> so you train that trap type.</li>
+          <li><strong>Step 3 — Classify Every Distractor Trap You Faced:</strong> Identify why the two wrong options were false: <strong>(a) Negated Keyword Bait</strong> (<em>"unlikely to be any catering"</em>, <em>"don't expect... special effects"</em>, <em>"separate departments"</em>), <strong>(b) Extreme Quantifier Trap</strong> (<em>"only buy the best"</em> vs. <em>"just the essentials"</em>), or <strong>(c) Opposite Behavioural Cue</strong> (<em>"could hardly speak, I was so in awe"</em> vs. <em>"very proud"</em>).</li>
+          <li><strong>Step 4 — Check Q17–20 Multi-Use Code Discipline:</strong> Confirm whether you recognized that <strong>C (working quickly)</strong> applied twice (Q17 <em>"without wasting any time"</em> and Q20 <em>"keep up a swift pace"</em>) without second-guessing yourself.</li>
+        </ol>
+      </div>
+
+      <!-- Official Self-Evaluation Scheme Table -->
+      <h3 style="font-size:1rem;color:#0f172a;margin-bottom:8px;">IELTS Listening Part 2 Self-Evaluation Scheme (Use This Rubric to Rate Your Process)</h3>
+      <div style="overflow-x:auto;">
+        <table class="scheme-table">
+          <thead>
+            <tr>
+              <th style="width:18%;">Performance Tier</th>
+              <th style="width:27%;">1. Paraphrase &amp; Synonym Tracking</th>
+              <th style="width:28%;">2. Distractor Trap Resistance</th>
+              <th style="width:27%;">3. Action Plan (Even at 10/10)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tier A: Band 7.5–8.5 Mastery</strong><br><em>(9–10/10 with 0 guesses)</em></td>
+              <td>Mapped every spoken paraphrase to the option before the next sentence started (e.g., <em>transport costs → travel expenses</em>; <em>get approval → get permission</em>).</td>
+              <td>Rejected all negated keywords (<em>catering, special effects, hair styling, printed photos</em>) immediately on first listen.</td>
+              <td>Log any <strong>Fragile Win</strong> where you hesitated; practice 1.15x playback speed on your next Part 2 set to build cognitive reserve.</td>
+            </tr>
+            <tr>
+              <td><strong>Tier B: Band 6.5–7.0 Developing</strong><br><em>(7–8/10 or 9–10/10 with guesses)</em></td>
+              <td>Caught direct synonyms but hesitated on indirect behavioural clues (Q14 <em>"could hardly speak" → very shy</em>) or Q17–20 repeated codes.</td>
+              <td>Fell for 1–2 keyword-match distractors because the speaker mentioned the exact noun from a wrong option before negating it.</td>
+              <td>Re-listen to the specific Q-marker paragraphs (Q11–Q20) with the transcript open and shadow the contrast markers (<em>but, however, even when</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>Tier C: Band 5.5–6.0 Foundation</strong><br><em>(≤ 6/10 correct)</em></td>
+              <td>Relied on matching identical words between audio and page rather than listening for paraphrased meaning.</td>
+              <td>Selected options containing familiar words heard on the recording without checking if the speaker said <em>not / unlikely / don't</em>.</td>
+              <td>Read question stems first during the 25-second prep pause; cross out options containing extreme words (<em>only, always, never</em>) unless explicitly confirmed.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Student Self-Audit Form (Included in .TXT Export) -->
+      <h3 style="font-size:1rem;color:#0f172a;margin-bottom:10px;">Max's Self-Evaluation Report Form (Exported Automatically to .TXT)</h3>
+      <div class="audit-grid">
+        <div class="audit-box">
+          <label for="auditConfidence">1. Certainty Audit (Even if 10/10):</label>
+          <select id="auditConfidence">
+            <option value="100% Certain — Zero guesses on all 10 items">100% Certain — Zero guesses on all 10 items</option>
+            <option value="High Score with 1–2 Fragile Wins (guessed between 2 options)">High Score with 1–2 Fragile Wins (guessed between 2 options)</option>
+            <option value="Mixed — Caught synonyms but struggled with fast pacing">Mixed — Caught synonyms but struggled with fast pacing</option>
+            <option value="Needs Re-Listen — Missed key negations or Q17–20 codes">Needs Re-Listen — Missed key negations or Q17–20 codes</option>
+          </select>
+        </div>
+
+        <div class="audit-box">
+          <label for="auditHardestTrap">2. Trickiest Distractor Type in This Set:</label>
+          <select id="auditHardestTrap">
+            <option value="Negated Keyword Bait (Q11 catering / Q12 special effects / Q16 printed)">Negated Keyword Bait (Q11 catering / Q12 special effects)</option>
+            <option value="Behavioural / Attitude Inference (Q14 'could hardly speak' -> very shy)">Behavioural Inference (Q14 'could hardly speak' → very shy)</option>
+            <option value="Extreme Quantifier Trap (Q15 'only buy the best' vs 'just essentials')">Extreme Quantifier Trap (Q15 'only buy the best')</option>
+            <option value="Repeated Matching Code (Q17 & Q20 both = C working quickly)">Repeated Matching Code (Q17 &amp; Q20 both = C)</option>
+          </select>
+        </div>
+
+        <div class="audit-box">
+          <label for="auditSelfTier">3. Self-Rated Scheme Tier:</label>
+          <select id="auditSelfTier">
+            <option value="Tier A (Band 7.5–8.5 Mastery)">Tier A (Band 7.5–8.5 Mastery)</option>
+            <option value="Tier B (Band 6.5–7.0 Developing)" selected>Tier B (Band 6.5–7.0 Developing)</option>
+            <option value="Tier C (Band 5.5–6.0 Foundation)">Tier C (Band 5.5–6.0 Foundation)</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="reflection-label" for="auditEvidenceNotes">A) Evidence &amp; Fragile-Win Audit (Which questions felt 100% solid vs. where did you hesitate or fall for a trap? Quote the transcript):</label>
+      <textarea id="auditEvidenceNotes" class="reflection-box" placeholder="Example: On Q11 I heard 'transport costs are covered' right away, so A was certain. On Q14 I hesitated until I connected 'could hardly speak' with 'very shy'..."></textarea>
+
+      <label class="reflection-label" for="auditNextAction">B) Concrete Action Rule for My Next IELTS Listening Part 2 Test:</label>
+      <textarea id="auditNextAction" class="reflection-box" placeholder="Example: During the 20-second pause before Q17, I will underline the 3 ability codes (A=organised, B=flexible, C=quickly) and remember that C can be used twice..."></textarea>
+
+      <div class="action-bar">
+        <button type="button" class="btn-submit" onclick="gradeSimulation()">1. Grade &amp; Show Answer Keys</button>
+        <button type="button" class="btn-export" onclick="exportFullTxtReport()">2. Export Complete Results + Self-Evaluation (.TXT)</button>
+      </div>
+    </section>
+
+  </main>
+
+<script>
+  /* =========================================================================
+     1. OFFICIAL ANSWER KEYS & PSYCHOMETRIC RATIONALES (Q11-20)
+  ========================================================================= */
+  const RATIONALES = {
+    11: "Correct Answer: travel expenses. Transcript Proof: 'Make sure your transport costs are covered – and remember, there's very unlikely to be any catering provided.' Trap Analysis: 'Transport costs' paraphrases 'travel expenses'; 'minimum wage' contradicts working for free, and 'meals' is negated by 'unlikely to be any catering'.",
+    12: "Correct Answer: working with different ethnicities. Transcript Proof: 'But you're likely to get the opportunity to work with a range of age groups, as well as different ethnicities.' Trap Analysis: 'Special effects' is negated ('don't expect to be offered any practical experience in that') and 'hair styles' is excluded ('separate departments').",
+    13: "Correct Answer: dealing with difficult directors. Transcript Proof: '...even when they're having to work with directors who are impatient, or unhappy with the makeup artist's work.' Trap Analysis: 'Shouted at by supervisor' contradicts 'Follow your supervisor's lead', and 'waiting around' contradicts 'very few times when you'll be bored'.",
+    14: "Correct Answer: very shy. Transcript Proof: 'At first, I found it overwhelming and could hardly speak, I was so in awe.' Trap Analysis: 'Could hardly speak' is the behavioural cue signaling shyness/timidity rather than pride or disappointment.",
+    15: "Correct Answer: Always carry a basic kit with you. Transcript Proof: 'Every makeup trainee will need a makeup kit, which they'll be expected to have with them at all times. Just the essentials will do...' Trap Analysis: 'Only buy the best' is an extreme-quantifier trap ('Just the essentials'); 'ask other artists to check' distorts 'don't borrow anything without asking first'.",
+    16: "Correct Answer: Get permission to use photos. Transcript Proof: 'But remember you'll need to get approval from the makeup designer in charge of the department.' Trap Analysis: 'Get approval' = 'Get permission'; 'keep print and digital' contradicts 'you won't need to get photos printed'.",
+    17: "Correct Answer: C (working quickly). Transcript Proof: 'You may be asked to help prep an actor... step in and get this done without wasting any time, otherwise the makeup artist will get behind schedule.' ('without wasting any time' = working quickly).",
+    18: "Correct Answer: A (being well-organised). Transcript Proof: 'Trainees play a useful role in continuity... This information needs to be kept in good order as a reshoot can mean replicating makeup months later.' ('kept in good order' = being well-organised).",
+    19: "Correct Answer: B (being flexible). Transcript Proof: 'General duties... Having a positive attitude and being willing to do whatever is asked of you will help you get your next film job.' ('willing to do whatever is asked' = being flexible).",
+    20: "Correct Answer: C (working quickly). Transcript Proof: 'You won't be asked to apply makeup to any of the principal cast, only the extras. If there are dozens of extras involved you'll need to keep up a swift pace...' ('keep up a swift pace' = working quickly)."
+  };
+
+  /* =========================================================================
+     2. RUNTIME SHUFFLING OF Q11-16 OPTIONS (PRESERVING A/B/C LABELS)
+  ========================================================================= */
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = arr[i];
+      arr[i] = arr[j];
+      arr[j] = t;
+    }
+    return arr;
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const labels = ['A)', 'B)', 'C)'];
+    document.querySelectorAll('.opt-stack').forEach(stack => {
+      const btns = Array.from(stack.querySelectorAll('.choice-btn'));
+      shuffle(btns);
+      btns.forEach((btn, idx) => {
+        const clean = btn.textContent.replace(/^[A-C]\)\s*/, '');
+        btn.textContent = labels[idx] + ' ' + clean;
+        stack.appendChild(btn);
+      });
+    });
+  });
+
+  /* =========================================================================
+     3. COUNTDOWN TIMER (06:30 = 390 SECONDS — OFFICIAL PART 2 TIMING)
+  ========================================================================= */
+  const TOTAL_SEC = 390;
+  let secLeft = TOTAL_SEC;
+  let timerId = null;
+  let graded = false;
+
+  function fmtTime(s) {
+    const m = String(Math.floor(s / 60)).padStart(2, '0');
+    const r = String(s % 60).padStart(2, '0');
+    return m + ':' + r;
+  }
+
+  function renderClock() {
+    const el = document.getElementById('clockReadout');
+    el.textContent = fmtTime(secLeft);
+    el.classList.remove('warn', 'end');
+    if (secLeft === 0) el.classList.add('end');
+    else if (secLeft <= 60) el.classList.add('warn');
+  }
+
+  function startClock() {
+    if (timerId || secLeft <= 0) return;
+    timerId = setInterval(() => {
+      if (secLeft > 0) {
+        secLeft--;
+        renderClock();
+      } else {
+        pauseClock();
+        if (!graded) gradeSimulation();
+      }
+    }, 1000);
+  }
+
+  function pauseClock() {
+    clearInterval(timerId);
+    timerId = null;
+  }
+
+  function resetClock() {
+    pauseClock();
+    secLeft = TOTAL_SEC;
+    renderClock();
+  }
+
+  function autoStart() {
+    if (!timerId && secLeft === TOTAL_SEC) startClock();
+  }
+
+  /* =========================================================================
+     4. SENTENCE-CHUNKED WEB SPEECH API AUDIO PLAYER
+  ========================================================================= */
+  let qSpeech = [];
+  let qIdx = 0;
+  let speaking = false;
+  let paused = false;
+
+  function getScriptSentences() {
+    const drawer = document.getElementById('transcriptDrawer');
+    const paras = Array.from(drawer.querySelectorAll('p')).map(p =>
+      p.textContent.replace(/\[Q\d+\]/g, '').replace(/^(MAN \(IAN\):|WOMAN \(CLAIRE\):)/, '').trim()
+    );
+    const list = [];
+    paras.forEach(p => {
+      const parts = p.match(/[^.!?]+[.!?]+/g) || [p];
+      parts.forEach(s => { if (s.trim()) list.push(s.trim()); });
+    });
+    return list;
+  }
+
+  function runNextSentence() {
+    if (!speaking || paused) return;
+    if (qIdx >= qSpeech.length) {
+      speaking = false;
+      document.getElementById('ttsStatus').textContent = 'Audio Finished';
+      return;
+    }
+    const u = new SpeechSynthesisUtterance(qSpeech[qIdx]);
+    u.lang = 'en-GB';
+    u.rate = 0.94;
+    u.onstart = () => {
+      document.getElementById('ttsStatus').textContent = 'Playing (' + (qIdx + 1) + '/' + qSpeech.length + ')';
+    };
+    u.onend = () => {
+      if (speaking && !paused) {
+        qIdx++;
+        setTimeout(runNextSentence, 220);
+      }
+    };
+    u.onerror = () => {
+      if (speaking && !paused) {
+        qIdx++;
+        setTimeout(runNextSentence, 220);
+      }
+    };
+    window.speechSynthesis.speak(u);
+  }
+
+  function playFullPart2() {
+    autoStart();
+    if (!('speechSynthesis' in window)) {
+      document.getElementById('ttsStatus').textContent = 'TTS unavailable — open transcript below.';
+      return;
+    }
+    if (paused) {
+      paused = false;
+      window.speechSynthesis.resume();
+      if (!window.speechSynthesis.speaking) runNextSentence();
+      return;
+    }
+    window.speechSynthesis.cancel();
+    qSpeech = getScriptSentences();
+    qIdx = 0;
+    speaking = true;
+    paused = false;
+    runNextSentence();
+  }
+
+  function pauseFullPart2() {
+    if ('speechSynthesis' in window && speaking) {
+      paused = true;
+      window.speechSynthesis.pause();
+      document.getElementById('ttsStatus').textContent = 'Paused';
+    }
+  }
+
+  function stopFullPart2() {
+    speaking = false;
+    paused = false;
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    document.getElementById('ttsStatus').textContent = 'Stopped';
+  }
+
+  function toggleTranscript() {
+    document.getElementById('transcriptDrawer').classList.toggle('open');
+  }
+
+  function toggleRu(id, btn) {
+    const el = document.getElementById(id);
+    const open = el.classList.toggle('show');
+    btn.textContent = open ? 'Hide Russian' : 'Translate into Russian';
+  }
+
+  /* =========================================================================
+     5. INTERACTION & GRADING (Q11-16 MCQs + Q17-20 MATCHING)
+  ========================================================================= */
+  const mcqPicks = {};
+
+  function pickMCQ(btn, qNum) {
+    if (graded) return;
+    autoStart();
+    btn.parentElement.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    mcqPicks[qNum] = btn;
+  }
+
+  function gradeSimulation() {
+    pauseClock();
+    graded = true;
+
+    let score = 0;
+    let answered = 0;
+
+    // Grade Q11-16
+    for (let q = 11; q <= 16; q++) {
+      const block = document.querySelector('.q-block[data-qnum="' + q + '"]');
+      const chosen = mcqPicks[q] || null;
+      if (chosen) answered++;
+      block.querySelectorAll('.choice-btn').forEach(b => {
+        b.disabled = true;
+        const ok = b.getAttribute('data-ok') === 'true';
+        if (ok) b.classList.add('ans-ok');
+        if (chosen === b) {
+          if (ok) score++;
+          else {
+            b.classList.remove('picked');
+            b.classList.add('ans-bad');
+          }
+        }
+      });
+      const rat = document.getElementById('rat-' + q);
+      rat.textContent = RATIONALES[q];
+      rat.classList.add('show');
+    }
+
+    // Grade Q17-20
+    const matchKey = { m17: 'C', m18: 'A', m19: 'B', m20: 'C' };
+    Object.keys(matchKey).forEach((id, idx) => {
+      const qNum = 17 + idx;
+      const sel = document.getElementById(id);
+      sel.disabled = true;
+      if (sel.value) answered++;
+      if (sel.value === matchKey[id]) {
+        sel.classList.add('ans-ok');
+        score++;
+      } else {
+        sel.classList.add('ans-bad');
+      }
+      const rat = document.getElementById('rat-' + qNum);
+      rat.textContent = RATIONALES[qNum];
+      rat.classList.add('show');
+    });
+
+    const pct = Math.round((score / 10) * 100);
+    const used = TOTAL_SEC - secLeft;
+
+    let estBand = 'Band 4.5–5.0';
+    if (score === 10) estBand = 'Band 8.5–9.0 (Verify 0 Guesses!)';
+    else if (score === 9) estBand = 'Band 8.0';
+    else if (score === 8) estBand = 'Band 7.5 (Target Achieved)';
+    else if (score === 7) estBand = 'Band 6.5–7.0';
+    else if (score === 6) estBand = 'Band 6.0';
+    else if (score >= 4) estBand = 'Band 5.5';
+
+    const ansNote = answered < 10 ? ' [' + answered + '/10 answered]' : '';
+    document.getElementById('rawScoreOut').textContent = score + ' / 10 (' + pct + '%)' + ansNote;
+    document.getElementById('bandOut').textContent = estBand;
+    document.getElementById('timeOut').textContent = fmtTime(used) + ' / 06:30';
+    document.getElementById('scoreBanner').classList.add('show');
+  }
+
+  function resetSimulation() {
+    graded = false;
+    resetClock();
+    for (let q = 11; q <= 16; q++) {
+      delete mcqPicks[q];
+      const block = document.querySelector('.q-block[data-qnum="' + q + '"]');
+      block.querySelectorAll('.choice-btn').forEach(b => {
+        b.disabled = false;
+        b.classList.remove('picked', 'ans-ok', 'ans-bad');
+      });
+      document.getElementById('rat-' + q).classList.remove('show');
+    }
+    ['m17', 'm18', 'm19', 'm20'].forEach((id, idx) => {
+      const sel = document.getElementById(id);
+      sel.disabled = false;
+      sel.value = '';
+      sel.classList.remove('ans-ok', 'ans-bad');
+      document.getElementById('rat-' + (17 + idx)).classList.remove('show');
+    });
+    document.getElementById('scoreBanner').classList.remove('show');
+  }
+
+  /* =========================================================================
+     6. COMPLETE .TXT EXPORT (ANSWERS + RATIONALES + SELF-EVALUATION REPORT)
+  ========================================================================= */
+  function exportFullTxtReport() {
+    if (!graded) gradeSimulation();
+
+    const candidate = document.getElementById('candidateName').value.trim() || 'Max';
+    const used = TOTAL_SEC - secLeft;
+    const rawStr = document.getElementById('rawScoreOut').textContent;
+    const bandStr = document.getElementById('bandOut').textContent;
+
+    const itemLines = [];
+    for (let q = 11; q <= 16; q++) {
+      const block = document.querySelector('.q-block[data-qnum="' + q + '"]');
+      const title = block.querySelector('.q-title').textContent.trim();
+      const chosen = mcqPicks[q] || null;
+      const rightBtn = block.querySelector('.choice-btn[data-ok="true"]');
+      const ok = chosen && chosen.getAttribute('data-ok') === 'true';
+
+      itemLines.push(
+        title + ' — ' + (ok ? 'CORRECT' : 'INCORRECT'),
+        '  Student Choice: ' + (chosen ? chosen.textContent.trim() : '[Unanswered]'),
+        '  Official Key:   ' + (rightBtn ? rightBtn.textContent.trim() : ''),
+        '  ' + RATIONALES[q],
+        ''
+      );
+    }
+
+    const matchNames = {
+      m17: '17. Prepping an actor',
+      m18: '18. Continuity',
+      m19: '19. General',
+      m20: '20. Applying makeup'
+    };
+    const matchKey = { m17: 'C', m18: 'A', m19: 'B', m20: 'C' };
+
+    Object.keys(matchNames).forEach((id, idx) => {
+      const qNum = 17 + idx;
+      const sel = document.getElementById(id);
+      const val = sel.value || '[Unanswered]';
+      const ok = sel.value === matchKey[id];
+      itemLines.push(
+        matchNames[id] + ' — ' + (ok ? 'CORRECT' : 'INCORRECT'),
+        '  Student Choice: ' + val + ' | Official Key: ' + matchKey[id],
+        '  ' + RATIONALES[qNum],
+        ''
+      );
+    });
+
+    const certainty = document.getElementById('auditConfidence').value;
+    const trapType = document.getElementById('auditHardestTrap').value;
+    const selfTier = document.getElementById('auditSelfTier').value;
+    const evidenceNotes = document.getElementById('auditEvidenceNotes').value.trim() || '[No evidence notes entered yet]';
+    const nextAction = document.getElementById('auditNextAction').value.trim() || '[No action plan entered yet]';
+
+    const report = [
+      '======================================================================',
+      'IELTS ACADEMIC LISTENING PART 2 SIMULATION & SELF-EVALUATION REPORT',
+      '======================================================================',
+      'Candidate: ' + candidate,
+      'Target: Band 6.0 -> 7.5',
+      'Task: Part 2 Monologue — Working as a Makeup Trainee (Q11-20)',
+      'Date: ' + new Date().toLocaleString(),
+      'Time Used: ' + fmtTime(used) + ' / 06:30',
+      'Raw Score: ' + rawStr,
+      'Projected IELTS Band: ' + bandStr,
+      '======================================================================',
+      '',
+      'SECTION 1: ITEM-BY-ITEM BREAKDOWN & PSYCHOMETRIC RATIONALES (Q11-20)',
+      '----------------------------------------------------------------------',
+      ...itemLines,
+      '======================================================================',
+      'SECTION 2: STUDENT POST-TEST SELF-EVALUATION AUDIT (MANDATORY AT 100%)',
+      '======================================================================',
+      '1. Certainty & Fragile-Win Audit: ' + certainty,
+      '2. Trickiest Distractor Pattern:   ' + trapType,
+      '3. Self-Rated Scheme Tier:         ' + selfTier,
+      '',
+      'A) Evidence & Fragile-Win Reflection (Transcript Quotes & Hesitations):',
+      evidenceNotes,
+      '',
+      'B) Concrete Action Rule for Next IELTS Listening Part 2 Set:',
+      nextAction,
+      '======================================================================'
+    ].join('\n');
+
+    const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'IELTS_Part2_Simulation_SelfEval_' + candidate.replace(/[^a-zA-Z0-9]/g, '_') + '.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+</script>
+</body>
+</html>
