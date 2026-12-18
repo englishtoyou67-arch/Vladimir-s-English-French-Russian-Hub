@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wednesday S02E03 Homework Simulation — Andrew (13, A2 General Fluency)</title>
+<style>
+  :root {
+    --bg-page: #f8fafc;
+    --bg-card: #ffffff;
+    --navy: #0f172a;
+    --accent: #4338ca;
+    --accent-soft: #eef2ff;
+    --teal: #0f766e;
+    --border: #cbd5e1;
+    --text-main: #1e293b;
+    --text-muted: #475569;
+    --ok-bg: #dcfce7;
+    --ok-border: #16a34a;
+    --ok-text: #14532d;
+    --err-bg: #fee2e2;
+    --err-border: #dc2626;
+    --err-text: #7f1d1d;
+    --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.62;
+    padding-bottom: 64px;
+  }
+
+  /* 1. Distraction-Free Exam Header & Countdown Timer */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--navy);
+    color: #ffffff;
+    padding: 12px 24px;
+    border-bottom: 3px solid #6366f1;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.2);
+  }
+
+  .topbar-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    display: block;
+  }
+
+  .brand-sub {
+    font-size: 0.78rem;
+    color: #cbd5e1;
+  }
+
+  .controls-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .student-field {
+    background: #1e293b;
+    border: 1px solid #64748b;
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    width: 175px;
+  }
+
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #1e293b;
+    border: 1px solid #818cf8;
+    padding: 6px 12px;
+    border-radius: 8px;
+  }
+
+  .timer-lbl {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #c7d2fe;
+  }
+
+  .timer-clock {
+    font-family: 'Courier New', monospace;
+    font-size: 1.06rem;
+    font-weight: 700;
+    min-width: 54px;
+    text-align: center;
+    color: #ffffff;
+  }
+
+  .timer-clock.warn { color: #fbbf24; }
+  .timer-clock.end { color: #f87171; }
+
+  .btn-ctrl {
+    background: #4f46e5;
+    color: #ffffff;
+    border: 1px solid #818cf8;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-ctrl:hover { background: #4338ca; }
+
+  /* Main Workspace */
+  .container {
+    max-width: 980px;
+    margin: 24px auto;
+    padding: 0 18px;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  }
+
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .card-head h2 {
+    font-size: 1.08rem;
+    color: var(--navy);
+  }
+
+  .pill {
+    font-size: 0.76rem;
+    font-weight: 700;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid #c7d2fe;
+  }
+
+  /* 2. Micro-Retrieval Warm-Up */
+  .recall-item {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: #f8fafc;
+  }
+
+  .recall-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .recall-input {
+    border: none;
+    border-bottom: 2px solid #6366f1;
+    background: #ffffff;
+    padding: 4px 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--navy);
+    width: 215px;
+    border-radius: 4px 4px 0 0;
+  }
+
+  .recall-input.ok { background: var(--ok-bg); border-bottom-color: var(--ok-border); color: var(--ok-text); }
+  .recall-input.err { background: var(--err-bg); border-bottom-color: var(--err-border); color: var(--err-text); }
+
+  .btn-hint {
+    background: #eef2ff;
+    border: 1px solid #a5b4fc;
+    color: #3730a3;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .hint-box {
+    display: none;
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: #eef2ff;
+    border-left: 4px solid #6366f1;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    color: #1e293b;
+  }
+
+  .hint-box.show { display: block; }
+
+  /* 3. Timed Writing Task */
+  .stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0;
+  }
+
+  .stat-pill {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  textarea.work-area {
+    width: 100%;
+    min-height: 155px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    border: 1.5px solid #94a3b8;
+    font-family: var(--font-sans);
+    font-size: 0.96rem;
+    line-height: 1.65;
+    resize: vertical;
+  }
+
+  /* 4. Side-by-Side Comparison */
+  .compare-grid {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 14px;
+  }
+
+  .compare-grid.show { display: grid; }
+
+  @media (max-width: 760px) {
+    .compare-grid { grid-template-columns: 1fr; }
+  }
+
+  .compare-pane {
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 14px 16px;
+    background: #f8fafc;
+    font-size: 0.93rem;
+  }
+
+  .compare-pane h3 {
+    font-size: 0.9rem;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #cbd5e1;
+  }
+
+  .hl-phrase {
+    background: #fef08a;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-weight: 700;
+    color: #713f12;
+  }
+
+  /* 5. Self-Evaluation Rubric */
+  .rubric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .rubric-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 12px;
+  }
+
+  .rubric-box label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 6px;
+  }
+
+  .rubric-box select {
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid #94a3b8;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: #ffffff;
+  }
+
+  /* Buttons */
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .btn-primary {
+    background: var(--navy);
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover { background: #1e293b; }
+
+  .btn-export {
+    background: var(--teal);
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-export:hover { background: #115e59; }
+
+  .btn-secondary {
+    background: #ffffff;
+    color: #334155;
+    border: 1.5px solid #cbd5e1;
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover { background: #f1f5f9; }
+
+  .recall-json {
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    border-radius: 8px;
+    padding: 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.82rem;
+    overflow-x: auto;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- 1. Distraction-Free Header & Countdown Timer -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <span class="brand-title">General Fluency Homework Simulation — Wednesday S02E03 (00:00–06:00)</span>
+        <span class="brand-sub">Level A2 · 4 Target Phrases · Asynchronous Practice · Time Limit: 12:00</span>
+      </div>
+      <div class="controls-group">
+        <input type="text" id="studentName" class="student-field" value="Andrew (13, A2)" aria-label="Student Name">
+        <div class="timer-box">
+          <span class="timer-lbl">Time Left:</span>
+          <span id="clockReadout" class="timer-clock">12:00</span>
+          <button type="button" class="btn-ctrl" onclick="startClock()">Start</button>
+          <button type="button" class="btn-ctrl" onclick="pauseClock()">Pause</button>
+          <button type="button" class="btn-ctrl" onclick="resetClock()">Reset</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 2. Micro-Retrieval Warm-Up (90 Seconds - Spaced Recall) -->
+    <section class="card" aria-label="Micro-Retrieval Warm-Up">
+      <div class="card-head">
+        <h2>1. Quick Recall Check (90 Seconds)</h2>
+        <span class="pill">2-Tier Hint Support</span>
+      </div>
+      <p style="font-size:0.9rem;color:#475569;margin-bottom:12px;">Type the missing phrase from our lesson for each sentence. Need help? Click <strong>Hint</strong>.</p>
+
+      <div class="recall-item">
+        <span><strong>1.</strong> My best friend can join our game match <input type="text" class="recall-input" id="r1" placeholder="type phrase..." aria-label="Recall 1"> when I call him.</span>
+        <button type="button" class="btn-hint" onclick="showRecallHint(1)">Hint</button>
+      </div>
+
+      <div class="recall-item">
+        <span><strong>2.</strong> After a hard test, a fun game helps <input type="text" class="recall-input" id="r2" placeholder="type phrase..." aria-label="Recall 2"> school stress.</span>
+        <button type="button" class="btn-hint" onclick="showRecallHint(2)">Hint</button>
+      </div>
+
+      <div class="recall-item">
+        <span><strong>3.</strong> In the mystery level, one secret boss was <input type="text" class="recall-input" id="r3" placeholder="type phrase..." aria-label="Recall 3">.</span>
+        <button type="button" class="btn-hint" onclick="showRecallHint(3)">Hint</button>
+      </div>
+
+      <div class="recall-item">
+        <span><strong>4.</strong> Level 1 is super easy. It is a <input type="text" class="recall-input" id="r4" placeholder="type phrase..." aria-label="Recall 4">!</span>
+        <button type="button" class="btn-hint" onclick="showRecallHint(4)">Hint</button>
+      </div>
+
+      <div id="recallHintBox" class="hint-box"></div>
+
+      <div class="action-row">
+        <button type="button" class="btn-primary" onclick="checkRecall()">Check Recall</button>
+        <span id="recallStatus" style="font-weight:700;font-size:0.9rem;align-self:center;"></span>
+        <span style="font-size:0.84rem;font-weight:700;color:#4338ca;align-self:center;">Hints used: <span id="hintCountOut">0</span></span>
+      </div>
+    </section>
+
+    <!-- 3. Timed Exam-Format Simulation Task -->
+    <section class="card" aria-label="Timed Writing Task">
+      <div class="card-head">
+        <h2>2. Timed Writing Task (60–90 Words)</h2>
+        <span class="pill">General Fluency · A2+</span>
+      </div>
+      <p style="font-size:0.93rem;margin-bottom:8px;"><strong>Prompt:</strong> Write a short paragraph (<strong>60–90 words</strong>) about your favorite video game or a hard boss fight. Explain how you play with friends, what happens in the story, and which part is easy or hard for you. Try to use all <strong>4 phrases</strong> from class.</p>
+
+      <div class="stats-bar">
+        <span class="stat-pill">Words: <span id="wordCountOut">0</span> / 60–90</span>
+        <span class="stat-pill">Phrases Detected: <span id="phraseCountOut">0</span> / 4</span>
+      </div>
+
+      <textarea id="studentEssay" class="work-area" oninput="updateLiveCounters()" placeholder="Write your 60–90 word paragraph here..."></textarea>
+
+      <div class="action-row">
+        <button type="button" class="btn-primary" onclick="revealComparison()">Finish &amp; Reveal Sample Answer</button>
+      </div>
+
+      <!-- 4. Delayed Sample Answer & Side-by-Side Comparison -->
+      <div id="compareGrid" class="compare-grid">
+        <div class="compare-pane">
+          <h3>Your Writing</h3>
+          <div id="studentCopy" style="white-space:pre-wrap;"></div>
+        </div>
+        <div class="compare-pane">
+          <h3>A2+ Sample Answer (79 Words)</h3>
+          <p>My favorite video game is a co-op mystery adventure because it helps <span class="hl-phrase">take my mind off</span> school homework. When a new boss fight starts, I call my best friend <span class="hl-phrase">on a moment's notice</span> so we can play together. In the story, a secret villain is <span class="hl-phrase">behind it all</span>, and our team must find clues to stop him. The first level feels like a <span class="hl-phrase">walk in the park</span>, but the final boss takes real teamwork and skill!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Comparison-Based Self-Evaluation Rubric -->
+    <section class="card" aria-label="Self-Evaluation Rubric">
+      <div class="card-head">
+        <h2>3. Compare &amp; Rate Your Writing</h2>
+        <span class="pill">Self-Evaluation</span>
+      </div>
+      <p style="font-size:0.89rem;color:#475569;margin-bottom:12px;">After clicking <strong>Finish &amp; Reveal Sample Answer</strong>, compare your paragraph with the sample and pick the best match for each line:</p>
+
+      <div class="rubric-grid">
+        <div class="rubric-box">
+          <label for="rubTask">Task Fulfillment (Did I answer fully?)</label>
+          <select id="rubTask">
+            <option value="2/4 — Developing">2/4 — Very short or missed a part</option>
+            <option value="3/4 — On Target" selected>3/4 — Answered clearly with details</option>
+            <option value="4/4 — Exceeds Target">4/4 — Complete and fun like the sample</option>
+          </select>
+        </div>
+        <div class="rubric-box">
+          <label for="rubFlow">Flow &amp; Connecting Words</label>
+          <select id="rubFlow">
+            <option value="2/4 — Developing">2/4 — Short separate sentences</option>
+            <option value="3/4 — On Target" selected>3/4 — Used because / when / but</option>
+            <option value="4/4 — Exceeds Target">4/4 — Smooth flow like the sample</option>
+          </select>
+        </div>
+        <div class="rubric-box">
+          <label for="rubLex">Target Phrases Used (Out of 4)</label>
+          <select id="rubLex">
+            <option value="2/4 — Developing">2/4 — Used 1–2 phrases</option>
+            <option value="3/4 — On Target" selected>3/4 — Used 3 phrases</option>
+            <option value="4/4 — Exceeds Target">4/4 — Used all 4 phrases naturally</option>
+          </select>
+        </div>
+        <div class="rubric-box">
+          <label for="rubGram">Grammar (a/the, on/off, apostrophe)</label>
+          <select id="rubGram">
+            <option value="2/4 — Developing">2/4 — Missed 2+ small words</option>
+            <option value="3/4 — On Target" selected>3/4 — 1 small slip only</option>
+            <option value="4/4 — Exceeds Target">4/4 — Clean A2+ control</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="biggestGap" style="display:block;font-size:0.88rem;font-weight:700;margin-bottom:6px;">My Biggest Gap vs. Sample (One thing to fix next class):</label>
+      <textarea id="biggestGap" class="work-area" style="min-height:72px;" placeholder="Example: I forgot 'a' in 'a walk in the park', or I want to add one more 'because' sentence..."></textarea>
+    </section>
+
+    <!-- 6. Day-3 / Day-7 Recall Deck & .TXT Extractor -->
+    <section class="card" aria-label="Export Homework Report">
+      <div class="card-head">
+        <h2>4. Day-3 / Day-7 Recall Deck &amp; Report Export</h2>
+        <span class="pill">Offline .TXT</span>
+      </div>
+      <p style="font-size:0.89rem;color:#475569;">Download your finished homework report and send it before the next lesson. Your Day-3 / Day-7 spaced-recall block is included automatically.</p>
+
+      <pre id="recallJsonOut" class="recall-json">{
+  "student": "Andrew (13, A2)",
+  "lesson": "Wednesday S02E03 (00:00-06:00)",
+  "target_expressions": [
+    "on a moment's notice",
+    "take your mind off",
+    "behind it all",
+    "walk in the park"
+  ],
+  "da_hints_used": 0,
+  "recall_score": "0/4",
+  "review_schedule": ["Day-3", "Day-7"]
+}</pre>
+
+      <div class="action-row">
+        <button type="button" class="btn-export" onclick="downloadTxtReport()">Download .TXT Homework Report</button>
+      </div>
+    </section>
+
+  </main>
+
+<script>
+  /* Web Audio API Chime */
+  function playChime(ok) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      const t = ctx.currentTime;
+      osc.type = ok ? 'sine' : 'triangle';
+      osc.frequency.setValueAtTime(ok ? 523.25 : 230, t);
+      if (ok) osc.frequency.exponentialRampToValueAtTime(783.99, t + 0.16);
+      else osc.frequency.linearRampToValueAtTime(185, t + 0.22);
+      gain.gain.setValueAtTime(0.12, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+      osc.start(t);
+      osc.stop(t + 0.34);
+    } catch (e) {}
+  }
+
+  /* 1. Countdown Timer (12:00 = 720s) */
+  const TOTAL_SEC = 720;
+  let secLeft = TOTAL_SEC;
+  let timerId = null;
+
+  function fmt(s) {
+    const m = String(Math.floor(s / 60)).padStart(2, '0');
+    const r = String(s % 60).padStart(2, '0');
+    return m + ':' + r;
+  }
+
+  function renderClock() {
+    const el = document.getElementById('clockReadout');
+    el.textContent = fmt(secLeft);
+    el.classList.remove('warn', 'end');
+    if (secLeft === 0) el.classList.add('end');
+    else if (secLeft <= 120) el.classList.add('warn');
+  }
+
+  function startClock() {
+    if (timerId || secLeft <= 0) return;
+    timerId = setInterval(() => {
+      if (secLeft > 0) {
+        secLeft--;
+        renderClock();
+      } else {
+        pauseClock();
+        playChime(true);
+      }
+    }, 1000);
+  }
+
+  function pauseClock() {
+    clearInterval(timerId);
+    timerId = null;
+  }
+
+  function resetClock() {
+    pauseClock();
+    secLeft = TOTAL_SEC;
+    renderClock();
+  }
+
+  /* 2. Micro-Retrieval Warm-Up & 2-Tier DA Hints */
+  const hintBank = {
+    1: [
+      "Tier 1 (Form): 'on a' + time word with apostrophe-s.",
+      "Tier 2 (Meaning): Means 'right away / in one second' when a friend calls."
+    ],
+    2: [
+      "Tier 1 (Form): Verb + 'your mind' + double-F word.",
+      "Tier 2 (Meaning): Means 'stop thinking about stress'."
+    ],
+    3: [
+      "Tier 1 (Form): Preposition + 'it all'.",
+      "Tier 2 (Meaning): Means 'the secret villain who caused everything'."
+    ],
+    4: [
+      "Tier 1 (Form): 'walk in the' + green outdoor place.",
+      "Tier 2 (Meaning): Means 'super easy, zero stress'."
+    ]
+  };
+  const hintStage = { 1: 0, 2: 0, 3: 0, 4: 0 };
+  let totalHints = 0;
+  let lastRecallScore = '0/4';
+
+  function showRecallHint(n) {
+    const box = document.getElementById('recallHintBox');
+    const st = hintStage[n];
+    box.innerHTML = '<strong>Item ' + n + ' Hint:</strong> ' + (st === 0 ? hintBank[n][0] : hintBank[n][1]);
+    box.classList.add('show');
+    if (hintStage[n] < 2) {
+      hintStage[n]++;
+      totalHints++;
+      document.getElementById('hintCountOut').textContent = totalHints;
+      syncJsonBlock();
+    }
+  }
+
+  function checkRecall() {
+    const rules = [
+      { id: 'r1', rx: /^on\s+a\s+moment'?s\s+notice$/i },
+      { id: 'r2', rx: /^take\s+(your|my)\s+mind\s+off$/i },
+      { id: 'r3', rx: /^behind\s+it\s+all$/i },
+      { id: 'r4', rx: /^(a\s+)?walk\s+in\s+the\s+park$/i }
+    ];
+    let ok = 0;
+    rules.forEach(r => {
+      const el = document.getElementById(r.id);
+      const val = el.value.trim().replace(/\s+/g, ' ');
+      el.classList.remove('ok', 'err');
+      if (r.rx.test(val)) {
+        el.classList.add('ok');
+        ok++;
+      } else {
+        el.classList.add('err');
+      }
+    });
+    lastRecallScore = ok + '/4';
+    const st = document.getElementById('recallStatus');
+    st.textContent = ok + ' / 4 correct';
+    st.style.color = ok === 4 ? '#15803d' : '#b91c1c';
+    playChime(ok === 4);
+    syncJsonBlock();
+  }
+
+  /* 3. Live Word & Morphological Phrase Counters */
+  function updateLiveCounters() {
+    const txt = document.getElementById('studentEssay').value;
+    const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+    document.getElementById('wordCountOut').textContent = words;
+
+    const pats = [
+      /on\s+a\s+moment'?s\s+notice/i,
+      /take\s+(your|my|his|her|our|their)\s+mind\s+off/i,
+      /behind\s+it\s+all/i,
+      /walk\s+in\s+the\s+park/i
+    ];
+    let found = 0;
+    pats.forEach(rx => { if (rx.test(txt)) found++; });
+    document.getElementById('phraseCountOut').textContent = found;
+  }
+
+  /* 4. Delayed Side-by-Side Comparison */
+  function revealComparison() {
+    pauseClock();
+    const txt = document.getElementById('studentEssay').value.trim();
+    document.getElementById('studentCopy').textContent = txt || '[No text written yet]';
+    document.getElementById('compareGrid').classList.add('show');
+    playChime(true);
+  }
+
+  /* 6. JSON Sync & Clean .TXT Export */
+  function syncJsonBlock() {
+    const obj = {
+      student: document.getElementById('studentName').value.trim() || 'Andrew (13, A2)',
+      lesson: 'Wednesday S02E03 (00:00-06:00)',
+      target_expressions: [
+        "on a moment's notice",
+        "take your mind off",
+        "behind it all",
+        "walk in the park"
+      ],
+      da_hints_used: totalHints,
+      recall_score: lastRecallScore,
+      review_schedule: ['Day-3', 'Day-7']
+    };
+    document.getElementById('recallJsonOut').textContent = JSON.stringify(obj, null, 2);
+  }
+
+  function downloadTxtReport() {
+    syncJsonBlock();
+    const student = document.getElementById('studentName').value.trim() || 'Andrew';
+    const elapsed = TOTAL_SEC - secLeft;
+    const words = document.getElementById('wordCountOut').textContent;
+    const phrases = document.getElementById('phraseCountOut').textContent;
+    const essay = document.getElementById('studentEssay').value.trim() || '[No paragraph entered]';
+    const gap = document.getElementById('biggestGap').value.trim() || '[No reflection entered]';
+
+    const report = [
+      '================================================================',
+      'WEDNESDAY S02E03 HOMEWORK SIMULATION REPORT — GENERAL FLUENCY',
+      '================================================================',
+      'Student: ' + student,
+      'Level: A2 | Time Used: ' + fmt(elapsed) + ' / 12:00',
+      'Micro-Retrieval Score: ' + lastRecallScore + ' | DA Hints Used: ' + totalHints,
+      'Word Count: ' + words + ' words (Target: 60-90)',
+      'Target Phrases Detected: ' + phrases + ' / 4',
+      '',
+      'STUDENT WRITING:',
+      essay,
+      '',
+      'SELF-EVALUATION RUBRIC:',
+      '- Task Fulfillment: ' + document.getElementById('rubTask').value,
+      '- Flow & Connecting Words: ' + document.getElementById('rubFlow').value,
+      '- Target Phrases Used: ' + document.getElementById('rubLex').value,
+      '- Grammar (a/the, on/off, apostrophe): ' + document.getElementById('rubGram').value,
+      '',
+      'MY BIGGEST GAP VS. SAMPLE:',
+      gap,
+      '',
+      'DAY-3 / DAY-7 SPACED-RECALL JSON BLOCK:',
+      document.getElementById('recallJsonOut').textContent,
+      '================================================================'
+    ].join('\n');
+
+    const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Wednesday_S02E03_Homework_Simulation_' + student.replace(/[^a-zA-Z0-9]/g, '_') + '.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+</script>
+</body>
+</html>
