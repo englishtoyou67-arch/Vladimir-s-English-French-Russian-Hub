@@ -1113,49 +1113,6 @@ function buyRole(id, cost) {
   }
 }
 
-/* TELEMETRY DISPATCH TO GOOGLE APPS SCRIPT */
-let isDispatching = false;
-function transmitScoreToGoogleSheet() {
-  const name = document.getElementById("student-name-telemetry").value.trim();
-  const statusEl = document.getElementById("telemetry-status");
-  if (!name) {
-    statusEl.innerHTML = "<span style='color:var(--danger)'>Please type your name first!</span>";
-    return;
-  }
-  const scoreVal = document.getElementById("ov-score").innerText;
-  statusEl.innerHTML = "<span style='color:var(--primary)'>Transmitting results to Google Sheet...</span>";
-  isDispatching = true;
-
-  document.getElementById("f-name").value = name;
-  document.getElementById("f-total").value = scoreVal;
-  document.getElementById("f-resp").value = `S1:${s1Score}/14 | S2:${s2Score}/12 | S3:${s3Score}/14 | S4:${s4Score}/14 | Coins:${totalCoins}`;
-  document.getElementById("gas-form").submit();
-
-  // Redundant fetch fallback
-  try {
-    const payload = {
-      studentName: name,
-      task: "Realms of Valor: Appearance Vocabulary",
-      totalMastery: scoreVal,
-      studentResponse: `S1:${s1Score}/14 | S2:${s2Score}/12 | S3:${s3Score}/14 | S4:${s4Score}/14 | Coins:${totalCoins}`,
-      timestamp: new Date().toISOString()
-    };
-    fetch("https://script.google.com/macros/s/AKfycbxID8_ZvaQfVflyoz4iJXH0k1uFtXM_O0piItLl1zVV_-tmJuB5QQ4wrW5LP5UEKHIY/exec", {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    }).catch(()=>{});
-  } catch(e) {}
-
-  setTimeout(() => {
-    if (isDispatching) {
-      statusEl.innerHTML = "<span style='color:var(--success)'>✓ Score dispatched and logged to Google Sheet!</span>";
-      playSfx("royal");
-      isDispatching = false;
-    }
-  }, 1200);
-}
 
 function handleTelemetryReturn() {
   if (isDispatching) {
@@ -1164,38 +1121,6 @@ function handleTelemetryReturn() {
   }
 }
 
-/* STANDALONE FILE EXPORTER EMBEDDING PICTURE & AUDIO DIRECTLY */
-function downloadSelfContainedGameFile() {
-  const clone = document.documentElement.cloneNode(true);
-
-  const injection = `
-    globalSavedImageBase64 = ${JSON.stringify(globalSavedImageBase64)};
-    globalSavedAudioBase64 = ${JSON.stringify(globalSavedAudioBase64)};
-    window.addEventListener("DOMContentLoaded", () => {
-      if (globalSavedImageBase64) {
-        setMainPicture(globalSavedImageBase64);
-      }
-      if (globalSavedAudioBase64) {
-        setPassageAudio(globalSavedAudioBase64);
-      }
-    });
-  `;
-
-  const scriptTag = document.createElement("script");
-  scriptTag.textContent = injection;
-  clone.querySelector("body").appendChild(scriptTag);
-
-  const cleanHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
-  const blob = new Blob([cleanHtml], { type: "text/html;charset=utf-8" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "Realms_of_Valor_Iron_Pass.html";
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(a.href);
-  playSfx("royal");
-}
 
 /* Canvas FX */
 const canvas = document.getElementById("fx-canvas");
@@ -1262,4 +1187,6 @@ window.onload = () => {
         setPassageAudio(globalSavedAudioBase64);
       }
     });
-  </script></body></html>
+  </script>
+</body>
+  </html>

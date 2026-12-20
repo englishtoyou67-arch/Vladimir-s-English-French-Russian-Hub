@@ -1265,30 +1265,7 @@
       </div>
     </div>
 
-    <div class="telemetry-card">
-      <input type="text" id="student-name-telemetry" placeholder="Type your player name to send score to Google Sheets...">
-      <button class="tactile-btn" onclick="transmitToGoogleSheets()">📤 Dispatch Score &amp; Quest Log</button>
-      <span id="telemetry-status" style="font-size:0.85rem; font-weight:700; width:100%;"></span>
-    </div>
-
-    <iframe name="telemetry_sink" id="telemetry_sink" style="display:none;" onload="handleTelemetryResponse()"></iframe>
-    <form id="gas-form" target="telemetry_sink" method="POST" action="https://script.google.com/macros/s/AKfycbwV4W8kAgQetGRJul2mjpcbKj4Q4V9th_jbLIuKsnvcObunVY19IP8EXuOWlK3gA-rwIw/exec" style="display:none;">
-      <input type="hidden" name="studentName" id="f-name">
-      <input type="hidden" name="name" id="f-name-alt">
-      <input type="hidden" name="session" id="f-session" value="Universal Engine">
-      <input type="hidden" name="task" id="f-task" value="Universal Engine">
-      <input type="hidden" name="totalScore" id="f-total">
-      <input type="hidden" name="totalMastery" id="f-mastery">
-      <input type="hidden" name="details" id="f-details">
-      <input type="hidden" name="timestamp" id="f-timestamp">
-      <textarea name="transcripts" id="f-transcripts"></textarea>
-      <textarea name="studentResponse" id="f-resp"></textarea>
-      <textarea name="essay" id="f-essay"></textarea>
-      <textarea name="text" id="f-text"></textarea>
-      <input type="hidden" name="mistakes" id="f-mistakes" value="None">
-    </form>
-  </div>
-
+   
   <footer class="copyright-notice">
     All rights are reserved to <strong>Veresaiev Volodymyr</strong>
   </footer>
@@ -1345,7 +1322,5 @@
       </div>
     </div>
   </div>
-
-
-
-</body></html>
+</body>
+</html>
