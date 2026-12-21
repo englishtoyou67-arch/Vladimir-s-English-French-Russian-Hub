@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Into the Abyss — Midnight Cabin Log (00:37:30–00:42:55)</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --warning: #e07a5f;
+      --focus: #dfaa5b;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.1rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.4rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.09), transparent 48%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --positive-tint: color-mix(in srgb, var(--positive) 13%, transparent);
+      --warning-tint: color-mix(in srgb, var(--warning) 13%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: var(--on-surface);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Telemetry */
+    .hero-header {
+      background-color: var(--surface-container-low);
+      background-image: var(--brass-glow);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .coord-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+
+    .badge-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    .lede {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Calibration strip */
+    .calibration-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .calib-cell {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .calib-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .calib-val {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: block;
+      margin-top: var(--space-xs);
+    }
+
+    /* Progress Telemetry */
+    .telemetry-bar {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .telemetry-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .telemetry-track {
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: var(--hairline);
+    }
+
+    .telemetry-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .module-jump-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .jump-pill:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    /* Sections & Panels */
+    .module-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+    }
+
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .panel-low {
+      background: var(--surface-container-low);
+    }
+
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+
+    .btn-selected {
+      background: var(--brass-tint);
+      color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .btn-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+      box-shadow: 0 0 0 1px var(--positive);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Hidden reveal blocks */
+    .reveal-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: none;
+      gap: var(--space-xs);
+    }
+
+    .reveal-box.is-open {
+      display: grid;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+
+    .reveal-sky {
+      border-left-color: var(--tertiary);
+    }
+
+    .reveal-positive {
+      border-left-color: var(--positive);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Module 01: Polyvagal + Cast */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .cast-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .cast-item {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .cast-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .cast-name {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    /* Module 02: Gated Beats */
+    .beat-stack {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .beat-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quote-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .prosody-bar {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Module 03: Phrase Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .phrase-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      height: 100%;
+      align-content: start;
+    }
+
+    .phrase-title {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .svg-plate {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .watch-out {
+      background: var(--warning-tint);
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+    }
+
+    @container (min-width: 440px) {
+      .phrase-split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    /* Module 04: Zero-Cue Cloze */
+    .cloze-passage {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      line-height: 2.15;
+      font-size: 1.0625rem;
+    }
+
+    .cloze-slot {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      vertical-align: baseline;
+      margin: 0 var(--space-xs);
+    }
+
+    .cloze-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    .cloze-input {
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: 0.2rem 0.55rem;
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      min-width: 110px;
+      width: 165px;
+      max-width: 100%;
+    }
+
+    .cloze-input.short-slot {
+      width: 82px;
+      min-width: 72px;
+    }
+
+    .cloze-input.is-correct {
+      background: var(--positive-tint);
+      box-shadow: 0 0 0 1px var(--positive);
+    }
+
+    .cloze-input.is-wrong {
+      background: var(--error-tint);
+      box-shadow: 0 0 0 1px var(--error);
+    }
+
+    .chip-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-high);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Module 05: Hedging, Radar & Async Log */
+    .hedging-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .radar-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 260px);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    textarea.log-editor, input.text-line {
+      width: 100%;
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    .counter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Module 06: Five Mysteries */
+    .mystery-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .mystery-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--hairline);
+      padding: var(--space-lg) 0 var(--space-2xl) 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      min-height: 1.4em;
+    }
+
+    .inline-error {
+      color: var(--error);
+    }
+
+    @media (max-width: 780px) {
+      .split-grid, .radar-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-header, .panel, .beat-card, .phrase-card, .mystery-card {
+        padding: var(--space-md);
+      }
+      .cloze-input {
+        width: 140px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HEADER & TELEMETRY -->
+    <header class="hero-header">
+      <div class="coord-row">
+        <span class="coord-label">APOLLO 15 · SHACKLETON CRATER RIM · 89.9°S</span>
+        <span class="badge">00:37:30 – 00:42:55</span>
+        <span class="badge badge-brass">50-MIN LIVE + ASYNC LOG</span>
+      </div>
+
+      <div>
+        <h1 class="title">Into the <em>Abyss</em>: Cabin Night Watch</h1>
+        <p class="deck-brass">For All Mankind S01E05 · Neuro-Cognitive Film Dossier</p>
+      </div>
+
+      <p class="lede">
+        After a tiring lunar search with zero ice found yet, Commander Ed Baldwin and Pilot Molly Cobb turn off their medical sensors inside the <em>Seahawk</em> lander. Behind the quiet radio check-in with Earth, both astronauts face what their missions cost the people waiting at home.
+      </p>
+
+      <!-- Hero Telemetry Schematic SVG -->
+      <div class="svg-plate" aria-label="Mission timeline schematic from 00:37:30 to 00:42:55 showing Seahawk on the Moon and Houston radio link">
+        <svg viewBox="0 0 760 205" width="100%" style="max-width: 760px; height: auto;" role="img" aria-label="Lunar cabin and Houston radio timeline schematic">
+          <rect x="0" y="0" width="760" height="205" rx="4" fill="var(--background)" />
+          <!-- Starfield dots -->
+          <circle cx="95" cy="34" r="1.3" fill="var(--on-surface-variant)" opacity="0.55" />
+          <circle cx="215" cy="24" r="1" fill="var(--tertiary)" opacity="0.6" />
+          <circle cx="340" cy="42" r="1.2" fill="var(--on-surface-variant)" opacity="0.45" />
+          <circle cx="488" cy="28" r="1.4" fill="var(--primary)" opacity="0.55" />
+          <circle cx="610" cy="38" r="1" fill="var(--on-surface-variant)" opacity="0.5" />
+
+          <!-- Lunar horizon curve -->
+          <path d="M 20 142 Q 115 112 225 138 L 285 152 L 350 142" fill="none" stroke="var(--outline)" stroke-width="1.5" />
+          <path d="M 20 142 Q 115 112 225 138 L 285 152 L 350 142 L 350 154 L 20 154 Z" fill="var(--surface-container-low)" />
+
+          <!-- Seahawk LEM vector silhouette -->
+          <g transform="translate(115, 76)">
+            <polygon points="18,22 46,22 54,42 10,42" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="1.5" />
+            <rect x="20" y="6" width="24" height="16" rx="2" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="1.4" />
+            <line x1="12" y1="42" x2="2" y2="54" stroke="var(--primary)" stroke-width="1.6" />
+            <line x1="52" y1="42" x2="62" y2="54" stroke="var(--primary)" stroke-width="1.6" />
+            <line x1="32" y1="42" x2="32" y2="54" stroke="var(--outline)" stroke-width="1.4" />
+            <circle cx="28" cy="14" r="2.2" fill="var(--primary)" />
+            <circle cx="36" cy="14" r="2.2" fill="var(--primary)" />
+          </g>
+          <text x="147" y="66" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="0.06em">SEAHAWK CABIN</text>
+          <text x="147" y="148" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="9">SENSORS: OFF (00:38:21)</text>
+
+          <!-- Radio link beam to Earth -->
+          <path d="M 178 88 Q 395 40 618 76" fill="none" stroke="var(--tertiary)" stroke-width="1.3" stroke-dasharray="4 4" />
+          <text x="398" y="48" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.05em">HOUSTON VOICE LINK · 384,400 KM</text>
+
+          <!-- Earth / Houston Node -->
+          <g transform="translate(650, 82)">
+            <circle cx="0" cy="0" r="24" fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="1.5" />
+            <path d="M -10 -16 A 20 20 0 0 1 18 10 A 18 18 0 0 0 -10 -16 Z" fill="var(--tertiary)" opacity="0.28" />
+            <circle cx="-4" cy="4" r="3" fill="var(--primary)" />
+          </g>
+          <text x="650" y="122" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="9.5">HOUSTON HOME</text>
+          <text x="650" y="135" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="9">SHANE · KAREN · WAYNE</text>
+
+          <!-- Bottom Excerpt Timeline -->
+          <line x1="46" y1="176" x2="714" y2="176" stroke="var(--outline)" stroke-width="1.5" />
+          <g font-family="JetBrains Mono, monospace" font-size="9">
+            <circle cx="66" cy="176" r="4" fill="var(--primary)" />
+            <text x="66" y="194" text-anchor="middle" fill="var(--on-surface-variant)">00:37:41 Gear</text>
+
+            <circle cx="218" cy="176" r="4" fill="var(--tertiary)" />
+            <text x="218" y="194" text-anchor="middle" fill="var(--on-surface-variant)">00:38:16 Bedtime</text>
+
+            <circle cx="372" cy="176" r="4" fill="var(--primary)" />
+            <text x="372" y="194" text-anchor="middle" fill="var(--on-surface-variant)">00:38:33 Moon Dust</text>
+
+            <circle cx="534" cy="176" r="4" fill="var(--data-4)" />
+            <text x="534" y="194" text-anchor="middle" fill="var(--on-surface-variant)">00:40:11 Bike Memory</text>
+
+            <circle cx="692" cy="176" r="4" fill="var(--data-3)" />
+            <text x="692" y="194" text-anchor="middle" fill="var(--on-surface-variant)">00:42:44 Mankind</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Student Calibration Strip -->
+      <div class="calibration-grid" aria-label="Student Calibration Strip">
+        <div class="calib-cell">
+          <span class="calib-key">Student Profile</span>
+          <span class="calib-val">Vania · Age 13</span>
+        </div>
+        <div class="calib-cell">
+          <span class="calib-key">L1 Targets (Russian)</span>
+          <span class="calib-val">a / the · Past Simple vs. Pres. Perfect</span>
+        </div>
+        <div class="calib-cell">
+          <span class="calib-key">Level &amp; Exam Goal</span>
+          <span class="calib-val">B1- · General Fluency A2+</span>
+        </div>
+        <div class="calib-cell">
+          <span class="calib-key">Interests &amp; Role</span>
+          <span class="calib-val">Space · Robotics · Gaming</span>
+        </div>
+      </div>
+
+      <!-- Live Progress Telemetry -->
+      <div class="telemetry-bar">
+        <div class="telemetry-head">
+          <span class="coord-label">Live Mission Telemetry</span>
+          <span class="badge badge-positive" id="progress-readout">0 / 16 Checks Complete</span>
+        </div>
+        <div class="telemetry-track" role="progressbar" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" id="progress-bar-wrap">
+          <div class="telemetry-fill" id="progress-fill"></div>
+        </div>
+        <div class="module-jump-row">
+          <button type="button" class="jump-pill" onclick="jumpTo('mod-01')">01 Safety &amp; Cast</button>
+          <button type="button" class="jump-pill" onclick="jumpTo('mod-02')">02 Gated Beats</button>
+          <button type="button" class="jump-pill" onclick="jumpTo('mod-03')">03 Five Phrases</button>
+          <button type="button" class="jump-pill" onclick="jumpTo('mod-04')">04 Retrieval Cloze</button>
+          <button type="button" class="jump-pill" onclick="jumpTo('mod-05')">05 Analyst Debrief</button>
+          <button type="button" class="jump-pill" onclick="jumpTo('mod-06')">06 Five Mysteries</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MODULE 01: POLYVAGAL SAFETY, PREDICTIVE PRIMING & CAST -->
+    <section id="mod-01" class="module-section">
+      <div class="module-header">
+        <div>
+          <span class="coord-label">Module 01 · 6 Mins Live</span>
+          <h2 class="section-title">Polyvagal Safety, <em>Priming</em> &amp; Crew Roster</h2>
+        </div>
+        <span class="badge">Zero Spoilers</span>
+      </div>
+
+      <div class="split-grid">
+        <!-- Left: Polyvagal Check-in & Pre-Flight Dilemma -->
+        <div class="panel">
+          <div>
+            <span class="coord-label">Step 1A · 30s Grounding Check</span>
+            <h3 class="subhead">Calm Cabin Reset</h3>
+            <p>Drop your shoulders like you are floating in zero-G. Take one slow 4-second breath in and 4-second breath out. Tap your current battery state:</p>
+            <div class="btn-row" id="polyvagal-group">
+              <button type="button" class="btn" data-pv="ready" onclick="selectPolyvagal('ready', this)">Green: Ready for Orbit</button>
+              <button type="button" class="btn" data-pv="steady" onclick="selectPolyvagal('steady', this)">Amber: Slow &amp; Steady</button>
+              <button type="button" class="btn" data-pv="low" onclick="selectPolyvagal('low', this)">Low Battery: Keep It Light</button>
+            </div>
+            <p class="inline-status" id="polyvagal-msg"></p>
+          </div>
+
+          <div class="observation-well">
+            <span class="coord-label">Step 1B · Pre-Flight Tactical Choice</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Big Gesture vs. Small Daily Care</h3>
+            <p style="margin: var(--space-sm) 0;">
+              Imagine you lead a robotics team in a space game. After a hard shift, your crew has small daily bugs at base, plus one flashy public trophy you could win tonight. Which move do you pick first?
+            </p>
+            <div class="btn-row">
+              <button type="button" class="btn" id="dilemma-a" onclick="pickDilemma('A')">Option A: Fix the small daily bugs quietly first</button>
+              <button type="button" class="btn" id="dilemma-b" onclick="pickDilemma('B')">Option B: Win the flashy trophy first to boost morale</button>
+            </div>
+            <div style="margin-top: var(--space-md);">
+              <button type="button" class="btn btn-primary" onclick="toggleReveal('stakes-reveal', this)">Reveal Mission Stakes</button>
+            </div>
+            <div id="stakes-reveal" class="reveal-box" style="margin-top: var(--space-md);">
+              <span class="coord-label">Why This Matters Tonight</span>
+              <p style="margin: 0;">In tonight's clip, the astronauts are heroes on TV and radio. Yet inside their quiet cabin, they talk about the everyday moments they ignored at home.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Dramatis Personae (Max 5, text hidden until clicked) -->
+        <div class="panel panel-low">
+          <div>
+            <span class="coord-label">Step 1C · Dramatis Personae (5 Max)</span>
+            <h3 class="subhead">Active Crew &amp; Earth Contacts</h3>
+            <p style="color: var(--on-surface-variant); margin: var(--space-xs) 0 0 0;">Click Reveal next to each name to unlock their role and hidden pressure.</p>
+          </div>
+
+          <div class="cast-list">
+            <div class="cast-item">
+              <div class="cast-head">
+                <span class="cast-name">1. Ed Baldwin</span>
+                <button type="button" class="btn" onclick="toggleReveal('cast-1', this)">Reveal</button>
+              </div>
+              <div id="cast-1" class="reveal-box reveal-sky">
+                <span class="coord-label">Apollo 15 Commander · In Seahawk</span>
+                <p style="margin: 0;"><strong>On the surface:</strong> Strict mission boss who checks every switch.</p>
+                <p style="margin: 0;"><strong>Hidden pressure:</strong> Feels guilty about failing small dad moments at home.</p>
+              </div>
+            </div>
+
+            <div class="cast-item">
+              <div class="cast-head">
+                <span class="cast-name">2. Molly Cobb</span>
+                <button type="button" class="btn" onclick="toggleReveal('cast-2', this)">Reveal</button>
+              </div>
+              <div id="cast-2" class="reveal-box reveal-sky">
+                <span class="coord-label">Lunar Module Pilot · In Seahawk</span>
+                <p style="margin: 0;"><strong>On the surface:</strong> Tough, sharp-tongued first American woman on the Moon.</p>
+                <p style="margin: 0;"><strong>Hidden pressure:</strong> Knows she ignored her husband's fear so she could fly.</p>
+              </div>
+            </div>
+
+            <div class="cast-item">
+              <div class="cast-head">
+                <span class="cast-name">3. Shane Baldwin</span>
+                <button type="button" class="btn" onclick="toggleReveal('cast-3', this)">Reveal</button>
+              </div>
+              <div id="cast-3" class="reveal-box reveal-sky">
+                <span class="coord-label">Ed's Young Son · In Houston</span>
+                <p style="margin: 0;"><strong>On the surface:</strong> Excited kid listening to his dad on the radio.</p>
+                <p style="margin: 0;"><strong>Hidden pressure:</strong> Remembers when Ed walked away during hard everyday lessons.</p>
+              </div>
+            </div>
+
+            <div class="cast-item">
+              <div class="cast-head">
+                <span class="cast-name">4. Wayne Cobb</span>
+                <button type="button" class="btn" onclick="toggleReveal('cast-4', this)">Reveal</button>
+              </div>
+              <div id="cast-4" class="reveal-box reveal-sky">
+                <span class="coord-label">Molly's Husband · In Houston</span>
+                <p style="margin: 0;"><strong>On the surface:</strong> Quiet artist trying to look calm for Molly before launch.</p>
+                <p style="margin: 0;"><strong>Hidden pressure:</strong> Has nightmares about losing Molly on the Moon.</p>
+              </div>
+            </div>
+
+            <div class="cast-item">
+              <div class="cast-head">
+                <span class="cast-name">5. Karen Baldwin</span>
+                <button type="button" class="btn" onclick="toggleReveal('cast-5', this)">Reveal</button>
+              </div>
+              <div id="cast-5" class="reveal-box reveal-sky">
+                <span class="coord-label">Ed's Wife · In Houston</span>
+                <p style="margin: 0;"><strong>On the surface:</strong> Calm, polite astronaut wife managing the home alone.</p>
+                <p style="margin: 0;"><strong>Hidden pressure:</strong> Carries silent fear every time Ed flies, ever since Korea.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 02: GATED MULTIMODAL VIEWING & 4E CAMERA PRACTICE -->
+    <section id="mod-02" class="module-section">
+      <div class="module-header">
+        <div>
+          <span class="coord-label">Module 02 · 12 Mins Live</span>
+          <h2 class="section-title">Gated Viewing &amp; <em>4E Camera</em> Prosody</h2>
+        </div>
+        <span class="badge">3 Beats · Pause Before Outcome</span>
+      </div>
+
+      <div class="beat-stack">
+        <!-- Beat 1 -->
+        <article class="beat-card">
+          <div class="coord-row">
+            <span class="badge badge-brass">Beat 01 · 00:37:41 – 00:38:26</span>
+            <span class="coord-label">Power-Down Protocol</span>
+          </div>
+          <p style="margin: 0;"><strong>Short Context:</strong> Inside <em>Seahawk</em>, Molly and Ed finish cleaning their spacesuits. Ed calls Houston to stop work for the night, and he makes one strange technical request: "…"</p>
+          <blockquote class="quote-well">"Houston, I think we're ready to call it a day." — Ed Baldwin (00:38:16)</blockquote>
+          <div class="observation-well">
+            <span class="coord-label">Pause &amp; Predict (Open Inquiry)</span>
+            <p style="margin: var(--space-xs) 0 var(--space-sm) 0;">What do you think Ed asks Houston to turn off for the night, and why does he want it off?</p>
+            <button type="button" class="btn btn-primary" onclick="toggleReveal('beat-1-out', this)">Show Outcome</button>
+            <div id="beat-1-out" class="reveal-box reveal-positive" style="margin-top: var(--space-md);">
+              <span class="coord-label">Scene Outcome (00:38:21)</span>
+              <p style="margin: 0;">Ed says: <em>"And we'd like to leave the sensors off tonight."</em> After a high-stress day, the crew wants privacy without Mission Control watching every heartbeat.</p>
+            </div>
+          </div>
+          <div class="prosody-bar">
+            <div>
+              <span class="coord-label">3s Vocal &amp; Camera Cue</span>
+              <p style="margin: var(--space-xs) 0 0 0;">Look steady into your webcam. Drop your pitch low and speak slowly, like a tired commander closing down a rover: <strong>"HOUS-ton, we're READ-y to CALL it a DAY."</strong></p>
+            </div>
+            <button type="button" class="btn" id="beat-btn-1" onclick="markTask('beat1', this)">Log Beat 01 Practice</button>
+          </div>
+        </article>
+
+        <!-- Beat 2 -->
+        <article class="beat-card">
+          <div class="coord-row">
+            <span class="badge badge-brass">Beat 02 · 00:38:26 – 00:41:32</span>
+            <span class="coord-label">Moon Dust vs. Home</span>
+          </div>
+          <p style="margin: 0;"><strong>Short Context:</strong> Ed radios Shane on Earth about a gift left in lunar dust. Later in the dark cabin, Molly praises him, but Ed admits he failed at … back home.</p>
+          <blockquote class="quote-well">"I wrote your name on the surface of the moon. It's going to be there for millions of years." — Ed Baldwin (00:38:33)</blockquote>
+          <div class="observation-well">
+            <span class="coord-label">Pause &amp; Predict (Open Inquiry)</span>
+            <p style="margin: var(--space-xs) 0 var(--space-sm) 0;">Why does Ed feel bad right after doing something so cool for Shane? What everyday moment did he walk away from?</p>
+            <button type="button" class="btn btn-primary" onclick="toggleReveal('beat-2-out', this)">Show Outcome</button>
+            <div id="beat-2-out" class="reveal-box reveal-positive" style="margin-top: var(--space-md);">
+              <span class="coord-label">Scene Outcome (00:40:11 – 00:41:15)</span>
+              <p style="margin: 0;">Ed recalls trying to teach Shane to ride a bike. Shane got scared, Ed got angry, and when Deke visited, Ed used it as an excuse to leave Shane standing alone.</p>
+            </div>
+          </div>
+          <div class="prosody-bar">
+            <div>
+              <span class="coord-label">3s Vocal &amp; Camera Cue</span>
+              <p style="margin: var(--space-xs) 0 0 0;">Pause for one full breath before the last word, keeping your voice quiet in the dark cabin: <strong>"I just LEFT him… STAND-ing there."</strong></p>
+            </div>
+            <button type="button" class="btn" id="beat-btn-2" onclick="markTask('beat2', this)">Log Beat 02 Practice</button>
+          </div>
+        </article>
+
+        <!-- Beat 3 -->
+        <article class="beat-card">
+          <div class="coord-row">
+            <span class="badge badge-brass">Beat 03 · 00:41:37 – 00:42:55</span>
+            <span class="coord-label">The Cost of Exploration</span>
+          </div>
+          <p style="margin: 0;"><strong>Short Context:</strong> After Ed shares his memory, Molly confesses she also hurt someone before launch. When she got the Apollo 15 seat, she ignored …</p>
+          <blockquote class="quote-well">"So I let him think I couldn't see through his brave front." — Molly Cobb (00:41:56)</blockquote>
+          <div class="observation-well">
+            <span class="coord-label">Pause &amp; Predict (Open Inquiry)</span>
+            <p style="margin: var(--space-xs) 0 var(--space-sm) 0;">Whose fear did Molly ignore before launch, and how does she defend astronauts like her and Ed at the end?</p>
+            <button type="button" class="btn btn-primary" onclick="toggleReveal('beat-3-out', this)">Show Outcome</button>
+            <div id="beat-3-out" class="reveal-box reveal-positive" style="margin-top: var(--space-md);">
+              <span class="coord-label">Scene Outcome (00:41:51 – 00:42:47)</span>
+              <p style="margin: 0;">Molly ignored Wayne's terror so she could fly to the Moon. She compares astronauts to explorers like Columbus and Magellan who "move the ball forward for mankind."</p>
+            </div>
+          </div>
+          <div class="prosody-bar">
+            <div>
+              <span class="coord-label">3s Vocal &amp; Camera Cue</span>
+              <p style="margin: var(--space-xs) 0 0 0;">Lift your chin slightly on camera and add firm, proud energy on the final phrase: <strong>"Because we MOVE the BALL FOR-ward for man-KIND."</strong></p>
+            </div>
+            <button type="button" class="btn" id="beat-btn-3" onclick="markTask('beat3', this)">Log Beat 03 Practice</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MODULE 03: FIVE AUTHENTIC COLLOCATIONS & EMBODIED PRAGMATICS -->
+    <section id="mod-03" class="module-section">
+      <div class="module-header">
+        <div>
+          <span class="coord-label">Module 03 · 15 Mins Live</span>
+          <h2 class="section-title">Five Authentic Collocations &amp; <em>4E Anchors</em></h2>
+        </div>
+        <span class="badge">A2 Visual Meanings · Webcam Moves</span>
+      </div>
+
+      <div class="card-grid">
+        <!-- Phrase 1 -->
+        <div class="card-wrapper">
+          <article class="phrase-card">
+            <div class="coord-row">
+              <span class="badge">01 · 00:37:41</span>
+              <span class="coord-label">Support &amp; Defense</span>
+            </div>
+            <h3 class="phrase-title">go to bat for (someone)</h3>
+            <p class="observation-well" style="margin: 0;"><em>"I got to thank you for going to bat for me on the whole diaper thing."</em></p>
+
+            <div class="svg-plate">
+              <svg viewBox="0 0 220 96" width="220" height="96" aria-hidden="true">
+                <rect x="2" y="2" width="216" height="92" rx="4" fill="var(--background)" />
+                <!-- Incoming hazard blocks -->
+                <polygon points="18,34 38,34 38,44 18,44" fill="var(--error)" opacity="0.75" />
+                <polygon points="18,52 44,52 44,62 18,62" fill="var(--error)" opacity="0.75" />
+                <line x1="48" y1="39" x2="80" y2="48" stroke="var(--error)" stroke-width="1.4" stroke-dasharray="3 2" />
+                <line x1="50" y1="57" x2="80" y2="48" stroke="var(--error)" stroke-width="1.4" stroke-dasharray="3 2" />
+                <!-- Shielding bot -->
+                <path d="M 92 22 L 106 48 L 92 74" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" />
+                <circle cx="122" cy="48" r="11" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="1.6" />
+                <circle cx="168" cy="48" r="11" fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="1.6" />
+                <text x="122" y="76" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="8.5">YOU</text>
+                <text x="168" y="76" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="8.5">ALLY</text>
+              </svg>
+            </div>
+
+            <p style="margin: 0;"><strong>A2 Visual Meaning:</strong> Like stepping in front of your gaming teammate with a shield to defend them against unfair rules.</p>
+            <div class="watch-out"><strong>Watch Out!</strong> Do not forget <em>to</em> and <em>for</em>: say <em>go to bat for me</em>, not <em>go bat me</em>.</div>
+            <div class="observation-well">
+              <span class="coord-label">5s Hand Move</span>
+              <p style="margin: var(--space-xs) 0 var(--space-sm) 0;">Hold one flat hand like a shield in front of your chest and say: <strong>"GO to BAT for ME."</strong></p>
+              <button type="button" class="btn" id="pbtn-1" onclick="markTask('p1', this)">Log Hand Move 01</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Phrase 2 -->
+        <div class="card-wrapper">
+          <article class="phrase-card">
+            <div class="coord-row">
+              <span class="badge">02 · 00:38:16</span>
+              <span class="coord-label">Work Shift End</span>
+            </div>
+            <h3 class="phrase-title">call it a day</h3>
+            <p class="observation-well" style="margin: 0;"><em>"Houston, I think we're ready to call it a day."</em></p>
+
+            <div class="svg-plate">
+              <svg viewBox="0 0 220 96" width="220" height="96" aria-hidden="true">
+                <rect x="2" y="2" width="216" height="92" rx="4" fill="var(--background)" />
+                <rect x="28" y="30" width="106" height="36" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.4" />
+                <rect x="36" y="38" width="24" height="20" rx="2" fill="var(--primary)" opacity="0.85" />
+                <rect x="64" y="38" width="24" height="20" rx="2" fill="var(--surface-container-high)" />
+                <rect x="92" y="38" width="24" height="20" rx="2" fill="var(--surface-container-high)" />
+                <path d="M 168 32 A 16 16 0 1 0 184 54 A 12 12 0 1 1 168 32 Z" fill="var(--tertiary)" />
+                <text x="81" y="82" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="8.5">ROVER STANDBY · SLEEP</text>
+              </svg>
+            </div>
+
+            <p style="margin: 0;"><strong>A2 Visual Meaning:</strong> Switching your space rover from active scan mode to sleep mode because your shift is finished.</p>
+            <div class="watch-out"><strong>Watch Out!</strong> Keep the article <strong>a</strong>! Russian speakers often drop it, so never say <em>call it day</em>.</div>
+            <div class="observation-well">
+              <span class="coord-label">5s Hand Move</span>
+              <p style="margin: var(--space-xs) 0 var(--space-sm) 0;">Flip an imaginary power switch down with your thumb and say: <strong>"CALL it a DAY."</strong></p>
+              <button type="button" class="btn" id="pbtn-2" onclick="markTask('p2', this)">Log Hand Move 02</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Phrase 3 -->
+        <div class="card-wrapper">
+          <article class="phrase-card">
+            <div class="coord-row">
+              <span class="badge">03 · 00:39:38</span>
+              <span class="coord-label">Big Acts vs. Routine</span>
+            </div>
+            <h3 class="phrase-title">grand gestures</h3>
+            <p class="observation-well" style="margin: 0;"><em>"I'm a great one for grand gestures, but on the everyday stuff…"</em></p>
+
+            <div class="svg-plate">
+              <svg viewBox="0 0 220 96" width="220" height="96" aria-hidden="true">
+                <rect x="2" y="2" width="216" height="92" rx="4" fill="var(--background)" />
+                <!-- One huge star -->
+                <polygon points="56,18 62,36 80,36 66,46 71,64 56,53 41,64 46,46 32,36 50,36" fill="var(--primary)" />
+                <text x="56" y="82" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="8.5">1x BIG SHOW</text>
+                <!-- Divider -->
+                <line x1="106" y1="18" x2="106" y2="78" stroke="var(--outline-variant)" stroke-width="1.2" />
+                <!-- Row of daily gears/dots -->
+                <circle cx="128" cy="44" r="6" fill="var(--tertiary)" />
+                <circle cx="146" cy="44" r="6" fill="var(--tertiary)" />
+                <circle cx="164" cy="44" r="6" fill="var(--tertiary)" />
+                <circle cx="182" cy="44" r="6" fill="var(--tertiary)" />
+                <text x="155" y="82" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="8.5">DAILY CARE</text>
+              </svg>
+            </div>
+
+            <p style="margin: 0;"><strong>A2 Visual Meaning:</strong> One giant firework in the sky instead of small, steady daily repairs on your robot.</p>
+            <div class="watch-out"><strong>Watch Out!</strong> Usually plural (<em>grand gestures</em>) or singular with <strong>a</strong> (<em>a grand gesture</em>). Never <em>grand gesture</em> alone.</div>
+            <div class="observation-well">
+              <span class="coord-label">5s Hand Move</span>
+              <p style="margin: var(--space-xs) 0 var(--space-sm) 0;">Sweep both arms wide like launching a rocket, then say: <strong>"GRAND GES-tures."</strong></p>
+              <button type="button" class="btn" id="pbtn-3" onclick="markTask('p3', this)">Log Hand Move 03</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Phrase 4 -->
+        <div class="card-wrapper">
+          <article class="phrase-card">
+            <div class="coord-row">
+              <span class="badge">04 · 00:41:56</span>
+              <span class="coord-label">Hidden Emotion</span>
+            </div>
+            <h3 class="phrase-title">see through a brave front</h3>
+            <p class="observation-well" style="margin: 0;"><em>"So I let him think I couldn't see through his brave front."</em></p>
+
+            <div class="svg-plate">
+              <svg viewBox="0 0 220 96" width="220" height="96" aria-hidden="true">
+                <rect x="2" y="2" width="216" height="92" rx="4" fill="var(--background)" />
+                <!-- Scanner beam -->
+                <line x1="22" y1="48" x2="95" y2="48" stroke="var(--tertiary)" stroke-width="1.6" stroke-dasharray="4 3" />
+                <polygon points="94,44 102,48 94,52" fill="var(--tertiary)" />
+                <!-- Mask layer -->
+                <rect x="108" y="20" width="12" height="56" rx="2" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="1.5" />
+                <!-- Inner shaky wave -->
+                <polyline points="134,48 144,32 154,62 164,34 174,58 184,48" fill="none" stroke="var(--warning)" stroke-width="2" />
+                <text x="114" y="88" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="8">MASK</text>
+                <text x="164" y="88" text-anchor="middle" fill="var(--warning)" font-family="JetBrains Mono, monospace" font-size="8">REAL FEAR</text>
+              </svg>
+            </div>
+
+            <p style="margin: 0;"><strong>A2 Visual Meaning:</strong> Using a scanner to look past someone's fake calm smile and spot the real fear inside.</p>
+            <div class="watch-out"><strong>Watch Out!</strong> Use <strong>a</strong> or a possessive (<em>his/a brave front</em>). Remember irregular past: <em>see – saw – seen</em>.</div>
+            <div class="observation-well">
+              <span class="coord-label">5s Hand Move</span>
+              <p style="margin: var(--space-xs) 0 var(--space-sm) 0;">Hold one hand in front of your eyes like a mask, then slide two fingers past it: <strong>"SEE through a BRAVE front."</strong></p>
+              <button type="button" class="btn" id="pbtn-4" onclick="markTask('p4', this)">Log Hand Move 04</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Phrase 5 -->
+        <div class="card-wrapper">
+          <article class="phrase-card">
+            <div class="coord-row">
+              <span class="badge">05 · 00:42:44</span>
+              <span class="coord-label">Progress &amp; Risk</span>
+            </div>
+            <h3 class="phrase-title">move the ball forward</h3>
+            <p class="observation-well" style="margin: 0;"><em>"'Cause we move the ball forward for mankind."</em></p>
+
+            <div class="svg-plate">
+              <svg viewBox="0 0 220 96" width="220" height="96" aria-hidden="true">
+                <rect x="2" y="2" width="216" height="92" rx="4" fill="var(--background)" />
+                <line x1="26" y1="62" x2="194" y2="62" stroke="var(--outline)" stroke-width="1.5" />
+                <line x1="56" y1="56" x2="56" y2="68" stroke="var(--outline)" stroke-width="1.5" />
+                <line x1="110" y1="56" x2="110" y2="68" stroke="var(--outline)" stroke-width="1.5" />
+                <line x1="164" y1="56" x2="164" y2="68" stroke="var(--positive)" stroke-width="1.5" />
+                <!-- Moving payload sphere -->
+                <circle cx="56" cy="42" r="10" fill="none" stroke="var(--data-context)" stroke-width="1.4" stroke-dasharray="3 2" />
+                <path d="M 70 40 Q 110 22 148 38" fill="none" stroke="var(--primary)" stroke-width="1.6" />
+                <polygon points="146,34 154,40 144,42" fill="var(--primary)" />
+                <circle cx="164" cy="42" r="10" fill="var(--primary)" />
+                <text x="164" y="82" text-anchor="middle" fill="var(--positive)" font-family="JetBrains Mono, monospace" font-size="8.5">NEXT GOAL</text>
+              </svg>
+            </div>
+
+            <p style="margin: 0;"><strong>A2 Visual Meaning:</strong> Pushing the mission payload past one checkpoint toward the next level on the map.</p>
+            <div class="watch-out"><strong>Watch Out!</strong> Keep <strong>the</strong> before <em>ball</em>—it is a fixed sports idiom meaning push a project ahead.</div>
+            <div class="observation-well">
+              <span class="coord-label">5s Hand Move</span>
+              <p style="margin: var(--space-xs) 0 var(--space-sm) 0;">Push both palms forward together one step and say: <strong>"MOVE the BALL FOR-ward."</strong></p>
+              <button type="button" class="btn" id="pbtn-5" onclick="markTask('p5', this)">Log Hand Move 05</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 04: DESIRABLE DIFFICULTIES ZERO-CUE RETRIEVAL CLOZE -->
+    <section id="mod-04" class="module-section">
+      <div class="module-header">
+        <div>
+          <span class="coord-label">Module 04 · Desirable Difficulties</span>
+          <h2 class="section-title">Zero-Cue Retrieval <em>Cloze</em></h2>
+        </div>
+        <span class="badge">Articles · Tenses · 5 Phrases</span>
+      </div>
+
+      <div class="panel">
+        <p style="margin: 0;">
+          Type each missing word or phrase from memory—no inline hints. Check for <strong>articles</strong> (<em>a / the</em>), <strong>past simple vs. present perfect</strong> (<em>left / has gone</em>), and the <strong>5 phrases</strong> from Module 03.
+        </p>
+
+        <div class="cloze-passage" id="cloze-form">
+          Inside the quiet <em>Seahawk</em> cabin, Molly thanks Ed because he decided to
+          <span class="cloze-slot"><span class="cloze-num">[1]</span><input type="text" class="cloze-input" id="gap-1" aria-label="Blank 1" oninput="saveClozeInputs()"></span>
+          her on the spacesuit gear issue. Soon after, Ed tells Houston they are ready to
+          <span class="cloze-slot"><span class="cloze-num">[2]</span><input type="text" class="cloze-input" id="gap-2" aria-label="Blank 2" oninput="saveClozeInputs()"></span>
+          and asks to turn off their medical sensors. Over the radio, Ed tells Shane he wrote his name on
+          <span class="cloze-slot"><span class="cloze-num">[3]</span><input type="text" class="cloze-input short-slot" id="gap-3" aria-label="Blank 3" oninput="saveClozeInputs()"></span>
+          surface of the Moon. Later in the dark, Ed admits he is only good at
+          <span class="cloze-slot"><span class="cloze-num">[4]</span><input type="text" class="cloze-input" id="gap-4" aria-label="Blank 4" oninput="saveClozeInputs()"></span>,
+          not everyday parenting. Back in Houston, when Shane felt scared on his bike, Ed
+          <span class="cloze-slot"><span class="cloze-num">[5]</span><input type="text" class="cloze-input short-slot" id="gap-5" aria-label="Blank 5" oninput="saveClozeInputs()"></span>
+          him standing alone in the driveway. Molly then shares her own secret: before launch, Wayne put on
+          <span class="cloze-slot"><span class="cloze-num">[6]</span><input type="text" class="cloze-input short-slot" id="gap-6" aria-label="Blank 6" oninput="saveClozeInputs()"></span>
+          brave front, and she pretended she could not
+          <span class="cloze-slot"><span class="cloze-num">[7]</span><input type="text" class="cloze-input" id="gap-7" aria-label="Blank 7" oninput="saveClozeInputs()"></span>
+          it. Ed adds that Karen
+          <span class="cloze-slot"><span class="cloze-num">[8]</span><input type="text" class="cloze-input short-slot" id="gap-8" aria-label="Blank 8" oninput="saveClozeInputs()"></span>
+          through this same silent fear since the war in Korea. Even so, Molly argues that explorers like them
+          <span class="cloze-slot"><span class="cloze-num">[9]</span><input type="text" class="cloze-input" id="gap-9" aria-label="Blank 9" oninput="saveClozeInputs()"></span>
+          for all mankind.
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="checkCloze()">Check My Retrieval</button>
+          <button type="button" class="btn" onclick="toggleReveal('scrambled-bank-box', this)">Need Scrambled Bank?</button>
+          <button type="button" class="btn" onclick="toggleReveal('cloze-key-box', this)">Show Grammar Key</button>
+          <button type="button" class="btn" onclick="clearCloze(this)">Clear Blanks</button>
+        </div>
+
+        <p class="inline-status" id="cloze-feedback"></p>
+
+        <!-- Scrambled Phrase Bank (hidden by default for zero-cue retrieval; zero meta-labels) -->
+        <div id="scrambled-bank-box" class="reveal-box reveal-sky">
+          <span class="coord-label">Scrambled Word &amp; Phrase Bank (Click to insert into active blank)</span>
+          <div class="chip-bank" id="cloze-chip-bank"></div>
+        </div>
+
+        <!-- Grammar Key -->
+        <div id="cloze-key-box" class="reveal-box reveal-positive">
+          <span class="coord-label">Grammar &amp; Vocabulary Key</span>
+          <ol style="margin: var(--space-xs) 0 0 1.2rem; padding: 0; display: grid; gap: var(--space-xs);">
+            <li><strong>go to bat for</strong> — Base form after <em>decided to</em> (means defend someone).</li>
+            <li><strong>call it a day</strong> — Keep the article <em>a</em>; means stop working for today.</li>
+            <li><strong>the</strong> — Use <em>the</em> before a unique physical place (<em>the surface of the Moon</em>).</li>
+            <li><strong>grand gestures</strong> — Plural noun phrase for big, dramatic actions.</li>
+            <li><strong>left</strong> — Past simple for a finished event in the past (the bike lesson).</li>
+            <li><strong>a</strong> — Singular countable phrase takes <em>a</em> (<em>a brave front</em>).</li>
+            <li><strong>see through</strong> — Base verb after <em>could not</em> (means notice hidden feelings).</li>
+            <li><strong>has gone</strong> — Present perfect because <em>since Korea</em> connects past fear to right now.</li>
+            <li><strong>move the ball forward</strong> — Fixed phrase with <em>the</em> (means push progress ahead).</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 05: PRODUCTIVE TRANSFER & CAUTIOUS HEDGING (JUNIOR SPACE ANALYST) -->
+    <section id="mod-05" class="module-section">
+      <div class="module-header">
+        <div>
+          <span class="coord-label">Module 05 · 17 Mins Live + Async Log</span>
+          <h2 class="section-title">Junior Space Analyst <em>Debrief</em></h2>
+        </div>
+        <span class="badge">Cautious Hedging · Spoken First</span>
+      </div>
+
+      <!-- 3 Hedging Frames -->
+      <div class="hedging-grid">
+        <div class="panel">
+          <span class="coord-label">Hedging Frame 01</span>
+          <h3 class="subhead">I think [X] might…</h3>
+          <p style="margin: 0; color: var(--on-surface-variant);"><em>"I think Ed might turn off the sensors because he feels tired and private."</em></p>
+        </div>
+        <div class="panel">
+          <span class="coord-label">Hedging Frame 02</span>
+          <h3 class="subhead">[X] probably…</h3>
+          <p style="margin: 0; color: var(--on-surface-variant);"><em>"Molly probably feels guilty, even when she jokes about explorers."</em></p>
+        </div>
+        <div class="panel">
+          <span class="coord-label">Hedging Frame 03</span>
+          <h3 class="subhead">It looks like [X] is…</h3>
+          <p style="margin: 0; color: var(--on-surface-variant);"><em>"It looks like Wayne is hiding his fear behind a calm smile."</em></p>
+        </div>
+      </div>
+
+      <!-- Live Spoken Mission + 4-Point Radar -->
+      <div class="panel">
+        <div class="coord-row">
+          <span class="badge badge-brass">Part 5A · Spoken Out Loud (Zero Live Typing)</span>
+          <span class="coord-label">Role: Junior Space Analyst → Flight Director</span>
+        </div>
+        <p style="margin: 0;">
+          Speak for <strong>60–90 seconds</strong> as a <strong>Junior Space Analyst</strong> at Houston Mission Control. Report two things to the Flight Director:
+          (1) why Ed and Molly turned off their medical sensors at <code>00:38:21</code>, and (2) how their families on Earth feel. Use at least <strong>2 hedging frames</strong> and <strong>2 Module 03 phrases</strong>.
+        </p>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="toggleReveal('model-report-box', this)">Show Model Analyst Report</button>
+          <button type="button" class="btn" id="spoken-done-btn" onclick="markTask('spoken', this)">Mark Spoken Debrief Complete</button>
+        </div>
+
+        <div id="model-report-box" class="reveal-box reveal-positive">
+          <span class="coord-label">Model 75-Second Spoken Report (B1-)</span>
+          <p style="margin: 0;">
+            "Flight Director, this is my cabin report for <em>Seahawk</em>. First, after Ed decided to <strong>go to bat for</strong> Molly on her suit gear, the crew was ready to <strong>call it a day</strong>. <strong>I think Ed might</strong> turn off the sensors because he wants privacy to talk about Shane. Second, <strong>it looks like Wayne is</strong> putting on a brave front in Houston, and Karen <strong>has gone</strong> through silent stress for years. The crew <strong>probably</strong> needs a calm rest before tomorrow's EVA so they can <strong>move the ball forward</strong> safely."
+          </p>
+        </div>
+
+        <!-- 4-Point Speaking Radar -->
+        <div class="observation-well">
+          <span class="coord-label">4-Point Speaking Radar</span>
+          <div class="radar-layout" style="margin-top: var(--space-sm);">
+            <div style="display: grid; gap: var(--space-sm);">
+              <label class="check-row"><input type="checkbox" id="rad-1" onchange="updateRadar()"> <span>1. Used 2+ cautious hedging frames (<em>might / probably / looks like</em>)</span></label>
+              <label class="check-row"><input type="checkbox" id="rad-2" onchange="updateRadar()"> <span>2. Used 2+ Module 03 collocations naturally</span></label>
+              <label class="check-row"><input type="checkbox" id="rad-3" onchange="updateRadar()"> <span>3. Clear 2-part order (Cabin status → Earth family impact)</span></label>
+              <label class="check-row"><input type="checkbox" id="rad-4" onchange="updateRadar()"> <span>4. Calm, steady Junior Space Analyst tone on mic</span></label>
+            </div>
+            <div class="svg-plate" aria-label="4-Point Speaking Radar chart">
+              <svg viewBox="0 0 240 220" width="220" height="202" role="img" aria-label="Four-axis speaking radar">
+                <polygon points="120,28 202,110 120,192 38,110" fill="none" stroke="var(--outline-variant)" stroke-width="1.2" />
+                <polygon points="120,69 161,110 120,151 79,110" fill="none" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+                <line x1="120" y1="28" x2="120" y2="192" stroke="var(--outline)" stroke-width="1" />
+                <line x1="38" y1="110" x2="202" y2="110" stroke="var(--outline)" stroke-width="1" />
+                <polygon id="radar-poly" points="120,90 140,110 120,130 100,110" fill="var(--brass-tint)" stroke="var(--primary)" stroke-width="2" />
+                <text x="120" y="16" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="9">HEDGING</text>
+                <text x="208" y="113" text-anchor="start" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="9">PHRASES</text>
+                <text x="120" y="210" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="9">ORDER</text>
+                <text x="32" y="113" text-anchor="end" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="9">TONE</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post-Mission Async Written Log (3-Move Blueprint) -->
+      <div class="panel panel-low">
+        <div class="coord-row">
+          <span class="badge badge-positive">Part 5B · Async Homework Log (24–48h Later)</span>
+          <span class="coord-label">Target: 60–110 Words</span>
+        </div>
+        <h3 class="subhead">3-Move Crew Well-Being Log (To: Flight Director)</h3>
+        <p style="margin: 0;">
+          Write as <strong>Junior Space Analyst Vania</strong> for the <strong>Flight Director</strong>. Follow the 3 moves:
+          <strong>Move 1 (2 sentences):</strong> Report cabin status using 1 hedging frame + 1 phrase.
+          <strong>Move 2 (2 sentences):</strong> Predict family stress using 1 hedging frame + 1 phrase.
+          <strong>Move 3 (1 sentence):</strong> Give one logical recommendation.
+        </p>
+
+        <div class="observation-well">
+          <span class="coord-label">L1 Guardrail Before Saving</span>
+          <p style="margin: var(--space-xs) 0 0 0;">Check every singular noun for <strong>a / the</strong> (<em>a brave front, the Moon, the sensors</em>), and check <strong>past simple</strong> (finished moments) vs. <strong>present perfect</strong> (<em>has felt / has gone since Korea</em>).</p>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn" onclick="insertStarter('I think Ed might ')">+ I think Ed might…</button>
+          <button type="button" class="btn" onclick="insertStarter('It looks like Molly is ')">+ It looks like Molly is…</button>
+          <button type="button" class="btn" onclick="insertStarter('The crew probably needs ')">+ The crew probably needs…</button>
+          <button type="button" class="btn" onclick="insertStarter('call it a day')">+ call it a day</button>
+          <button type="button" class="btn" onclick="insertStarter('see through a brave front')">+ see through a brave front</button>
+          <button type="button" class="btn" onclick="insertStarter('move the ball forward')">+ move the ball forward</button>
+        </div>
+
+        <div class="field-group">
+          <label for="async-log-area" class="field-label">Junior Space Analyst Written Log</label>
+          <textarea id="async-log-area" class="log-editor" rows="5" oninput="updateLogMetrics()" placeholder="Write your 3-move report here (60–110 words)..."></textarea>
+        </div>
+
+        <div class="counter-strip">
+          <span class="badge" id="word-count-badge">0 words (Goal: 60–110)</span>
+          <span class="badge" id="frame-count-badge">0 / 2 Hedging Frames</span>
+          <span class="badge" id="phrase-count-badge">0 / 2 Target Phrases</span>
+          <button type="button" class="btn btn-primary" onclick="exportAnalystLog()">Export Log (.txt)</button>
+        </div>
+        <p class="inline-status" id="export-status"></p>
+      </div>
+    </section>
+
+    <!-- MODULE 06: FIVE SOCRATIC CHARACTER MYSTERIES -->
+    <section id="mod-06" class="module-section">
+      <div class="module-header">
+        <div>
+          <span class="coord-label">Module 06 · Live + Async Reflection</span>
+          <h2 class="section-title">Five Socratic Character <em>Mysteries</em></h2>
+        </div>
+        <span class="badge">Open Inquiry · ZPD Scaffolds</span>
+      </div>
+
+      <div class="mystery-list">
+        <!-- Mystery 1 -->
+        <article class="mystery-card">
+          <div class="coord-row">
+            <span class="badge badge-brass">Mystery 01 · 00:38:21</span>
+            <span class="coord-label">Sensor Silence</span>
+          </div>
+          <h3 class="subhead">Why does Ed turn off the medical sensors before sleep?</h3>
+          <p style="margin: 0;">Ed tells Houston the crew wants to leave their medical sensors off tonight. How does turning off constant data tracking change how Ed and Molly talk to each other?</p>
+          <div class="field-group">
+            <label for="mys-1-input" class="field-label">Your Analysis (2–3 sentences)</label>
+            <textarea id="mys-1-input" class="log-editor" rows="2" oninput="saveMysteryNotes()"></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="toggleReveal('mys-1-hint', this)">ZPD Hint</button>
+            <button type="button" class="btn btn-primary" onclick="toggleReveal('mys-1-syn', this)">Compare Synthesis</button>
+            <button type="button" class="btn" id="mys-btn-1" onclick="markTask('m1', this)">Mark Mystery 01 Done</button>
+          </div>
+          <div id="mys-1-hint" class="reveal-box reveal-sky">
+            <span class="coord-label">ZPD Hint</span>
+            <p style="margin: 0;">Think about gaming with a live stream camera on vs. playing offline. When do people feel safe enough to admit mistakes?</p>
+          </div>
+          <div id="mys-1-syn" class="reveal-box reveal-positive">
+            <span class="coord-label">Socratic Synthesis</span>
+            <p style="margin: 0;">With sensors on, Houston monitors every heartbeat like a machine. Turning them off gives Ed and Molly privacy to stop acting like tough heroes and speak honestly.</p>
+          </div>
+        </article>
+
+        <!-- Mystery 2 -->
+        <article class="mystery-card">
+          <div class="coord-row">
+            <span class="badge badge-brass">Mystery 02 · 00:38:33 &amp; 00:40:11</span>
+            <span class="coord-label">Dust vs. Driveway</span>
+          </div>
+          <h3 class="subhead">Why is a lunar gesture easier for Ed than a bike lesson?</h3>
+          <p style="margin: 0;">Ed writes Shane's name on the Moon to last millions of years, yet he walked away when Shane felt scared on a bike. Why can Ed handle high-risk spaceflight better than patient parenting?</p>
+          <div class="field-group">
+            <label for="mys-2-input" class="field-label">Your Analysis (2–3 sentences)</label>
+            <textarea id="mys-2-input" class="log-editor" rows="2" oninput="saveMysteryNotes()"></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="toggleReveal('mys-2-hint', this)">ZPD Hint</button>
+            <button type="button" class="btn btn-primary" onclick="toggleReveal('mys-2-syn', this)">Compare Synthesis</button>
+            <button type="button" class="btn" id="mys-btn-2" onclick="markTask('m2', this)">Mark Mystery 02 Done</button>
+          </div>
+          <div id="mys-2-hint" class="reveal-box reveal-sky">
+            <span class="coord-label">ZPD Hint</span>
+            <p style="margin: 0;">Notice how Ed reacts when Shane shows fear ("that just made me angry"). How is teaching a nervous child different from training a pilot like Molly?</p>
+          </div>
+          <div id="mys-2-syn" class="reveal-box reveal-positive">
+            <span class="coord-label">Socratic Synthesis</span>
+            <p style="margin: 0;">Space checklists have clear rules and fast rewards, like grand gestures. Everyday parenting needs slow patience with fear, and Ed feels lost when control fails.</p>
+          </div>
+        </article>
+
+        <!-- Mystery 3 -->
+        <article class="mystery-card">
+          <div class="coord-row">
+            <span class="badge badge-brass">Mystery 03 · 00:41:56</span>
+            <span class="coord-label">The Mask Game</span>
+          </div>
+          <h3 class="subhead">Why did Molly pretend not to see Wayne's fear?</h3>
+          <p style="margin: 0;">Molly knows Wayne put on a brave front before launch, and she let him think she believed it. Why do both partners play this silent pretending game?</p>
+          <div class="field-group">
+            <label for="mys-3-input" class="field-label">Your Analysis (2–3 sentences)</label>
+            <textarea id="mys-3-input" class="log-editor" rows="2" oninput="saveMysteryNotes()"></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="toggleReveal('mys-3-hint', this)">ZPD Hint</button>
+            <button type="button" class="btn btn-primary" onclick="toggleReveal('mys-3-syn', this)">Compare Synthesis</button>
+            <button type="button" class="btn" id="mys-btn-3" onclick="markTask('m3', this)">Mark Mystery 03 Done</button>
+          </div>
+          <div id="mys-3-hint" class="reveal-box reveal-sky">
+            <span class="coord-label">ZPD Hint</span>
+            <p style="margin: 0;">Look at Molly's words: <em>"But I wanted it."</em> What happens to her Apollo 15 dream if both of them talk openly about Wayne's terror?</p>
+          </div>
+          <div id="mys-3-syn" class="reveal-box reveal-positive">
+            <span class="coord-label">Socratic Synthesis</span>
+            <p style="margin: 0;">Wayne hides his terror to support his wife's dream, while Molly ignores it because facing his pain might hold her back from flying to the Moon.</p>
+          </div>
+        </article>
+
+        <!-- Mystery 4 -->
+        <article class="mystery-card">
+          <div class="coord-row">
+            <span class="badge badge-brass">Mystery 04 · 00:42:35</span>
+            <span class="coord-label">The Explorer Tax</span>
+          </div>
+          <h3 class="subhead">Do pioneers really have to be selfish to move humanity forward?</h3>
+          <p style="margin: 0;">Molly says explorers like Columbus and Magellan had to be selfish to move the ball forward for mankind. Do you agree with her rule, or can a leader protect both mission and family?</p>
+          <div class="field-group">
+            <label for="mys-4-input" class="field-label">Your Analysis (2–3 sentences)</label>
+            <textarea id="mys-4-input" class="log-editor" rows="2" oninput="saveMysteryNotes()"></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="toggleReveal('mys-4-hint', this)">ZPD Hint</button>
+            <button type="button" class="btn btn-primary" onclick="toggleReveal('mys-4-syn', this)">Compare Synthesis</button>
+            <button type="button" class="btn" id="mys-btn-4" onclick="markTask('m4', this)">Mark Mystery 04 Done</button>
+          </div>
+          <div id="mys-4-hint" class="reveal-box reveal-sky">
+            <span class="coord-label">ZPD Hint</span>
+            <p style="margin: 0;">Ask yourself: is Molly speaking an objective fact, or is she using history to make herself and Ed feel less guilty before sleep?</p>
+          </div>
+          <div id="mys-4-syn" class="reveal-box reveal-positive">
+            <span class="coord-label">Socratic Synthesis</span>
+            <p style="margin: 0;">Big missions demand intense focus, yet calling selfishness necessary also acts as a shield against guilt. Honest communication at home does not stop discovery.</p>
+          </div>
+        </article>
+
+        <!-- Mystery 5 -->
+        <article class="mystery-card">
+          <div class="coord-row">
+            <span class="badge badge-brass">Mystery 05 · 00:38:41 &amp; 00:42:15</span>
+            <span class="coord-label">Radio Distance</span>
+          </div>
+          <h3 class="subhead">What stays hidden behind the public good-night radio call?</h3>
+          <p style="margin: 0;">Shane cheers over the radio and Karen says "We miss you too," while Ed later admits Karen has felt fear since Korea. Why do space families keep radio calls bright and short?</p>
+          <div class="field-group">
+            <label for="mys-5-input" class="field-label">Your Analysis (2–3 sentences)</label>
+            <textarea id="mys-5-input" class="log-editor" rows="2" oninput="saveMysteryNotes()"></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="toggleReveal('mys-5-hint', this)">ZPD Hint</button>
+            <button type="button" class="btn btn-primary" onclick="toggleReveal('mys-5-syn', this)">Compare Synthesis</button>
+            <button type="button" class="btn" id="mys-btn-5" onclick="markTask('m5', this)">Mark Mystery 05 Done</button>
+          </div>
+          <div id="mys-5-hint" class="reveal-box reveal-sky">
+            <span class="coord-label">ZPD Hint</span>
+            <p style="margin: 0;">Remember who is listening on the Houston radio channel—flight controllers, surgeons, and engineers. How would fear on Earth affect Ed's focus on the Moon?</p>
+          </div>
+          <div id="mys-5-syn" class="reveal-box reveal-positive">
+            <span class="coord-label">Socratic Synthesis</span>
+            <p style="margin: 0;">Public radio calls are part of mission safety: families hide deep worry so astronauts stay calm, leaving real fears unspoken across 384,400 kilometers.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <span>Sources: <em>For All Mankind</em>, Season 1 Episode 5 ("Into the Abyss") script excerpt (00:37:30–00:42:55) and episode plot synopsis.</span>
+      <button type="button" class="btn" id="reset-all-btn" onclick="resetAllProgress(this)">Reset All Dossier Data</button>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const TARGET_ANSWERS = {
+      'gap-1': [`go to bat for`],
+      'gap-2': [`call it a day`],
+      'gap-3': [`the`],
+      'gap-4': [`grand gestures`],
+      'gap-5': [`left`],
+      'gap-6': [`a`],
+      'gap-7': [`see through`],
+      'gap-8': [`has gone`, `has lived`],
+      'gap-9': [`move the ball forward`]
+    };
+
+    const BANK_ITEMS = [
+      `has gone`,
+      `the`,
+      `move the ball forward`,
+      `a lot of work`,
+      `a`,
+      `left`,
+      `call it a day`,
+      `see through`,
+      `leave the sensors off`,
+      `grand gestures`,
+      `go to bat for`
+    ];
+
+    const HEDGING_REGEXES = [
+      /\bi think\b.*\bmight\b/i,
+      /\bmight\b/i,
+      /\bprobably\b/i,
+      /\bit looks like\b/i,
+      /\bseems to\b/i
+    ];
+
+    const TARGET_PHRASES = [
+      `go to bat for`,
+      `call it a day`,
+      `grand gestures`,
+      `see through`,
+      `move the ball forward`
+    ];
+
+    let activeGapId = `gap-1`;
+
+    let appState = {
+      polyvagal: null,
+      dilemma: null,
+      tasks: {
+        beat1: false,
+        beat2: false,
+        beat3: false,
+        p1: false,
+        p2: false,
+        p3: false,
+        p4: false,
+        p5: false,
+        cloze: false,
+        spoken: false,
+        m1: false,
+        m2: false,
+        m3: false,
+        m4: false,
+        m5: false
+      },
+      radar: [false, false, false, false],
+      clozeValues: {},
+      asyncLog: ``,
+      mysteryNotes: {}
+    };
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState);
+      }
+    }
+
+    function jumpTo(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function toggleReveal(id, btn) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      const open = box.classList.toggle(`is-open`);
+      if (btn) {
+        const label = btn.textContent.trim();
+        if (label === `Reveal` || label === `Hide`) {
+          btn.textContent = open ? `Hide` : `Reveal`;
+        }
+      }
+    }
+
+    function selectPolyvagal(choice, btn) {
+      appState.polyvagal = choice;
+      const group = document.getElementById(`polyvagal-group`);
+      if (group) {
+        const btns = group.querySelectorAll(`button`);
+        btns.forEach(function (b) {
+          b.classList.remove(`btn-selected`);
+        });
+      }
+      if (btn) btn.classList.add(`btn-selected`);
+      const msg = document.getElementById(`polyvagal-msg`);
+      if (msg) {
+        const messages = {
+          ready: `Logged: Green orbit state. Ready for fast live dialogue.`,
+          steady: `Logged: Amber steady pace. Take 3 seconds on each pause.`,
+          low: `Logged: Low battery mode. Focus on spoken confidence today.`
+        };
+        msg.textContent = messages[choice] || ``;
+      }
+      updateProgress();
+      persistState();
+    }
+
+    function pickDilemma(opt) {
+      appState.dilemma = opt;
+      const btnA = document.getElementById(`dilemma-a`);
+      const btnB = document.getElementById(`dilemma-b`);
+      if (btnA) btnA.classList.toggle(`btn-selected`, opt === `A`);
+      if (btnB) btnB.classList.toggle(`btn-selected`, opt === `B`);
+      updateProgress();
+      persistState();
+    }
+
+    function markTask(key, btn) {
+      appState.tasks[key] = !appState.tasks[key];
+      syncTaskButtons();
+      updateProgress();
+      persistState();
+    }
+
+    function syncTaskButtons() {
+      const map = {
+        beat1: { id: `beat-btn-1`, off: `Log Beat 01 Practice`, on: `Beat 01 Logged` },
+        beat2: { id: `beat-btn-2`, off: `Log Beat 02 Practice`, on: `Beat 02 Logged` },
+        beat3: { id: `beat-btn-3`, off: `Log Beat 03 Practice`, on: `Beat 03 Logged` },
+        p1: { id: `pbtn-1`, off: `Log Hand Move 01`, on: `Hand Move 01 Logged` },
+        p2: { id: `pbtn-2`, off: `Log Hand Move 02`, on: `Hand Move 02 Logged` },
+        p3: { id: `pbtn-3`, off: `Log Hand Move 03`, on: `Hand Move 03 Logged` },
+        p4: { id: `pbtn-4`, off: `Log Hand Move 04`, on: `Hand Move 04 Logged` },
+        p5: { id: `pbtn-5`, off: `Log Hand Move 05`, on: `Hand Move 05 Logged` },
+        spoken: { id: `spoken-done-btn`, off: `Mark Spoken Debrief Complete`, on: `Spoken Debrief Logged` },
+        m1: { id: `mys-btn-1`, off: `Mark Mystery 01 Done`, on: `Mystery 01 Done` },
+        m2: { id: `mys-btn-2`, off: `Mark Mystery 02 Done`, on: `Mystery 02 Done` },
+        m3: { id: `mys-btn-3`, off: `Mark Mystery 03 Done`, on: `Mystery 03 Done` },
+        m4: { id: `mys-btn-4`, off: `Mark Mystery 04 Done`, on: `Mystery 04 Done` },
+        m5: { id: `mys-btn-5`, off: `Mark Mystery 05 Done`, on: `Mystery 05 Done` }
+      };
+      Object.keys(map).forEach(function (k) {
+        const cfg = map[k];
+        const btn = document.getElementById(cfg.id);
+        if (!btn) return;
+        const active = Boolean(appState.tasks[k]);
+        btn.classList.toggle(`btn-positive`, active);
+        btn.textContent = active ? cfg.on : cfg.off;
+      });
+    }
+
+    function updateProgress() {
+      let count = 0;
+      if (appState.dilemma) count += 1;
+      Object.keys(appState.tasks).forEach(function (k) {
+        if (appState.tasks[k]) count += 1;
+      });
+      const total = 16;
+      const pct = Math.round((count / total) * 100);
+      const readout = document.getElementById(`progress-readout`);
+      const fill = document.getElementById(`progress-fill`);
+      const wrap = document.getElementById(`progress-bar-wrap`);
+      if (readout) readout.textContent = `${count} / ${total} Checks Complete`;
+      if (fill) fill.style.width = `${pct}%`;
+      if (wrap) wrap.setAttribute(`aria-valuenow`, String(count));
+    }
+
+    function buildScrambledBank() {
+      const container = document.getElementById(`cloze-chip-bank`);
+      if (!container) return;
+      const items = BANK_ITEMS.slice();
+      items.sort(function () { return Math.random() - 0.5; });
+      container.innerHTML = ``;
+      items.forEach(function (phrase) {
+        const chip = document.createElement(`button`);
+        chip.type = `button`;
+        chip.className = `chip`;
+        chip.textContent = phrase;
+        chip.onclick = function () {
+          const input = document.getElementById(activeGapId);
+          if (input) {
+            input.value = phrase;
+            input.focus();
+            saveClozeInputs();
+          }
+        };
+        container.appendChild(chip);
+      });
+    }
+
+    function bindClozeFocus() {
+      Object.keys(TARGET_ANSWERS).forEach(function (id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener(`focus`, function () {
+          activeGapId = id;
+        });
+      });
+    }
+
+    function saveClozeInputs() {
+      Object.keys(TARGET_ANSWERS).forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) {
+          appState.clozeValues[id] = el.value;
+          el.classList.remove(`is-correct`, `is-wrong`);
+        }
+      });
+      persistState();
+    }
+
+    function normalizeText(str) {
+      return String(str || ``).trim().toLowerCase().replace(/\s+/g, ` `);
+    }
+
+    function checkCloze() {
+      let score = 0;
+      const keys = Object.keys(TARGET_ANSWERS);
+      keys.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const val = normalizeText(el.value);
+        const valid = TARGET_ANSWERS[id].some(function (ans) { return val === ans; });
+        el.classList.toggle(`is-correct`, valid);
+        el.classList.toggle(`is-wrong`, !valid);
+        if (valid) score += 1;
+      });
+      const fb = document.getElementById(`cloze-feedback`);
+      if (fb) {
+        fb.classList.toggle(`inline-error`, score < keys.length);
+        fb.textContent = score === keys.length
+          ? `Perfect retrieval: ${score} / ${keys.length} blanks correct!`
+          : `Score: ${score} / ${keys.length}. Check highlighted blanks for articles (a/the), tenses, or phrases.`;
+      }
+      if (score >= 7) {
+        appState.tasks.cloze = true;
+        updateProgress();
+      }
+      persistState();
+    }
+
+    function clearCloze(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to clear`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Clear Blanks`;
+      }
+      Object.keys(TARGET_ANSWERS).forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.value = ``;
+          el.classList.remove(`is-correct`, `is-wrong`);
+        }
+        appState.clozeValues[id] = ``;
+      });
+      appState.tasks.cloze = false;
+      const fb = document.getElementById(`cloze-feedback`);
+      if (fb) fb.textContent = ``;
+      updateProgress();
+      persistState();
+    }
+
+    function updateRadar() {
+      const checks = [
+        document.getElementById(`rad-1`),
+        document.getElementById(`rad-2`),
+        document.getElementById(`rad-3`),
+        document.getElementById(`rad-4`)
+      ];
+      appState.radar = checks.map(function (c) { return Boolean(c && c.checked); });
+      const r = appState.radar;
+      const top = r[0] ? 28 : 88;
+      const right = r[1] ? 202 : 142;
+      const bottom = r[2] ? 192 : 132;
+      const left = r[3] ? 38 : 98;
+      const poly = document.getElementById(`radar-poly`);
+      if (poly) {
+        poly.setAttribute(`points`, `120,${top} ${right},110 120,${bottom} ${left},110`);
+      }
+      persistState();
+    }
+
+    function insertStarter(text) {
+      const area = document.getElementById(`async-log-area`);
+      if (!area) return;
+      const prefix = area.value && !area.value.endsWith(` `) && !area.value.endsWith(`\n`) ? ` ` : ``;
+      area.value = area.value + prefix + text;
+      area.focus();
+      updateLogMetrics();
+    }
+
+    function updateLogMetrics() {
+      const area = document.getElementById(`async-log-area`);
+      if (!area) return;
+      const txt = area.value;
+      appState.asyncLog = txt;
+      const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+
+      let frameHits = 0;
+      const lower = txt.toLowerCase();
+      if (/\bi think\b/.test(lower) || /\bmight\b/.test(lower)) frameHits += 1;
+      if (/\bprobably\b/.test(lower)) frameHits += 1;
+      if (/\bit looks like\b/.test(lower) || /\bseems to\b/.test(lower)) frameHits += 1;
+
+      let phraseHits = 0;
+      TARGET_PHRASES.forEach(function (p) {
+        const stem = p === `go to bat for` ? /(go|going|went) to bat for/i : new RegExp(p, `i`);
+        if (stem.test(txt)) phraseHits += 1;
+      });
+
+      const wb = document.getElementById(`word-count-badge`);
+      const fb = document.getElementById(`frame-count-badge`);
+      const pb = document.getElementById(`phrase-count-badge`);
+      if (wb) {
+        wb.textContent = `${words} words (Goal: 60–110)`;
+        wb.classList.toggle(`badge-positive`, words >= 60 && words <= 120);
+      }
+      if (fb) {
+        fb.textContent = `${Math.min(frameHits, 3)} / 2 Hedging Frames`;
+        fb.classList.toggle(`badge-positive`, frameHits >= 2);
+      }
+      if (pb) {
+        pb.textContent = `${phraseHits} / 2 Target Phrases`;
+        pb.classList.toggle(`badge-positive`, phraseHits >= 2);
+      }
+      persistState();
+    }
+
+    function exportAnalystLog() {
+      const area = document.getElementById(`async-log-area`);
+      const status = document.getElementById(`export-status`);
+      if (!area) return;
+      const body = area.value.trim();
+      if (body.length < 15) {
+        if (status) {
+          status.classList.add(`inline-error`);
+          status.textContent = `Write at least one full sentence before exporting your log.`;
+        }
+        return;
+      }
+      const report = [
+        `APOLLO 15 CREW WELL-BEING LOG (INTO THE ABYSS 00:37:30-00:42:55)`,
+        `FROM: Junior Space Analyst Vania`,
+        `TO: Flight Director, Houston Mission Control`,
+        `--------------------------------------------------`,
+        body
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: report,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `vania_apollo15_analyst_log.txt`
+        });
+      }
+      if (status) {
+        status.classList.remove(`inline-error`);
+        status.textContent = `Exported vania_apollo15_analyst_log.txt.`;
+      }
+    }
+
+    function saveMysteryNotes() {
+      for (let i = 1; i <= 5; i += 1) {
+        const el = document.getElementById(`mys-${i}-input`);
+        if (el) appState.mysteryNotes[`m${i}`] = el.value;
+      }
+      persistState();
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset All Dossier Data`;
+      }
+      appState = {
+        polyvagal: null,
+        dilemma: null,
+        tasks: {
+          beat1: false, beat2: false, beat3: false,
+          p1: false, p2: false, p3: false, p4: false, p5: false,
+          cloze: false, spoken: false,
+          m1: false, m2: false, m3: false, m4: false, m5: false
+        },
+        radar: [false, false, false, false],
+        clozeValues: {},
+        asyncLog: ``,
+        mysteryNotes: {}
+      };
+      restoreUI();
+      persistState();
+    }
+
+    function restoreUI() {
+      const pvBtns = document.querySelectorAll(`#polyvagal-group button`);
+      pvBtns.forEach(function (b) {
+        b.classList.toggle(`btn-selected`, b.dataset.pv === appState.polyvagal);
+      });
+      const msg = document.getElementById(`polyvagal-msg`);
+      if (msg) {
+        msg.textContent = appState.polyvagal ? `Session battery logged: ${appState.polyvagal}.` : ``;
+      }
+
+      const dA = document.getElementById(`dilemma-a`);
+      const dB = document.getElementById(`dilemma-b`);
+      if (dA) dA.classList.toggle(`btn-selected`, appState.dilemma === `A`);
+      if (dB) dB.classList.toggle(`btn-selected`, appState.dilemma === `B`);
+
+      Object.keys(TARGET_ANSWERS).forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.value = (appState.clozeValues && appState.clozeValues[id]) || ``;
+          el.classList.remove(`is-correct`, `is-wrong`);
+        }
+      });
+
+      const radChecks = [`rad-1`, `rad-2`, `rad-3`, `rad-4`];
+      radChecks.forEach(function (id, idx) {
+        const c = document.getElementById(id);
+        if (c) c.checked = Boolean(appState.radar && appState.radar[idx]);
+      });
+      updateRadar();
+
+      const logArea = document.getElementById(`async-log-area`);
+      if (logArea) logArea.value = appState.asyncLog || ``;
+      updateLogMetrics();
+
+      for (let i = 1; i <= 5; i += 1) {
+        const mEl = document.getElementById(`mys-${i}-input`);
+        if (mEl) mEl.value = (appState.mysteryNotes && appState.mysteryNotes[`m${i}`]) || ``;
+      }
+
+      syncTaskButtons();
+      updateProgress();
+    }
+
+    async function initDossier() {
+      buildScrambledBank();
+      bindClozeFocus();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(appState, saved);
+            if (saved.tasks) appState.tasks = Object.assign(appState.tasks, saved.tasks);
+          }
+        } catch (err) {
+          // Continue with clean default state
+        }
+      }
+
+      restoreUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initDossier);
+  </script>
+</body>
+</html>
