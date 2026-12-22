@@ -1,0 +1,2683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>The Gilded Age (1.6) · Neuro-Cognitive Film Dossier &amp; TOEFL 2026 Speaking Lab</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --positive-tint: color-mix(in srgb, var(--positive) 14%, transparent);
+      --warning: #dfaa5b;
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --focus: #dfaa5b;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.6vw, 4rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.09), transparent 46%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --radar-fill: rgba(223, 170, 91, 0.25);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-xl) 0 var(--space-lg);
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: var(--space-sm);
+    }
+
+    .lede {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: var(--space-md) 0 0;
+    }
+
+    /* Calibration Strip */
+    .calibration-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.3;
+    }
+
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+
+    .badge-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border: 1px solid color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+
+    /* Panels & Wells */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    /* Live Telemetry Bar */
+    .telemetry-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .telemetry-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .stat-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .stat-value {
+      font-family: var(--font-label);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-sm);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .progress-fill-sky {
+      background: var(--tertiary);
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+    }
+
+    .section-header {
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    /* Quick Jump Nav */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .jump-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--tertiary);
+    }
+
+    /* Buttons */
+    button {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+
+    .btn-sky {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border-color: color-mix(in srgb, var(--tertiary) 45%, transparent);
+    }
+
+    .btn-sky:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--tertiary) 22%, transparent);
+    }
+
+    .btn-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 45%, transparent);
+    }
+
+    .btn-selected {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    /* Card Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Cast List (5 names, hidden until clicked) */
+    .cast-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .cast-row {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--panel-highlight);
+    }
+
+    .cast-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .cast-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .cast-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    .cast-name {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .cast-details {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Delayed Reveal Box */
+    .reveal-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border-left: 2px solid var(--primary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      color: var(--on-surface);
+    }
+
+    .reveal-box-sky {
+      border-left-color: var(--tertiary);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Verbatim Quote */
+    .quote-block {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 2px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0;
+    }
+
+    .quote-meta {
+      display: block;
+      font-family: var(--font-label);
+      font-style: normal;
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Vocal & Hand Cue Strip */
+    .cue-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--primary-container);
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    .cue-text {
+      flex: 1 1 240px;
+      color: var(--on-primary-container);
+      font-size: 0.95rem;
+    }
+
+    /* Cloze Chip Bank & Inputs */
+    .chip-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .phrase-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-high);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    .phrase-chip.chip-active {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .cloze-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .cloze-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    label.field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: 0.65rem var(--space-md);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      min-height: 44px;
+    }
+
+    textarea {
+      min-height: 140px;
+      line-height: 1.6;
+      resize: vertical;
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    .input-row > .input-wrap {
+      flex: 1 1 240px;
+    }
+
+    .feedback-inline {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      margin-top: var(--space-xs);
+    }
+
+    .status-ok { color: var(--positive); }
+    .status-err { color: var(--error); }
+    .status-warn { color: var(--warning); }
+
+    /* Radar & Checklist */
+    .radar-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .checklist-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* TOEFL Console */
+    .toefl-console {
+      background: var(--surface-container-low);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--panel-highlight);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .timer-readout {
+      font-family: var(--font-label);
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .phase-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+
+    .phase-idle { background: var(--surface-container-high); color: var(--on-surface-variant); }
+    .phase-listen { background: var(--sky-tint); color: var(--tertiary); border: 1px solid color-mix(in srgb, var(--tertiary) 40%, transparent); }
+    .phase-speak { background: var(--brass-tint); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 50%, transparent); }
+    .phase-done { background: var(--positive-tint); color: var(--positive); border: 1px solid color-mix(in srgb, var(--positive) 40%, transparent); }
+
+    .avatar-frame {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .step-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .step-dot {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    .step-dot.is-current {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--brass-tint);
+    }
+
+    .step-dot.is-complete {
+      border-color: var(--positive);
+      color: var(--positive);
+      background: var(--positive-tint);
+    }
+
+    /* Homework Counters */
+    .counter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    /* Avatar speaking animation */
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .is-speaking .wave-bar {
+      transform-origin: center;
+      animation: wavePulse 0.65s var(--ease-in-out) infinite;
+    }
+    .is-speaking .wave-bar:nth-child(2) { animation-delay: 120ms; }
+    .is-speaking .wave-bar:nth-child(3) { animation-delay: 240ms; }
+    .is-speaking .wave-bar:nth-child(4) { animation-delay: 360ms; }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .telemetry-bar { grid-template-columns: minmax(0, 1fr); }
+      .two-col, .radar-layout, .stage-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="page-grid" style="padding-top:0; padding-bottom:0;">
+      <div>
+        <p class="coord-label">SCENE WINDOW 00:10:50 – 00:15:45 · NEW YORK CITY (1882) · EPISODE 6</p>
+        <h1 class="title"><em>The Gilded Age</em>: Quiet Coups &amp; Rising Voices</h1>
+        <div class="deck-brass">50-Minute Neuro-Cognitive Lesson Dossier + TOEFL iBT 2026 Speaking Simulation</div>
+        <p class="lede">
+          Four intercut rooms show how power moves in silence. Observe status tests, press breakthroughs, and family boundaries before entering your live TOEFL speaking lab.
+        </p>
+        <div class="calibration-strip">
+          <span class="badge badge-brass">Student: Lena · Age 17</span>
+          <span class="badge">L1 Russian: a/the · V3 · -ing · backshifting</span>
+          <span class="badge">Level B2 · TOEFL iBT 5.5–110</span>
+          <span class="badge">Persona: Junior Press Attaché (Geneva)</span>
+          <span class="badge badge-positive">50-Min Live + Async Homework</span>
+        </div>
+      </div>
+
+      <!-- Telemetry Progress Bar -->
+      <div class="telemetry-bar" aria-label="Session progress telemetry">
+        <div>
+          <div class="telemetry-stats">
+            <div class="stat-block">
+              <span class="stat-label">Live Film Checks</span>
+              <span class="stat-value" id="live-check-count">0 / 12</span>
+            </div>
+            <div class="stat-block">
+              <span class="stat-label">TOEFL 2026 Prompts</span>
+              <span class="stat-value" id="toefl-check-count" style="color: var(--tertiary);">0 / 11</span>
+            </div>
+            <div class="stat-block">
+              <span class="stat-label">Mic Status</span>
+              <span class="stat-value" id="mic-status-label" style="font-size: var(--label-size); color: var(--on-surface-variant);">Timer Mode Ready</span>
+            </div>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="live-progress-fill"></div>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+          <button type="button" class="btn-sky" onclick="requestMicAccess()" id="btn-mic-init">Test Mic</button>
+          <button type="button" onclick="resetAllProgress(this)" id="btn-reset-all">Reset Progress</button>
+        </div>
+      </div>
+
+      <!-- Scene Cartography SVG + Jump Links -->
+      <div class="panel-low">
+        <p class="coord-label">Clip Cartography · 4 Intercut Rooms (5-Minute Focus Window)</p>
+        <svg viewBox="0 0 920 116" width="100%" style="display:block; max-height:130px;" role="img" aria-label="Timeline of four scenes from 00:10:50 to 00:15:45">
+          <line x1="60" y1="46" x2="860" y2="46" stroke="var(--outline)" stroke-width="2" stroke-dasharray="4 4"/>
+          <circle cx="95" cy="46" r="10" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2.5"/>
+          <text x="95" y="22" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="11">00:10:50</text>
+          <text x="95" y="76" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">61st St Parlor</text>
+          <text x="95" y="94" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="10">Aurora &amp; Bertha</text>
+
+          <circle cx="345" cy="46" r="10" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="2.5"/>
+          <text x="345" y="22" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="11">00:11:53</text>
+          <text x="345" y="76" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">The Globe Office</text>
+          <text x="345" y="94" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="10">Peggy &amp; Fortune</text>
+
+          <circle cx="590" cy="46" r="10" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2.5"/>
+          <text x="590" y="22" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="11">00:12:32</text>
+          <text x="590" y="76" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Russell Kitchen</text>
+          <text x="590" y="94" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="10">Church &amp; Turner</text>
+
+          <circle cx="825" cy="46" r="10" fill="var(--surface-container)" stroke="var(--data-3)" stroke-width="2.5"/>
+          <text x="825" y="22" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="11">00:14:15</text>
+          <text x="825" y="76" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Brooklyn Parlor</text>
+          <text x="825" y="94" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="10">Peggy &amp; Mama</text>
+        </svg>
+        <nav class="jump-nav" aria-label="Lesson sections" style="margin-top: var(--space-sm);">
+          <a class="jump-link" href="#phase-01">01 Hook &amp; Cast (6m)</a>
+          <a class="jump-link" href="#phase-02">02 Gated Beats (12m)</a>
+          <a class="jump-link" href="#phase-03">03 Lexis &amp; Cloze (15m)</a>
+          <a class="jump-link" href="#phase-04">04 Hedging &amp; Mystery (17m)</a>
+          <a class="jump-link" href="#toefl-lab">TOEFL 2026 Lab (16–18m)</a>
+          <a class="jump-link" href="#homework">Async Homework</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- =========================================================
+         PHASE 01: HOOK & ACTIVE CAST (6 MINS LIVE)
+         ========================================================= -->
+    <section id="phase-01" class="section-block">
+      <div class="section-header">
+        <p class="coord-label">Phase 01 · 6 Minutes Live · Diplomatic Framing</p>
+        <h2 class="section-title">Pre-Flight Dilemma &amp; Dramatis Personae</h2>
+      </div>
+
+      <div class="panel">
+        <h3 class="subhead">Geneva Press Attaché Dilemma</h3>
+        <p style="max-width: 65ch; margin-top: 0;">
+          A strict protocol chief requests dinner at your consulate tomorrow. Your loyal kitchen team only knows local service, not British protocol. What is your move?
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-top:var(--space-md);">
+          <button type="button" id="opt-a-btn" onclick="selectPreflight('A')">Option A · Coach your own staff tonight and trust them</button>
+          <button type="button" id="opt-b-btn" onclick="selectPreflight('B')">Option B · Hire an outside expert quietly for one meal</button>
+        </div>
+        <div id="preflight-status" class="feedback-inline" style="margin-top:var(--space-sm);"></div>
+
+        <div style="margin-top:var(--space-md);">
+          <button type="button" class="btn-sky" onclick="toggleReveal('mission-stakes', this)">Reveal Mission Stakes</button>
+          <div id="mission-stakes" class="reveal-box hidden">
+            In Episode 6, Bertha faces this exact test when Ward McAllister requests an invitation. Aurora warns that English service traps newcomers. Hiring an outsider could protect Bertha’s reputation, yet it risks quiet mutiny downstairs and sharp gossip across 61st Street.
+          </div>
+        </div>
+      </div>
+
+      <!-- Dramatis Personae: Max 5 names, text hidden until button clicked -->
+      <div class="panel-low">
+        <p class="coord-label">Dramatis Personae · 5 Key Voices · Click to Inspect Each File</p>
+        <div class="cast-list" id="cast-list">
+          <div class="cast-row">
+            <div class="cast-header">
+              <div class="cast-name-wrap">
+                <span class="cast-index">01</span>
+                <span class="cast-name">Bertha Russell</span>
+              </div>
+              <button type="button" onclick="toggleCast('cast-1', this)">Reveal profile</button>
+            </div>
+            <div id="cast-1" class="cast-details hidden">
+              <div class="observation-well">
+                <span class="stat-label">On the surface</span>
+                <p style="margin: var(--space-xs) 0 0;">Ambitious hostess planning an English-style luncheon for New York’s top social gatekeeper.</p>
+              </div>
+              <div class="observation-well">
+                <span class="stat-label" style="color:var(--primary);">Hidden pressure</span>
+                <p style="margin: var(--space-xs) 0 0;">She treats every party as survival while her husband’s business crisis deepens.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cast-row">
+            <div class="cast-header">
+              <div class="cast-name-wrap">
+                <span class="cast-index">02</span>
+                <span class="cast-name">Aurora Fane</span>
+              </div>
+              <button type="button" onclick="toggleCast('cast-2', this)">Reveal profile</button>
+            </div>
+            <div id="cast-2" class="cast-details hidden">
+              <div class="observation-well">
+                <span class="stat-label">On the surface</span>
+                <p style="margin: var(--space-xs) 0 0;">Polished insider delivering Ward McAllister’s note and warning Bertha about strict rules.</p>
+              </div>
+              <div class="observation-well">
+                <span class="stat-label" style="color:var(--primary);">Hidden pressure</span>
+                <p style="margin: var(--space-xs) 0 0;">She needs Bertha’s rising power to shield her own fragile standing.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cast-row">
+            <div class="cast-header">
+              <div class="cast-name-wrap">
+                <span class="cast-index">03</span>
+                <span class="cast-name">Peggy Scott</span>
+              </div>
+              <button type="button" onclick="toggleCast('cast-3', this)">Reveal profile</button>
+            </div>
+            <div id="cast-3" class="cast-details hidden">
+              <div class="observation-well">
+                <span class="stat-label">On the surface</span>
+                <p style="margin: var(--space-xs) 0 0;">Talented Black journalist visiting her newspaper office after interviewing Clara Barton.</p>
+              </div>
+              <div class="observation-well">
+                <span class="stat-label" style="color:var(--primary);">Hidden pressure</span>
+                <p style="margin: var(--space-xs) 0 0;">Public praise feels incomplete while her father still doubts her chosen career.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cast-row">
+            <div class="cast-header">
+              <div class="cast-name-wrap">
+                <span class="cast-index">04</span>
+                <span class="cast-name">T. Thomas Fortune</span>
+              </div>
+              <button type="button" onclick="toggleCast('cast-4', this)">Reveal profile</button>
+            </div>
+            <div id="cast-4" class="cast-details hidden">
+              <div class="observation-well">
+                <span class="stat-label">On the surface</span>
+                <p style="margin: var(--space-xs) 0 0;">Demanding editor at <em>The Globe</em> tracking subscription numbers across the East Coast.</p>
+              </div>
+              <div class="observation-well">
+                <span class="stat-label" style="color:var(--primary);">Hidden pressure</span>
+                <p style="margin: var(--space-xs) 0 0;">He respects hard proof over flattery and pushes Peggy toward lasting results.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cast-row">
+            <div class="cast-header">
+              <div class="cast-name-wrap">
+                <span class="cast-index">05</span>
+                <span class="cast-name">Dorothy Scott</span>
+              </div>
+              <button type="button" onclick="toggleCast('cast-5', this)">Reveal profile</button>
+            </div>
+            <div id="cast-5" class="cast-details hidden">
+              <div class="observation-well">
+                <span class="stat-label">On the surface</span>
+                <p style="margin: var(--space-xs) 0 0;">Caring Brooklyn mother surprised when Peggy drops by without warning.</p>
+              </div>
+              <div class="observation-well">
+                <span class="stat-label" style="color:var(--primary);">Hidden pressure</span>
+                <p style="margin: var(--space-xs) 0 0;">She tries desperately to mend the broken bridge between husband and daughter.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PHASE 02: GATED CLIP & VOCAL PROSODY (12 MINS LIVE)
+         ========================================================= -->
+    <section id="phase-02" class="section-block">
+      <div class="section-header">
+        <p class="coord-label">Phase 02 · 12 Minutes Live · De-Spoiled Prediction &amp; 3s Prosody</p>
+        <h2 class="section-title">Three Gated Scene Beats</h2>
+      </div>
+
+      <!-- Beat 1 -->
+      <article class="panel" id="beat-1">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-sm); align-items:center;">
+          <span class="coord-label" style="margin:0;">Beat 01 · 00:11:15 – 00:11:46 · The Protocol Trap</span>
+          <button type="button" class="btn-positive" id="beat-btn-1" onclick="toggleLiveCheck('beat1', this)">Mark Beat 1 Done</button>
+        </div>
+        <p style="margin-top:var(--space-sm); max-width:65ch;">
+          Aurora delivers Ward McAllister’s request to see Bertha’s house, yet she immediately adds a warning about …
+        </p>
+        <blockquote class="quote-block">
+          “Service must be English. He uses it to frighten newcomers… He won’t give you a second chance.”
+          <span class="quote-meta">— Aurora Fane · 00:11:36 – 00:11:46</span>
+        </blockquote>
+        <p><strong>Pause &amp; Predict:</strong> Why does this specific rule scare newcomers, and how might Bertha answer Aurora’s warning?</p>
+        <button type="button" class="btn-sky" onclick="toggleReveal('outcome-1', this)">Show Outcome</button>
+        <div id="outcome-1" class="reveal-box hidden">
+          Bertha admits the warning frightens her, yet she accepts the test. Aurora advises her to invite the same loyal group from their earlier gathering.
+        </div>
+        <div class="cue-strip">
+          <div class="cue-text">
+            <strong>3s Vocal Cue:</strong> Keep your jaw tight and clip every consonant on <em>“second chance.”</em> Drop your pitch sharply on <em>“chance.”</em>
+          </div>
+          <button type="button" onclick="runVocalCue('cue-timer-1', 3)">Start 3s Mic Cue <span id="cue-timer-1"></span></button>
+        </div>
+      </article>
+
+      <!-- Beat 2 -->
+      <article class="panel" id="beat-2">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-sm); align-items:center;">
+          <span class="coord-label" style="margin:0;">Beat 02 · 00:11:53 – 00:13:43 · Newsroom Proof &amp; Kitchen Coup</span>
+          <button type="button" class="btn-positive" id="beat-btn-2" onclick="toggleLiveCheck('beat2', this)">Mark Beat 2 Done</button>
+        </div>
+        <p style="margin-top:var(--space-sm); max-width:65ch;">
+          At <em>The Globe</em>, Fortune shares surprising news about Peggy’s article. Across town, Bertha doubts Church’s skill, so her maid Turner whispers a plan about …
+        </p>
+        <blockquote class="quote-block">
+          “Increased our subscriptions… Keep up the good work.” / “I’ll leave that to you. But don’t give him a choice.”
+          <span class="quote-meta">— T. Thomas Fortune (00:11:58) &amp; Bertha Russell (00:13:40)</span>
+        </blockquote>
+        <p><strong>Pause &amp; Predict:</strong> Why does Peggy look shocked instead of thrilled, and how might Church feel about Bertha’s order?</p>
+        <button type="button" class="btn-sky" onclick="toggleReveal('outcome-2', this)">Show Outcome</button>
+        <div id="outcome-2" class="reveal-box hidden">
+          Peggy cannot enjoy the praise fully because her family still doubts her. Meanwhile, Bertha approves Turner’s plan to bring in Mrs. Van Rhijn’s English butler over Church’s head.
+        </div>
+        <div class="cue-strip">
+          <div class="cue-text">
+            <strong>3s Vocal Cue:</strong> Deliver Bertha’s final line in a low, flat voice with zero warmth: <em>“Don’t give him a choice.”</em>
+          </div>
+          <button type="button" onclick="runVocalCue('cue-timer-2', 3)">Start 3s Mic Cue <span id="cue-timer-2"></span></button>
+        </div>
+      </article>
+
+      <!-- Beat 3 -->
+      <article class="panel" id="beat-3">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-sm); align-items:center;">
+          <span class="coord-label" style="margin:0;">Beat 03 · 00:14:15 – 00:15:31 · The Brooklyn Standoff</span>
+          <button type="button" class="btn-positive" id="beat-btn-3" onclick="toggleLiveCheck('beat3', this)">Mark Beat 3 Done</button>
+        </div>
+        <p style="margin-top:var(--space-sm); max-width:65ch;">
+          Peggy visits Brooklyn with her newspaper article. Her mother confirms Mr. Scott read it, yet she explains he refuses to …
+        </p>
+        <blockquote class="quote-block">
+          “He doesn’t wish to encourage you to pursue a career that he thinks is bound to fail.” / “Don’t cut us out, Peggy.”
+          <span class="quote-meta">— Dorothy Scott · 00:14:44 – 00:15:13</span>
+        </blockquote>
+        <p><strong>Pause &amp; Predict:</strong> Will Peggy take her mother’s advice to tell her father, or draw a harder boundary?</p>
+        <button type="button" class="btn-sky" onclick="toggleReveal('outcome-3', this)">Show Outcome</button>
+        <div id="outcome-3" class="reveal-box hidden">
+          Peggy refuses to ask her father for approval or let her mother visit 61st Street. She promises not to cut her mother out, only her father.
+        </div>
+        <div class="cue-strip">
+          <div class="cue-text">
+            <strong>3s Vocal Cue:</strong> Pause one full beat after <em>“Mama,”</em> then place cold, firm stress on <em>“Just your father.”</em>
+          </div>
+          <button type="button" onclick="runVocalCue('cue-timer-3', 3)">Start 3s Mic Cue <span id="cue-timer-3"></span></button>
+        </div>
+      </article>
+    </section>
+
+    <!-- =========================================================
+         PHASE 03: CORE PHRASES & FAST RETRIEVAL CLOZE (15 MINS)
+         ========================================================= -->
+    <section id="phase-03" class="section-block">
+      <div class="section-header">
+        <p class="coord-label">Phase 03 · 15 Minutes Live · 5s Hand Anchors &amp; B2 Grammar Retrieval</p>
+        <h2 class="section-title">Target Phrases &amp; Fast Retrieval Cloze</h2>
+      </div>
+
+      <div class="card-grid" id="phrase-cards">
+        <!-- Card 1 -->
+        <div class="panel">
+          <span class="coord-label">Phrase 01 · 00:11:45</span>
+          <h3 class="subhead">give (someone) a second chance</h3>
+          <div class="observation-well" style="margin-bottom:var(--space-sm);">
+            <em>“He won’t give you a second chance.”</em>
+          </div>
+          <p style="margin:0 0 var(--space-sm);"><strong>Simple Picture:</strong> Like passing strict passport control at a border. One mistake closes the gate for good.</p>
+          <p style="margin:0 0 var(--space-sm); color:var(--on-surface-variant);"><strong>Watch Out!</strong> Keep the article <em>a</em> before <em>second</em>. Russian drops articles, and <em>give–gave–given</em> is irregular.</p>
+          <div class="cue-strip">
+            <span class="cue-text"><strong>5s Hand Move:</strong> Hold up two fingers, then sweep your palm shut: <em>“GIVE a SEC-ond CHANCE.”</em></span>
+            <button type="button" id="hand-btn-1" onclick="practiceHandMove(1, 'hand-timer-1', this)">5s Move <span id="hand-timer-1"></span></button>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="panel">
+          <span class="coord-label">Phrase 02 · 00:12:27</span>
+          <h3 class="subhead">keep up the good work</h3>
+          <div class="observation-well" style="margin-bottom:var(--space-sm);">
+            <em>“Well… keep up the good work.”</em>
+          </div>
+          <p style="margin:0 0 var(--space-sm);"><strong>Simple Picture:</strong> Like a film director nodding behind the monitor when a camera crew nails a hard shot.</p>
+          <p style="margin:0 0 var(--space-sm); color:var(--on-surface-variant);"><strong>Watch Out!</strong> Keep <em>the</em> before <em>good work</em>. Never say <em>“keep up working good.”</em></p>
+          <div class="cue-strip">
+            <span class="cue-text"><strong>5s Hand Move:</strong> Raise both flat palms in two steady steps: <em>“KEEP up the GOOD work.”</em></span>
+            <button type="button" id="hand-btn-2" onclick="practiceHandMove(2, 'hand-timer-2', this)">5s Move <span id="hand-timer-2"></span></button>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="panel">
+          <span class="coord-label">Phrase 03 · 00:13:03</span>
+          <h3 class="subhead">bring off (a plan / event)</h3>
+          <div class="observation-well" style="margin-bottom:var(--space-sm);">
+            <em>“Are you sure you can bring off a luncheon…”</em>
+          </div>
+          <p style="margin:0 0 var(--space-sm);"><strong>Simple Picture:</strong> Like pulling off a high-stakes embassy banquet when guests change the rules last minute.</p>
+          <p style="margin:0 0 var(--space-sm); color:var(--on-surface-variant);"><strong>Watch Out!</strong> Means succeed at something hard. Do not confuse with <em>bring out</em> or <em>take off</em>.</p>
+          <div class="cue-strip">
+            <span class="cue-text"><strong>5s Hand Move:</strong> Snap your fingers and pull both fists smoothly inward: <em>“BRING off the PLAN.”</em></span>
+            <button type="button" id="hand-btn-3" onclick="practiceHandMove(3, 'hand-timer-3', this)">5s Move <span id="hand-timer-3"></span></button>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="panel">
+          <span class="coord-label">Phrase 04 · 00:13:33</span>
+          <h3 class="subhead">put (someone) to the test</h3>
+          <div class="observation-well" style="margin-bottom:var(--space-sm);">
+            <em>“Rather than put Church to the test…”</em>
+          </div>
+          <p style="margin:0 0 var(--space-sm);"><strong>Simple Picture:</strong> Like screening a rough film cut before festival judges to see if it survives.</p>
+          <p style="margin:0 0 var(--space-sm); color:var(--on-surface-variant);"><strong>Watch Out!</strong> Irregular <em>put–put–put</em> (never <em>“putted”</em>). Always keep the preposition <em>to</em> and article <em>the</em>.</p>
+          <div class="cue-strip">
+            <span class="cue-text"><strong>5s Hand Move:</strong> Tap two knuckles sharply on your desk like an official stamp: <em>“PUT to the TEST.”</em></span>
+            <button type="button" id="hand-btn-4" onclick="practiceHandMove(4, 'hand-timer-4', this)">5s Move <span id="hand-timer-4"></span></button>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="panel">
+          <span class="coord-label">Phrase 05 · 00:15:13</span>
+          <h3 class="subhead">cut (someone) out</h3>
+          <div class="observation-well" style="margin-bottom:var(--space-sm);">
+            <em>“Don’t cut us out, Peggy.”</em>
+          </div>
+          <p style="margin:0 0 var(--space-sm);"><strong>Simple Picture:</strong> Like a film editor slicing one actor out of the final reel before release.</p>
+          <p style="margin:0 0 var(--space-sm); color:var(--on-surface-variant);"><strong>Watch Out!</strong> Irregular <em>cut–cut–cut</em>. Pronouns sit inside: <em>cut them out</em> (never <em>“cut out them”</em>).</p>
+          <div class="cue-strip">
+            <span class="cue-text"><strong>5s Hand Move:</strong> Slice two scissor fingers across your chest: <em>“CUT us OUT.”</em></span>
+            <button type="button" id="hand-btn-5" onclick="practiceHandMove(5, 'hand-timer-5', this)">5s Move <span id="hand-timer-5"></span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fast Retrieval Cloze -->
+      <div class="panel" id="cloze-section">
+        <p class="coord-label">Fast Retrieval Cloze · L1 Grammar Adaptation (Articles, V3, -ing Parallelism)</p>
+        <p style="max-width:65ch; margin-top:0;">
+          Select a phrase chip below, then type the grammatically adapted form into each gap. Pay attention to passive participles, articles, and <em>-ing</em> forms after prepositions.
+        </p>
+
+        <div class="chip-bank" id="cloze-chip-bank" aria-label="Phrase bank"></div>
+
+        <div class="cloze-grid">
+          <div class="cloze-item">
+            <p style="margin:0;"><strong>1.</strong> Aurora warned that if Bertha failed McAllister’s meal, she would not be <span class="badge">Gap 1</span>.</p>
+            <label class="field-label" for="cloze-1">Gap 1 (passive participle + article)</label>
+            <input type="text" id="cloze-1" data-gap="1" placeholder="Type adapted phrase…" oninput="saveClozeInputs()">
+          </div>
+
+          <div class="cloze-item">
+            <p style="margin:0;"><strong>2.</strong> Bertha doubted that her butler Church could <span class="badge">Gap 2</span> such strict English service alone.</p>
+            <label class="field-label" for="cloze-2">Gap 2 (base verb after modal)</label>
+            <input type="text" id="cloze-2" data-gap="2" placeholder="Type adapted phrase…" oninput="saveClozeInputs()">
+          </div>
+
+          <div class="cloze-item">
+            <p style="margin:0;"><strong>3.</strong> Instead of <span class="badge">Gap 3</span> directly, Turner urged Bertha to hire Bannister across the street.</p>
+            <label class="field-label" for="cloze-3">Gap 3 (-ing form + Church + preposition/article)</label>
+            <input type="text" id="cloze-3" data-gap="3" placeholder="Type adapted phrase…" oninput="saveClozeInputs()">
+          </div>
+
+          <div class="cloze-item">
+            <p style="margin:0;"><strong>4.</strong> At <em>The Globe</em>, Fortune showed rising subscription numbers and told Peggy to <span class="badge">Gap 4</span>.</p>
+            <label class="field-label" for="cloze-4">Gap 4 (infinitive phrase)</label>
+            <input type="text" id="cloze-4" data-gap="4" placeholder="Type adapted phrase…" oninput="saveClozeInputs()">
+          </div>
+
+          <div class="cloze-item">
+            <p style="margin:0;"><strong>5.</strong> In Brooklyn, Dorothy begged Peggy not to leave without forgiving them or <span class="badge">Gap 5</span> completely.</p>
+            <label class="field-label" for="cloze-5">Gap 5 (-ing parallelism + them + particle)</label>
+            <input type="text" id="cloze-5" data-gap="5" placeholder="Type adapted phrase…" oninput="saveClozeInputs()">
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-top:var(--space-md);">
+          <button type="button" class="btn-primary" onclick="checkClozeAnswers()">Check Grammar</button>
+          <button type="button" class="btn-sky" onclick="toggleReveal('cloze-key', this)">Reveal Grammar Key</button>
+        </div>
+        <div id="cloze-feedback" class="feedback-inline"></div>
+
+        <div id="cloze-key" class="reveal-box hidden">
+          <ol style="margin:0; padding-left:1.25rem;">
+            <li><strong>given a second chance</strong> — Passive voice requires past participle <em>given</em> plus article <em>a</em>.</li>
+            <li><strong>bring off</strong> — Modal <em>could</em> takes the bare infinitive without <em>to</em>.</li>
+            <li><strong>putting Church to the test</strong> — Preposition <em>instead of</em> takes gerund <em>putting</em> (double <em>t</em>) plus <em>to the</em>.</li>
+            <li><strong>keep up the good work</strong> — Infinitive after <em>told Peggy to</em> keeps article <em>the</em>.</li>
+            <li><strong>cutting them out</strong> — Parallelism with <em>forgiving</em> requires <em>cutting</em>, and pronoun <em>them</em> sits before <em>out</em>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PHASE 04: SPOKEN HEDGING REPORT & LIVE MYSTERY (17 MINS)
+         ========================================================= -->
+    <section id="phase-04" class="section-block">
+      <div class="section-header">
+        <p class="coord-label">Phase 04 · 17 Minutes Live · Diplomatic Hedging &amp; Socratic Debate</p>
+        <h2 class="section-title">Spoken Hedging Report &amp; Live Mystery</h2>
+      </div>
+
+      <div class="card-grid">
+        <div class="panel">
+          <span class="coord-label">Frame 01 · Evidence-Based</span>
+          <h3 class="subhead">The evidence suggests that…</h3>
+          <p style="margin:0; color:var(--on-surface-variant);">“The evidence suggests that Fortune values rising sales more than polite flattery.”</p>
+        </div>
+        <div class="panel">
+          <span class="coord-label">Frame 02 · Balanced Claim</span>
+          <h3 class="subhead">One could argue that…</h3>
+          <p style="margin:0; color:var(--on-surface-variant);">“One could argue that Bertha undermines Church to protect her own status.”</p>
+        </div>
+        <div class="panel">
+          <span class="coord-label">Frame 03 · Behavioral Trend</span>
+          <h3 class="subhead">[X] appears inclined to…</h3>
+          <p style="margin:0; color:var(--on-surface-variant);">“Peggy appears inclined to separate her mother from her father’s criticism.”</p>
+        </div>
+      </div>
+
+      <!-- Spoken Mission + 4-Point Radar -->
+      <div class="panel">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-sm); align-items:center;">
+          <span class="coord-label" style="margin:0;">Live Spoken Mission · 10 Minutes · Speak Out Loud (Zero Live Typing)</span>
+          <button type="button" class="btn-positive" id="spoken-done-btn" onclick="toggleLiveCheck('spokenReport', this)">Mark Spoken Report Done</button>
+        </div>
+        <h3 class="subhead" style="margin-top:var(--space-sm);">Geneva Consulate Briefing (60–90 Seconds)</h3>
+        <p style="max-width:65ch; margin-top:0;">
+          Report aloud to your senior envoy in Geneva. Cover how Bertha and Peggy handle gatekeepers, then predict one risk each faces next. Use at least <strong>2 hedging frames</strong> and <strong>2 Phase 03 phrases</strong>.
+        </p>
+
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+          <button type="button" class="btn-primary" onclick="startMissionTimer(60)">Start 60s Timer</button>
+          <button type="button" onclick="startMissionTimer(90)">Start 90s Timer</button>
+          <button type="button" onclick="stopMissionTimer()">Stop</button>
+          <span class="timer-readout" id="mission-timer-display" style="margin-left:var(--space-sm);">01:00</span>
+        </div>
+
+        <div style="margin-top:var(--space-md);">
+          <button type="button" class="btn-sky" onclick="toggleReveal('model-report', this)">Show Model Report</button>
+          <div id="model-report" class="reveal-box hidden">
+            “Good morning, Ambassador. <strong>The evidence suggests that</strong> both Bertha Russell and Peggy Scott face severe gatekeepers this week. Bertha knows Ward McAllister will not <strong>give her a second chance</strong>, so she <strong>appears inclined to</strong> hire an outside butler rather than <strong>put Church to the test</strong>. Meanwhile, <strong>one could argue that</strong> Peggy’s growing success at <em>The Globe</em> forces her to draw a boundary at home without <strong>cutting her mother out</strong>.”
+          </div>
+        </div>
+
+        <hr style="border:0; border-top:var(--hairline); margin:var(--space-lg) 0;">
+
+        <div class="radar-layout">
+          <div>
+            <p class="coord-label">4-Point Speaking Radar · Live Check</p>
+            <div class="checklist-stack">
+              <label class="check-row"><input type="checkbox" id="radar-1" onchange="updateRadar()"> Used at least 2 cautious hedging frames</label>
+              <label class="check-row"><input type="checkbox" id="radar-2" onchange="updateRadar()"> Adapted 2+ target phrases accurately</label>
+              <label class="check-row"><input type="checkbox" id="radar-3" onchange="updateRadar()"> Kept clear two-part diplomatic sequence</label>
+              <label class="check-row"><input type="checkbox" id="radar-4" onchange="updateRadar()"> Maintained calm, measured analyst tone</label>
+            </div>
+          </div>
+          <div class="observation-well" style="display:flex; flex-direction:column; align-items:center;">
+            <svg viewBox="0 0 220 220" width="210" height="210" role="img" aria-label="4-point speaking radar chart">
+              <polygon points="110,20 200,110 110,200 20,110" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+              <polygon points="110,65 155,110 110,155 65,110" fill="none" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+              <line x1="110" y1="20" x2="110" y2="200" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="20" y1="110" x2="200" y2="110" stroke="var(--outline-variant)" stroke-width="1"/>
+              <polygon id="radar-poly" points="110,92 128,110 110,128 92,110" fill="var(--radar-fill)" stroke="var(--primary)" stroke-width="2"/>
+              <text x="110" y="13" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10">HEDGING</text>
+              <text x="206" y="113" text-anchor="start" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10">LEXIS</text>
+              <text x="110" y="216" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10">ORDER</text>
+              <text x="14" y="113" text-anchor="end" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10">TONE</text>
+            </svg>
+            <span class="stat-label" id="radar-score-text">0 / 4 Criteria Active</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1 Live Socratic Mystery -->
+      <div class="panel">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-sm); align-items:center;">
+          <span class="coord-label" style="margin:0;">Live Socratic Mystery · 7 Minutes</span>
+          <button type="button" class="btn-positive" id="mystery-done-btn" onclick="toggleLiveCheck('socraticMystery', this)">Mark Mystery Done</button>
+        </div>
+        <h3 class="subhead" style="margin-top:var(--space-sm);">Why does Bertha demand total control while Peggy walks away from it?</h3>
+        <p style="max-width:65ch; margin-top:0;">
+          Both women want respect from powerful skeptics. Compare Bertha’s decision to override Church with Peggy’s refusal to chase her father’s praise. Which strategy carries the higher hidden cost?
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+          <button type="button" onclick="toggleReveal('zpd-hint', this)">ZPD Hint</button>
+          <button type="button" class="btn-sky" onclick="toggleReveal('socratic-synth', this)">Socratic Synthesis</button>
+        </div>
+        <div id="zpd-hint" class="reveal-box hidden">
+          Think about loyalty versus independence. Bertha buys instant perfection by hurting an ally downstairs, while Peggy protects her self-respect by accepting painful distance at home.
+        </div>
+        <div id="socratic-synth" class="reveal-box reveal-box-sky hidden">
+          Bertha trades internal trust for external approval, creating secret resentment inside her own walls. Peggy accepts temporary family friction to guard her integrity. In Episode 6, quiet shortcuts often leave leaders exposed when loyalty matters most.
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TOEFL 2026 SPEAKING SECTION (~16–18 MINUTES TOTAL)
+         ========================================================= -->
+    <section id="toefl-lab" class="section-block">
+      <div class="section-header">
+        <p class="coord-label">TOEFL iBT 2026 Speaking Lab · ~16–18 Minutes · Strict 0s Prep &amp; Automated Chimes</p>
+        <h2 class="section-title">Task A: Listen &amp; Repeat · Task B: Take an Interview</h2>
+      </div>
+
+      <!-- TASK A: LISTEN AND REPEAT -->
+      <div class="toefl-console" id="toefl-task-a">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <div>
+            <p class="coord-label" style="margin:0;">Task A · 7 Sequential Campus Prompts · 12–14 Words Each</p>
+            <h3 class="subhead" style="margin:var(--space-xs) 0 0;">Campus Orientation: International Film &amp; Press Archive</h3>
+          </div>
+          <span class="badge badge-brass">6s Audio · 0s Prep · Chime · 9s Speak</span>
+        </div>
+
+        <div class="step-dots" id="task-a-dots" aria-label="Task A question selector"></div>
+
+        <div class="stage-grid">
+          <!-- Unified Campus Scenario SVG -->
+          <div class="avatar-frame">
+            <svg viewBox="0 0 240 160" width="100%" role="img" aria-label="University Film and Press Archive building vector schematic">
+              <rect x="10" y="14" width="220" height="132" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <polygon points="120,24 36,56 204,56" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="1.5"/>
+              <rect x="46" y="56" width="148" height="72" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.2"/>
+              <line x1="74" y1="56" x2="74" y2="128" stroke="var(--primary)" stroke-width="3"/>
+              <line x1="120" y1="56" x2="120" y2="128" stroke="var(--primary)" stroke-width="3"/>
+              <line x1="166" y1="56" x2="166" y2="128" stroke="var(--primary)" stroke-width="3"/>
+              <circle cx="97" cy="90" r="11" fill="none" stroke="var(--tertiary)" stroke-width="1.5"/>
+              <circle cx="97" cy="90" r="3" fill="var(--tertiary)"/>
+              <rect x="134" y="78" width="20" height="24" rx="2" fill="none" stroke="var(--tertiary)" stroke-width="1.5"/>
+              <line x1="138" y1="84" x2="150" y2="84" stroke="var(--tertiary)" stroke-width="1.2"/>
+              <line x1="138" y1="90" x2="150" y2="90" stroke="var(--tertiary)" stroke-width="1.2"/>
+              <line x1="138" y1="96" x2="147" y2="96" stroke="var(--tertiary)" stroke-width="1.2"/>
+              <text x="120" y="142" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="9" id="svg-campus-zone">ZONE 01 · MAIN FOYER</text>
+            </svg>
+            <div class="stat-label" id="task-a-progress-text">Prompt 1 of 7</div>
+          </div>
+
+          <div class="observation-well" style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <span class="phase-pill phase-idle" id="task-a-state">READY</span>
+              <span class="timer-readout" id="task-a-timer">00:06</span>
+            </div>
+
+            <p id="task-a-context" style="margin:0; color:var(--on-surface-variant);"></p>
+
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill progress-fill-sky" id="task-a-bar"></div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+              <button type="button" class="btn-primary" id="task-a-start-btn" onclick="startTaskAPrompt()">Play Prompt &amp; Auto-Chime</button>
+              <button type="button" onclick="stopTaskTimers()">Stop</button>
+              <button type="button" class="btn-sky" onclick="nextTaskAPrompt()">Next Prompt</button>
+              <label style="display:inline-flex; align-items:center; gap:var(--space-xs); font-family:var(--font-label); font-size:var(--label-size); cursor:pointer;">
+                <input type="checkbox" id="task-a-auto" style="width:18px; height:18px; accent-color:var(--primary);"> Auto-advance 1–7
+              </label>
+            </div>
+
+            <div id="task-a-playback-box" class="hidden" style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+              <span class="badge badge-positive">Recording captured</span>
+              <audio id="task-a-audio-playback" controls style="height:36px;"></audio>
+            </div>
+
+            <div>
+              <button type="button" onclick="toggleTaskATranscript()">Reveal Sentence (After Attempt)</button>
+              <div id="task-a-transcript" class="reveal-box reveal-box-sky hidden"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TASK B: TAKE AN INTERVIEW -->
+      <div class="toefl-console" id="toefl-task-b">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <div>
+            <p class="coord-label" style="margin:0;">Task B · 4 Sequential Interview Questions · Academic &amp; Personal Theme</p>
+            <h3 class="subhead" style="margin:var(--space-xs) 0 0;">Live Panel Interview: Tradition, Ambition &amp; Team Choices</h3>
+          </div>
+          <span class="badge badge-brass">9s Delivery · 0s Prep · Chime · 45s Speak</span>
+        </div>
+
+        <div class="step-dots" id="task-b-dots" aria-label="Task B question selector"></div>
+
+        <div class="stage-grid">
+          <!-- Onscreen SVG Avatar -->
+          <div class="avatar-frame" id="avatar-box">
+            <svg viewBox="0 0 180 180" width="165" height="165" role="img" aria-label="Dr. Elena Vance onscreen interviewer avatar">
+              <circle cx="90" cy="90" r="82" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <!-- Shoulders & blazer -->
+              <path d="M36 164 C40 130, 62 120, 90 120 C118 120, 140 130, 144 164 Z" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="1.5"/>
+              <path d="M74 120 L90 142 L106 120" fill="none" stroke="var(--tertiary)" stroke-width="1.5"/>
+              <!-- Neck & Head -->
+              <rect x="81" y="102" width="18" height="20" rx="6" fill="var(--on-primary-container)" opacity="0.85"/>
+              <ellipse cx="90" cy="76" rx="28" ry="34" fill="var(--on-primary-container)"/>
+              <!-- Hair -->
+              <path d="M60 72 C58 42, 74 34, 90 34 C106 34, 122 42, 120 72 C116 54, 102 48, 90 48 C78 48, 64 54, 60 72 Z" fill="var(--background)" stroke="var(--primary)" stroke-width="1.2"/>
+              <!-- Glasses & Eyes -->
+              <rect x="68" y="68" width="17" height="12" rx="3" fill="none" stroke="var(--background)" stroke-width="1.8"/>
+              <rect x="95" y="68" width="17" height="12" rx="3" fill="none" stroke="var(--background)" stroke-width="1.8"/>
+              <line x1="85" y1="73" x2="95" y2="73" stroke="var(--background)" stroke-width="1.5"/>
+              <circle cx="76.5" cy="74" r="2" fill="var(--background)"/>
+              <circle cx="103.5" cy="74" r="2" fill="var(--background)"/>
+              <!-- Mouth -->
+              <path d="M82 92 Q90 96 98 92" fill="none" stroke="var(--background)" stroke-width="2" stroke-linecap="round"/>
+              <!-- Live Voice Waveform -->
+              <g transform="translate(62, 152)">
+                <rect class="wave-bar" x="0" y="0" width="6" height="14" rx="2" fill="var(--tertiary)"/>
+                <rect class="wave-bar" x="14" y="0" width="6" height="14" rx="2" fill="var(--primary)"/>
+                <rect class="wave-bar" x="28" y="0" width="6" height="14" rx="2" fill="var(--tertiary)"/>
+                <rect class="wave-bar" x="42" y="0" width="6" height="14" rx="2" fill="var(--primary)"/>
+              </g>
+            </svg>
+            <div style="text-align:center;">
+              <div class="stat-label" style="color:var(--on-surface);">Dr. Elena Vance</div>
+              <div class="stat-label" id="task-b-progress-text">Question 1 of 4</div>
+            </div>
+          </div>
+
+          <div class="observation-well" style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <span class="phase-pill phase-idle" id="task-b-state">READY</span>
+              <span class="timer-readout" id="task-b-timer">00:09</span>
+            </div>
+
+            <p id="task-b-context" style="margin:0; color:var(--on-surface-variant);"></p>
+
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="task-b-bar"></div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+              <button type="button" class="btn-primary" id="task-b-start-btn" onclick="startTaskBQuestion()">Ask Question &amp; Auto-Chime</button>
+              <button type="button" onclick="stopTaskTimers()">Stop</button>
+              <button type="button" class="btn-sky" onclick="nextTaskBQuestion()">Next Question</button>
+            </div>
+
+            <div id="task-b-playback-box" class="hidden" style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+              <span class="badge badge-positive">Answer recorded</span>
+              <audio id="task-b-audio-playback" controls style="height:36px;"></audio>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+              <button type="button" onclick="toggleTaskBPanel('q')">Question Text</button>
+              <button type="button" onclick="toggleTaskBPanel('points')">Core Talking Points</button>
+              <button type="button" class="btn-sky" onclick="toggleTaskBPanel('c1')">C1-Benchmark Model</button>
+            </div>
+
+            <div id="task-b-panel-q" class="reveal-box hidden"></div>
+            <div id="task-b-panel-points" class="reveal-box hidden"></div>
+            <div id="task-b-panel-c1" class="reveal-box reveal-box-sky hidden"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         POST-MISSION HOMEWORK (ASYNC SPACED RETRIEVAL)
+         ========================================================= -->
+    <section id="homework" class="section-block">
+      <div class="section-header">
+        <p class="coord-label">Post-Mission Homework · Async Spaced Retrieval (24–48 Hours Later)</p>
+        <h2 class="section-title">Diplomatic Field Dispatch &amp; Bonus Mysteries</h2>
+      </div>
+
+      <!-- Task 1 -->
+      <div class="panel">
+        <h3 class="subhead">Task 1 · Structured Written Log (Target: 120–160 Words)</h3>
+        <p style="max-width:65ch; margin-top:0;">
+          <strong>Role &amp; Audience:</strong> Write as <em>Lena, Junior Press Attaché in Geneva</em>, reporting to the <em>Senior Diplomatic Editor</em>.
+        </p>
+
+        <div class="card-grid" style="margin-bottom:var(--space-md);">
+          <div class="observation-well">
+            <span class="coord-label">Move 1 · Context (2 Sentences)</span>
+            <p style="margin:var(--space-xs) 0 0;">Report how Bertha or Peggy reacts using <strong>1 hedging frame</strong> + <strong>1 target phrase</strong>.</p>
+          </div>
+          <div class="observation-well">
+            <span class="coord-label">Move 2 · Conflict (2 Sentences)</span>
+            <p style="margin:var(--space-xs) 0 0;">Predict what happens next using <strong>1 hedging frame</strong> + <strong>1 target phrase</strong>.</p>
+          </div>
+          <div class="observation-well">
+            <span class="coord-label">Move 3 · Recommendation (1 Sentence)</span>
+            <p style="margin:var(--space-xs) 0 0;">State one clear, logical next step for leadership.</p>
+          </div>
+        </div>
+
+        <p style="color:var(--primary); font-family:var(--font-label); font-size:var(--label-size); margin:0 0 var(--space-sm);">
+          L1 GUARDRAIL: Check articles (a/the), irregular participles (put–put–put, cut–cut–cut, give–gave–given), and -ing parallelism before exporting.
+        </p>
+
+        <p class="coord-label" style="margin-bottom:var(--space-xs);">Quick-Insert Starter Chips</p>
+        <div class="chip-bank" style="margin-top:0;">
+          <button type="button" class="phrase-chip" onclick="insertHomeworkChip('The evidence suggests that ')">The evidence suggests that…</button>
+          <button type="button" class="phrase-chip" onclick="insertHomeworkChip('One could argue that ')">One could argue that…</button>
+          <button type="button" class="phrase-chip" onclick="insertHomeworkChip('appears inclined to ')">…appears inclined to…</button>
+          <button type="button" class="phrase-chip" onclick="insertHomeworkChip('give a second chance')">give a second chance</button>
+          <button type="button" class="phrase-chip" onclick="insertHomeworkChip('keep up the good work')">keep up the good work</button>
+          <button type="button" class="phrase-chip" onclick="insertHomeworkChip('bring off')">bring off</button>
+          <button type="button" class="phrase-chip" onclick="insertHomeworkChip('put to the test')">put to the test</button>
+          <button type="button" class="phrase-chip" onclick="insertHomeworkChip('cut out')">cut out</button>
+        </div>
+
+        <label class="field-label" for="hw-log-text">Diplomatic Field Dispatch (3-Move Analytical Paragraph)</label>
+        <textarea id="hw-log-text" placeholder="Write your 120–160 word diplomatic dispatch here…" oninput="updateHomeworkCounters()"></textarea>
+
+        <div class="counter-bar">
+          <span>Words: <strong id="hw-word-count" style="color:var(--primary);">0</strong> / 120–160</span>
+          <span>Hedging Frames: <strong id="hw-hedge-count" style="color:var(--tertiary);">0</strong> / 2</span>
+          <span>Target Phrases: <strong id="hw-phrase-count" style="color:var(--positive);">0</strong> / 2</span>
+          <span id="hw-status-msg" class="status-warn">Aim for 120–160 words</span>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-top:var(--space-md); align-items:center;">
+          <button type="button" class="btn-primary" onclick="exportHomeworkTxt()">Export .txt Report</button>
+          <span id="export-status" class="feedback-inline" style="margin:0;"></span>
+        </div>
+      </div>
+
+      <!-- Task 2: Two Bonus Socratic Mysteries -->
+      <div class="two-col">
+        <div class="panel">
+          <span class="coord-label">Bonus Mystery A · Power &amp; Optics</span>
+          <h3 class="subhead">Why does Turner hand Bertha the Bannister idea?</h3>
+          <p style="margin-top:0;">Compare Turner’s quiet advice with Church’s pride. What does Turner gain by making Church look weak?</p>
+          <label class="field-label" for="hw-mystery-a">Your 2–3 sentence analysis</label>
+          <textarea id="hw-mystery-a" style="min-height:105px;" placeholder="Write 2–3 analytical sentences…" oninput="saveHomeworkMysteries()"></textarea>
+          <div style="margin-top:var(--space-sm);">
+            <button type="button" class="btn-sky" onclick="toggleReveal('hw-synth-a', this)">Compare with Synthesis</button>
+            <div id="hw-synth-a" class="reveal-box reveal-box-sky hidden">
+              Turner gains Bertha’s trust while quietly proving Church lacks English polish. By acting helpful, she reshapes the kitchen hierarchy to strengthen her own position upstairs.
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <span class="coord-label">Bonus Mystery B · Success &amp; Identity</span>
+          <h3 class="subhead">Why does Fortune warn Peggy about her access?</h3>
+          <p style="margin-top:0;">Fortune notes few Black reporters reach Clara Barton. How does that historical fact sharpen Peggy’s conflict with her father?</p>
+          <label class="field-label" for="hw-mystery-b">Your 2–3 sentence analysis</label>
+          <textarea id="hw-mystery-b" style="min-height:105px;" placeholder="Write 2–3 analytical sentences…" oninput="saveHomeworkMysteries()"></textarea>
+          <div style="margin-top:var(--space-sm);">
+            <button type="button" class="btn-sky" onclick="toggleReveal('hw-synth-b', this)">Compare with Synthesis</button>
+            <div id="hw-synth-b" class="reveal-box reveal-box-sky hidden">
+              Peggy is breaking real racial barriers that her father thinks are permanent walls. Her father fears painful failure, yet Peggy knows hesitation would waste a rare historic opening.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer style="padding: var(--space-md) 0 var(--space-xl); border-top: var(--hairline); color: var(--on-surface-variant); font-family: var(--font-label); font-size: var(--label-size);">
+        Sources: The Gilded Age Episode 6 (“Heads Have Rolled for Less,” 00:10:50–00:15:45 transcript &amp; episode synopsis) · B2 Neuro-Cognitive Lesson Spec · TOEFL iBT 2026 Speaking Format.
+      </footer>
+    </section>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================
+       STATE & PERSISTENCE (notebookAppApi)
+       ========================================================= */
+    const DEFAULT_STATE = {
+      preflight: null,
+      liveChecks: {
+        beat1: false,
+        beat2: false,
+        beat3: false,
+        hand1: false,
+        hand2: false,
+        hand3: false,
+        hand4: false,
+        hand5: false,
+        clozeDone: false,
+        spokenReport: false,
+        radarDone: false,
+        socraticMystery: false
+      },
+      clozeInputs: { 1: '', 2: '', 3: '', 4: '', 5: '' },
+      radar: [false, false, false, false],
+      toeflAIndex: 0,
+      toeflAComplete: [false, false, false, false, false, false, false],
+      toeflBIndex: 0,
+      toeflBComplete: [false, false, false, false],
+      hwLog: '',
+      hwMysteryA: '',
+      hwMysteryB: ''
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let activeChipPhrase = '';
+    let activeGapId = 'cloze-1';
+    let audioCtx = null;
+    let timerInterval = null;
+    let missionInterval = null;
+    let micStream = null;
+    let mediaRecorder = null;
+    let recordedChunks = [];
+
+    /* =========================================================
+       DATA ARRAYS (BACKTICK LITERALS)
+       ========================================================= */
+    const CLOZE_CHIPS = [
+      { id: `c1`, label: `bring off` },
+      { id: `c2`, label: `cut out` },
+      { id: `c3`, label: `give a second chance` },
+      { id: `c4`, label: `keep up the good work` },
+      { id: `c5`, label: `put to the test` },
+      { id: `c6`, label: `settle down` },
+      { id: `c7`, label: `take on` }
+    ];
+
+    const TASK_A_PROMPTS = [
+      {
+        zone: `ZONE 01 · MAIN FOYER`,
+        context: `Your tour guide points to the main entrance where visiting scholars explore …`,
+        sentence: `Welcome to the campus archive, where students study classic films and historic newspapers.`
+      },
+      {
+        zone: `ZONE 02 · STORAGE WALL`,
+        context: `Beside the hallway compartments, strict conservation rules ask visitors to …`,
+        sentence: `Please place your backpacks inside a locker before entering the silent screening room.`
+      },
+      {
+        zone: `ZONE 03 · PRINT VAULT`,
+        context: `Near the stairwell, fragile nineteenth-century editions stay protected in …`,
+        sentence: `Original city newspapers are kept on the second floor inside cold metal cabinets.`
+      },
+      {
+        zone: `ZONE 04 · DISPLAY GALLERY`,
+        context: `In the exhibition hall, visitors with cameras must follow rules regarding …`,
+        sentence: `You may photograph public documents, but flash lighting is strictly banned near glass cases.`
+      },
+      {
+        zone: `ZONE 05 · SEMINAR STUDIO`,
+        context: `On the hallway bulletin board, the weekly club schedule lists …`,
+        sentence: `Every Friday afternoon, our media department hosts open discussions about documentary editing choices.`
+      },
+      {
+        zone: `ZONE 06 · CIRCULATION DESK`,
+        context: `At the main desk, borrowing international cinema materials requires …`,
+        sentence: `If you need rare foreign reels, submit an online request three days earlier.`
+      },
+      {
+        zone: `ZONE 07 · AUDIO LAB`,
+        context: `Along the quiet hallway, visiting scholars can arrange …`,
+        sentence: `Our assistant director can help international students reserve private booths for voice recording.`
+      }
+    ];
+
+    const TASK_B_QUESTIONS = [
+      {
+        context: `Our university panel is studying student resilience. Tell us about …`,
+        question: `Tell me about a time you pursued a personal project even when someone close to you doubted your plan.`,
+        points: [
+          `Name the project in one clear sentence (e.g., cinema club, language journal, reporting).`,
+          `Explain who doubted it and what pragmatic concern they raised.`,
+          `Close with one measurable outcome or personal lesson.`
+        ],
+        model: `Two years ago, I launched a bilingual film-review newsletter while preparing for university exams. My grandfather worried it would distract me from serious academic subjects, since he viewed journalism as unstable. Rather than arguing, I kept a strict weekend schedule so my grades never slipped. Within four months, fifty classmates subscribed, proving that creative work can coexist with discipline.`
+      },
+      {
+        context: `New members often face unwritten social norms in campus clubs. Share your view on …`,
+        question: `Do you think newcomers should follow every traditional rule to fit in, or challenge customs that feel unfair?`,
+        points: [
+          `Acknowledge why learning basic etiquette builds early trust.`,
+          `Separate harmless manners from rules that quietly exclude people.`,
+          `Support your stance with one concrete campus or workplace example.`
+        ],
+        model: `In my view, newcomers benefit from learning basic protocol first, because respecting shared norms prevents unnecessary friction. However, once someone notices a rule that quietly shuts out qualified peers, polite compliance stops being helpful. For instance, if a campus press board only recruits through private invitations, challenging that custom opens doors without lowering standards.`
+      },
+      {
+        context: `Group projects sometimes hit a sudden skill gap before submission. Explain how leaders handle …`,
+        question: `When a student team faces a strict deadline, is it better to train current members or bring in an outside expert?`,
+        points: [
+          `Balance short-term polish against long-term team loyalty.`,
+          `Note when an outsider prevents failure vs. when secrecy breeds resentment.`,
+          `Recommend a transparent compromise.`
+        ],
+        model: `That depends on whether the team needs immediate polish or lasting skill. If a student conference opens tomorrow, bringing in an experienced coordinator prevents an embarrassing failure. Yet doing so behind the team's back almost always breeds resentment, because members feel judged rather than supported. Ideally, a leader invites the expert openly as a mentor.`
+      },
+      {
+        context: `When young graduates choose unfamiliar careers, close relationships can feel strained. Reflect on …`,
+        question: `How can ambitious young professionals protect close family relationships when their career goals move in a new direction?`,
+        points: [
+          `Recognize why relatives fear unfamiliar paths (financial risk, distance).`,
+          `Propose concrete proof and calm boundaries instead of cutting ties.`,
+          `Show how shared work ethic bridges generational gaps.`
+        ],
+        model: `Ambitious young people often assume they must either surrender their plans or cut ties completely, yet neither extreme is necessary. Usually, family skepticism stems from fear of financial risk rather than malice. Sharing concrete milestones—like published articles or steady progress—reassures relatives better than endless debates, while calm boundaries protect daily peace.`
+      }
+    ];
+
+    /* =========================================================
+       AUDIO CHIMES, SPEECH SYNTHESIS & OPTIONAL MIC
+       ========================================================= */
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playChime(freq, duration) {
+      try {
+        ensureAudioCtx();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq || 880, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.18, audioCtx.currentTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (duration || 0.28));
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + (duration || 0.28));
+      } catch (e) {
+        /* Safe fallback when audio context is restricted */
+      }
+    }
+
+    function speakText(text) {
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'en-US';
+          utter.rate = 0.96;
+          window.speechSynthesis.speak(utter);
+        }
+      } catch (e) {
+        /* Visual cadence runs even if speechSynthesis is unavailable */
+      }
+    }
+
+    async function requestMicAccess() {
+      const label = document.getElementById('mic-status-label');
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          if (label) label.textContent = 'Timer Mode Only';
+          return;
+        }
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (label) {
+          label.textContent = 'Mic Connected';
+          label.style.color = 'var(--positive)';
+        }
+        playChime(740, 0.18);
+      } catch (err) {
+        if (label) {
+          label.textContent = 'Timer Mode (No Mic)';
+          label.style.color = 'var(--primary)';
+        }
+      }
+    }
+
+    function startRecording(playbackElId, playbackBoxId) {
+      const box = document.getElementById(playbackBoxId);
+      if (box) box.classList.add('hidden');
+      if (!micStream || typeof MediaRecorder === 'undefined') return;
+      try {
+        recordedChunks = [];
+        mediaRecorder = new MediaRecorder(micStream);
+        mediaRecorder.ondataavailable = function (e) {
+          if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+        };
+        mediaRecorder.onstop = function () {
+          const blob = new Blob(recordedChunks, { type: 'audio/webm' });
+          const audioEl = document.getElementById(playbackElId);
+          if (audioEl) {
+            audioEl.src = URL.createObjectURL(blob);
+          }
+          if (box) box.classList.remove('hidden');
+        };
+        mediaRecorder.start();
+      } catch (e) {
+        /* Timer continues without recording */
+      }
+    }
+
+    function stopRecording() {
+      try {
+        if (mediaRecorder && mediaRecorder.state === 'recording') {
+          mediaRecorder.stop();
+        }
+      } catch (e) {}
+    }
+
+    /* =========================================================
+       SAVE / RESTORE STATE
+       ========================================================= */
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {}
+    }
+
+    async function loadInitialState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+              ...saved,
+              liveChecks: { ...DEFAULT_STATE.liveChecks, ...(saved.liveChecks || {}) },
+              clozeInputs: { ...DEFAULT_STATE.clozeInputs, ...(saved.clozeInputs || {}) },
+              radar: Array.isArray(saved.radar) ? saved.radar : [false, false, false, false],
+              toeflAComplete: Array.isArray(saved.toeflAComplete) ? saved.toeflAComplete : DEFAULT_STATE.toeflAComplete.slice(),
+              toeflBComplete: Array.isArray(saved.toeflBComplete) ? saved.toeflBComplete : DEFAULT_STATE.toeflBComplete.slice()
+            };
+          }
+        }
+      } catch (e) {}
+      applyStateToUI();
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {}
+    }
+
+    function applyStateToUI() {
+      /* Preflight */
+      const optA = document.getElementById('opt-a-btn');
+      const optB = document.getElementById('opt-b-btn');
+      const preStatus = document.getElementById('preflight-status');
+      if (optA) optA.classList.toggle('btn-selected', appState.preflight === 'A');
+      if (optB) optB.classList.toggle('btn-selected', appState.preflight === 'B');
+      if (preStatus && appState.preflight) {
+        preStatus.textContent = appState.preflight === 'A'
+          ? 'Choice logged: Train your own team. Now check the Mission Stakes.'
+          : 'Choice logged: Hire an outside expert. Now check the Mission Stakes.';
+        preStatus.className = 'feedback-inline status-ok';
+      }
+
+      /* Beats & Phase 4 buttons */
+      setButtonDoneState('beat-btn-1', appState.liveChecks.beat1, 'Beat 1 Logged ✓', 'Mark Beat 1 Done');
+      setButtonDoneState('beat-btn-2', appState.liveChecks.beat2, 'Beat 2 Logged ✓', 'Mark Beat 2 Done');
+      setButtonDoneState('beat-btn-3', appState.liveChecks.beat3, 'Beat 3 Logged ✓', 'Mark Beat 3 Done');
+      setButtonDoneState('spoken-done-btn', appState.liveChecks.spokenReport, 'Spoken Report Logged ✓', 'Mark Spoken Report Done');
+      setButtonDoneState('mystery-done-btn', appState.liveChecks.socraticMystery, 'Mystery Logged ✓', 'Mark Mystery Done');
+
+      for (let i = 1; i <= 5; i++) {
+        const hBtn = document.getElementById('hand-btn-' + i);
+        if (hBtn) {
+          hBtn.classList.toggle('btn-selected', !!appState.liveChecks['hand' + i]);
+        }
+      }
+
+      /* Cloze inputs */
+      for (let g = 1; g <= 5; g++) {
+        const inp = document.getElementById('cloze-' + g);
+        if (inp) inp.value = appState.clozeInputs[g] || '';
+      }
+
+      /* Radar */
+      for (let r = 0; r < 4; r++) {
+        const cb = document.getElementById('radar-' + (r + 1));
+        if (cb) cb.checked = !!appState.radar[r];
+      }
+      renderRadarSvg();
+
+      /* Homework */
+      const hwLog = document.getElementById('hw-log-text');
+      const hwA = document.getElementById('hw-mystery-a');
+      const hwB = document.getElementById('hw-mystery-b');
+      if (hwLog) hwLog.value = appState.hwLog || '';
+      if (hwA) hwA.value = appState.hwMysteryA || '';
+      if (hwB) hwB.value = appState.hwMysteryB || '';
+      updateHomeworkCounters(true);
+
+      /* TOEFL */
+      renderTaskADots();
+      loadTaskAUI(appState.toeflAIndex || 0);
+      renderTaskBDots();
+      loadTaskBUI(appState.toeflBIndex || 0);
+
+      updateTelemetryDisplay();
+    }
+
+    function setButtonDoneState(btnId, isDone, doneText, todoText) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      btn.classList.toggle('btn-selected', !!isDone);
+      btn.textContent = isDone ? doneText : todoText;
+    }
+
+    function updateTelemetryDisplay() {
+      const lc = appState.liveChecks;
+      const handCompleted = [lc.hand1, lc.hand2, lc.hand3, lc.hand4, lc.hand5].filter(Boolean).length;
+      const handChecks = Math.min(4, handCompleted);
+      const count =
+        (appState.preflight ? 1 : 0) +
+        (lc.beat1 ? 1 : 0) +
+        (lc.beat2 ? 1 : 0) +
+        (lc.beat3 ? 1 : 0) +
+        handChecks +
+        (lc.clozeDone ? 1 : 0) +
+        (lc.spokenReport ? 1 : 0) +
+        (lc.radarDone ? 1 : 0) +
+        (lc.socraticMystery ? 1 : 0);
+
+      const liveEl = document.getElementById('live-check-count');
+      const fillEl = document.getElementById('live-progress-fill');
+      if (liveEl) liveEl.textContent = count + ' / 12';
+      if (fillEl) fillEl.style.width = Math.round((count / 12) * 100) + '%';
+
+      const tCount =
+        appState.toeflAComplete.filter(Boolean).length +
+        appState.toeflBComplete.filter(Boolean).length;
+      const toeflEl = document.getElementById('toefl-check-count');
+      if (toeflEl) toeflEl.textContent = tCount + ' / 11';
+    }
+
+    /* =========================================================
+       PHASE 01 & 02 HANDLERS
+       ========================================================= */
+    function selectPreflight(choice) {
+      appState.preflight = choice;
+      applyStateToUI();
+      persistState();
+    }
+
+    function toggleReveal(targetId, btn) {
+      const box = document.getElementById(targetId);
+      if (!box) return;
+      const willShow = box.classList.contains('hidden');
+      box.classList.toggle('hidden');
+      if (btn && btn.dataset.origLabel === undefined) {
+        btn.dataset.origLabel = btn.textContent;
+      }
+      if (btn) {
+        btn.textContent = willShow ? 'Hide' : btn.dataset.origLabel;
+      }
+    }
+
+    function toggleCast(castId, btn) {
+      const box = document.getElementById(castId);
+      if (!box) return;
+      const willShow = box.classList.contains('hidden');
+      box.classList.toggle('hidden');
+      if (btn) {
+        btn.textContent = willShow ? 'Hide profile' : 'Reveal profile';
+        btn.classList.toggle('btn-selected', willShow);
+      }
+    }
+
+    function toggleLiveCheck(key, btn) {
+      appState.liveChecks[key] = !appState.liveChecks[key];
+      applyStateToUI();
+      persistState();
+    }
+
+    let cueIntervals = {};
+
+    function runVocalCue(timerSpanId, secs) {
+      const span = document.getElementById(timerSpanId);
+      if (cueIntervals[timerSpanId]) clearInterval(cueIntervals[timerSpanId]);
+      let remaining = secs;
+      playChime(784, 0.16);
+      if (span) span.textContent = '(' + remaining + 's)';
+      cueIntervals[timerSpanId] = setInterval(function () {
+        remaining -= 1;
+        if (remaining <= 0) {
+          clearInterval(cueIntervals[timerSpanId]);
+          delete cueIntervals[timerSpanId];
+          if (span) span.textContent = '✓';
+          playChime(1046, 0.22);
+        } else if (span) {
+          span.textContent = '(' + remaining + 's)';
+        }
+      }, 1000);
+    }
+
+    /* =========================================================
+       PHASE 03: PHRASE HAND MOVES & SCRAMBLED CLOZE
+       ========================================================= */
+    function practiceHandMove(num, timerSpanId, btn) {
+      const span = document.getElementById(timerSpanId);
+      if (cueIntervals[timerSpanId]) clearInterval(cueIntervals[timerSpanId]);
+      let remaining = 5;
+      playChime(660, 0.15);
+      if (span) span.textContent = '(' + remaining + 's)';
+      cueIntervals[timerSpanId] = setInterval(function () {
+        remaining -= 1;
+        if (remaining <= 0) {
+          clearInterval(cueIntervals[timerSpanId]);
+          delete cueIntervals[timerSpanId];
+          if (span) span.textContent = '✓';
+          playChime(988, 0.2);
+          appState.liveChecks['hand' + num] = true;
+          applyStateToUI();
+          persistState();
+        } else if (span) {
+          span.textContent = '(' + remaining + 's)';
+        }
+      }, 1000);
+    }
+
+    function renderScrambledChips() {
+      const bank = document.getElementById('cloze-chip-bank');
+      if (!bank) return;
+      const shuffled = CLOZE_CHIPS.slice().sort(function () { return Math.random() - 0.5; });
+      bank.innerHTML = '';
+      shuffled.forEach(function (chip) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'phrase-chip';
+        b.textContent = chip.label;
+        b.onclick = function () { selectClozeChip(chip.label, b); };
+        bank.appendChild(b);
+      });
+    }
+
+    function selectClozeChip(phrase, btn) {
+      activeChipPhrase = phrase;
+      document.querySelectorAll('#cloze-chip-bank .phrase-chip').forEach(function (el) {
+        el.classList.remove('chip-active');
+      });
+      if (btn) btn.classList.add('chip-active');
+      const target = document.getElementById(activeGapId);
+      if (target) {
+        target.value = phrase;
+        target.focus();
+        saveClozeInputs();
+      }
+    }
+
+    function saveClozeInputs() {
+      for (let g = 1; g <= 5; g++) {
+        const inp = document.getElementById('cloze-' + g);
+        if (inp) appState.clozeInputs[g] = inp.value;
+      }
+      persistState();
+    }
+
+    function normalizeText(str) {
+      return (str || '').toLowerCase().replace(/[.,!?;:'"’]/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    function checkClozeAnswers() {
+      const keys = {
+        1: [`given a second chance`],
+        2: [`bring off`],
+        3: [`putting church to the test`],
+        4: [`keep up the good work`],
+        5: [`cutting them out`, `cutting us out`, `cutting her mother out`, `cutting her parents out`]
+      };
+      let score = 0;
+      const missed = [];
+      for (let g = 1; g <= 5; g++) {
+        const inp = document.getElementById('cloze-' + g);
+        const val = normalizeText(inp ? inp.value : '');
+        const ok = keys[g].some(function (k) { return val === k; });
+        if (ok) {
+          score += 1;
+          if (inp) inp.style.borderColor = 'var(--positive)';
+        } else {
+          missed.push(g);
+          if (inp) inp.style.borderColor = 'var(--error)';
+        }
+      }
+      const fb = document.getElementById('cloze-feedback');
+      if (fb) {
+        if (score === 5) {
+          fb.textContent = '5 / 5 exact B2 grammar fit! Articles, participles, and -ing forms are spot on.';
+          fb.className = 'feedback-inline status-ok';
+          appState.liveChecks.clozeDone = true;
+        } else {
+          fb.textContent = score + ' / 5 matched. Recheck Gap ' + missed.join(', ') + ' (check V3, articles a/the, or -ing).';
+          fb.className = 'feedback-inline status-warn';
+        }
+      }
+      updateTelemetryDisplay();
+      persistState();
+    }
+
+    /* =========================================================
+       PHASE 04: SPOKEN TIMER & 4-POINT RADAR
+       ========================================================= */
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function startMissionTimer(totalSec) {
+      stopMissionTimer();
+      let left = totalSec;
+      const disp = document.getElementById('mission-timer-display');
+      if (disp) disp.textContent = formatMMSS(left);
+      playChime(880, 0.2);
+      missionInterval = setInterval(function () {
+        left -= 1;
+        if (disp) disp.textContent = formatMMSS(Math.max(0, left));
+        if (left <= 0) {
+          stopMissionTimer();
+          playChime(587, 0.35);
+          appState.liveChecks.spokenReport = true;
+          applyStateToUI();
+          persistState();
+        }
+      }, 1000);
+    }
+
+    function stopMissionTimer() {
+      if (missionInterval) {
+        clearInterval(missionInterval);
+        missionInterval = null;
+      }
+    }
+
+    function updateRadar() {
+      for (let i = 0; i < 4; i++) {
+        const cb = document.getElementById('radar-' + (i + 1));
+        appState.radar[i] = cb ? cb.checked : false;
+      }
+      const total = appState.radar.filter(Boolean).length;
+      appState.liveChecks.radarDone = total >= 3;
+      renderRadarSvg();
+      updateTelemetryDisplay();
+      persistState();
+    }
+
+    function renderRadarSvg() {
+      const poly = document.getElementById('radar-poly');
+      const label = document.getElementById('radar-score-text');
+      const r = appState.radar;
+      const top = r[0] ? 25 : 88;
+      const right = r[1] ? 195 : 132;
+      const bottom = r[2] ? 195 : 132;
+      const left = r[3] ? 25 : 88;
+      if (poly) {
+        poly.setAttribute('points', '110,' + top + ' ' + right + ',110 110,' + bottom + ' ' + left + ',110');
+      }
+      if (label) {
+        label.textContent = r.filter(Boolean).length + ' / 4 Criteria Active';
+      }
+    }
+
+    /* =========================================================
+       TOEFL 2026 SPEAKING ENGINE (TASK A & TASK B)
+       ========================================================= */
+    function stopTaskTimers() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      stopRecording();
+      const avatar = document.getElementById('avatar-box');
+      if (avatar) avatar.classList.remove('is-speaking');
+    }
+
+    /* --- TASK A: LISTEN & REPEAT --- */
+    function renderTaskADots() {
+      const wrap = document.getElementById('task-a-dots');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      TASK_A_PROMPTS.forEach(function (_, idx) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'step-dot';
+        if (idx === appState.toeflAIndex) b.classList.add('is-current');
+        if (appState.toeflAComplete[idx]) b.classList.add('is-complete');
+        b.textContent = 'A' + (idx + 1);
+        b.onclick = function () {
+          stopTaskTimers();
+          appState.toeflAIndex = idx;
+          renderTaskADots();
+          loadTaskAUI(idx);
+          persistState();
+        };
+        wrap.appendChild(b);
+      });
+    }
+
+    function loadTaskAUI(idx) {
+      const item = TASK_A_PROMPTS[idx] || TASK_A_PROMPTS[0];
+      const zoneEl = document.getElementById('svg-campus-zone');
+      const progEl = document.getElementById('task-a-progress-text');
+      const ctxEl = document.getElementById('task-a-context');
+      const transEl = document.getElementById('task-a-transcript');
+      const stateEl = document.getElementById('task-a-state');
+      const timerEl = document.getElementById('task-a-timer');
+      const barEl = document.getElementById('task-a-bar');
+      const pbBox = document.getElementById('task-a-playback-box');
+
+      if (zoneEl) zoneEl.textContent = item.zone;
+      if (progEl) progEl.textContent = 'Prompt ' + (idx + 1) + ' of 7';
+      if (ctxEl) ctxEl.textContent = item.context;
+      if (transEl) {
+        transEl.textContent = item.sentence;
+        transEl.classList.add('hidden');
+      }
+      if (stateEl) {
+        stateEl.textContent = appState.toeflAComplete[idx] ? 'COMPLETED' : 'READY';
+        stateEl.className = appState.toeflAComplete[idx] ? 'phase-pill phase-done' : 'phase-pill phase-idle';
+      }
+      if (timerEl) timerEl.textContent = '00:06';
+      if (barEl) barEl.style.width = '0%';
+      if (pbBox) pbBox.classList.add('hidden');
+    }
+
+    function startTaskAPrompt() {
+      stopTaskTimers();
+      const idx = appState.toeflAIndex;
+      const item = TASK_A_PROMPTS[idx];
+      const stateEl = document.getElementById('task-a-state');
+      const timerEl = document.getElementById('task-a-timer');
+      const barEl = document.getElementById('task-a-bar');
+
+      let listenLeft = 6;
+      if (stateEl) {
+        stateEl.textContent = 'LISTENING (6s) · PREP 0s';
+        stateEl.className = 'phase-pill phase-listen';
+      }
+      if (timerEl) timerEl.textContent = '00:06';
+      if (barEl) barEl.style.width = '0%';
+
+      speakText(item.sentence);
+
+      timerInterval = setInterval(function () {
+        listenLeft -= 1;
+        if (timerEl) timerEl.textContent = '00:' + String(Math.max(0, listenLeft)).padStart(2, '0');
+        if (barEl) barEl.style.width = Math.round(((6 - listenLeft) / 6) * 100) + '%';
+
+        if (listenLeft <= 0) {
+          clearInterval(timerInterval);
+          /* Immediate chime with 0s prep */
+          playChime(988, 0.25);
+          runTaskASpeakPhase(idx);
+        }
+      }, 1000);
+    }
+
+    function runTaskASpeakPhase(idx) {
+      const stateEl = document.getElementById('task-a-state');
+      const timerEl = document.getElementById('task-a-timer');
+      const barEl = document.getElementById('task-a-bar');
+      let speakLeft = 9;
+
+      if (stateEl) {
+        stateEl.textContent = 'SPEAK NOW (9s)';
+        stateEl.className = 'phase-pill phase-speak';
+      }
+      if (timerEl) timerEl.textContent = '00:09';
+      if (barEl) barEl.style.width = '0%';
+      startRecording('task-a-audio-playback', 'task-a-playback-box');
+
+      timerInterval = setInterval(function () {
+        speakLeft -= 1;
+        if (timerEl) timerEl.textContent = '00:' + String(Math.max(0, speakLeft)).padStart(2, '0');
+        if (barEl) barEl.style.width = Math.round(((9 - speakLeft) / 9) * 100) + '%';
+
+        if (speakLeft <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          stopRecording();
+          playChime(523, 0.25);
+          appState.toeflAComplete[idx] = true;
+          if (stateEl) {
+            stateEl.textContent = 'COMPLETE';
+            stateEl.className = 'phase-pill phase-done';
+          }
+          renderTaskADots();
+          updateTelemetryDisplay();
+          persistState();
+
+          const autoCheck = document.getElementById('task-a-auto');
+          if (autoCheck && autoCheck.checked && idx < TASK_A_PROMPTS.length - 1) {
+            setTimeout(function () {
+              nextTaskAPrompt();
+              startTaskAPrompt();
+            }, 900);
+          }
+        }
+      }, 1000);
+    }
+
+    function nextTaskAPrompt() {
+      stopTaskTimers();
+      appState.toeflAIndex = (appState.toeflAIndex + 1) % TASK_A_PROMPTS.length;
+      renderTaskADots();
+      loadTaskAUI(appState.toeflAIndex);
+      persistState();
+    }
+
+    function toggleTaskATranscript() {
+      const box = document.getElementById('task-a-transcript');
+      if (box) box.classList.toggle('hidden');
+    }
+
+    /* --- TASK B: TAKE AN INTERVIEW --- */
+    function renderTaskBDots() {
+      const wrap = document.getElementById('task-b-dots');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      TASK_B_QUESTIONS.forEach(function (_, idx) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'step-dot';
+        if (idx === appState.toeflBIndex) b.classList.add('is-current');
+        if (appState.toeflBComplete[idx]) b.classList.add('is-complete');
+        b.textContent = 'Q' + (idx + 1);
+        b.onclick = function () {
+          stopTaskTimers();
+          appState.toeflBIndex = idx;
+          renderTaskBDots();
+          loadTaskBUI(idx);
+          persistState();
+        };
+        wrap.appendChild(b);
+      });
+    }
+
+    function loadTaskBUI(idx) {
+      const item = TASK_B_QUESTIONS[idx] || TASK_B_QUESTIONS[0];
+      const progEl = document.getElementById('task-b-progress-text');
+      const ctxEl = document.getElementById('task-b-context');
+      const stateEl = document.getElementById('task-b-state');
+      const timerEl = document.getElementById('task-b-timer');
+      const barEl = document.getElementById('task-b-bar');
+      const pbBox = document.getElementById('task-b-playback-box');
+
+      const pQ = document.getElementById('task-b-panel-q');
+      const pPts = document.getElementById('task-b-panel-points');
+      const pC1 = document.getElementById('task-b-panel-c1');
+
+      if (progEl) progEl.textContent = 'Question ' + (idx + 1) + ' of 4';
+      if (ctxEl) ctxEl.textContent = item.context;
+      if (stateEl) {
+        stateEl.textContent = appState.toeflBComplete[idx] ? 'COMPLETED' : 'READY';
+        stateEl.className = appState.toeflBComplete[idx] ? 'phase-pill phase-done' : 'phase-pill phase-idle';
+      }
+      if (timerEl) timerEl.textContent = '00:09';
+      if (barEl) barEl.style.width = '0%';
+      if (pbBox) pbBox.classList.add('hidden');
+
+      if (pQ) {
+        pQ.textContent = item.question;
+        pQ.classList.add('hidden');
+      }
+      if (pPts) {
+        pPts.innerHTML = '<strong>Core Talking Points:</strong><ul style="margin:0.35rem 0 0; padding-left:1.25rem;">' +
+          item.points.map(function (pt) { return '<li>' + pt + '</li>'; }).join('') + '</ul>';
+        pPts.classList.add('hidden');
+      }
+      if (pC1) {
+        pC1.innerHTML = '<strong>C1-Benchmark Model:</strong> ' + item.model;
+        pC1.classList.add('hidden');
+      }
+    }
+
+    function startTaskBQuestion() {
+      stopTaskTimers();
+      const idx = appState.toeflBIndex;
+      const item = TASK_B_QUESTIONS[idx];
+      const stateEl = document.getElementById('task-b-state');
+      const timerEl = document.getElementById('task-b-timer');
+      const barEl = document.getElementById('task-b-bar');
+      const avatar = document.getElementById('avatar-box');
+
+      let delivLeft = 9;
+      if (stateEl) {
+        stateEl.textContent = 'INTERVIEWER ASKING (9s) · PREP 0s';
+        stateEl.className = 'phase-pill phase-listen';
+      }
+      if (timerEl) timerEl.textContent = '00:09';
+      if (barEl) barEl.style.width = '0%';
+      if (avatar) avatar.classList.add('is-speaking');
+
+      speakText(item.question);
+
+      timerInterval = setInterval(function () {
+        delivLeft -= 1;
+        if (timerEl) timerEl.textContent = '00:' + String(Math.max(0, delivLeft)).padStart(2, '0');
+        if (barEl) barEl.style.width = Math.round(((9 - delivLeft) / 9) * 100) + '%';
+
+        if (delivLeft <= 0) {
+          clearInterval(timerInterval);
+          if (avatar) avatar.classList.remove('is-speaking');
+          /* Immediate chime with 0s prep */
+          playChime(988, 0.25);
+          runTaskBSpeakPhase(idx);
+        }
+      }, 1000);
+    }
+
+    function runTaskBSpeakPhase(idx) {
+      const stateEl = document.getElementById('task-b-state');
+      const timerEl = document.getElementById('task-b-timer');
+      const barEl = document.getElementById('task-b-bar');
+      let speakLeft = 45;
+
+      if (stateEl) {
+        stateEl.textContent = 'SPEAK NOW (45s)';
+        stateEl.className = 'phase-pill phase-speak';
+      }
+      if (timerEl) timerEl.textContent = '00:45';
+      if (barEl) barEl.style.width = '0%';
+      startRecording('task-b-audio-playback', 'task-b-playback-box');
+
+      timerInterval = setInterval(function () {
+        speakLeft -= 1;
+        if (timerEl) timerEl.textContent = '00:' + String(Math.max(0, speakLeft)).padStart(2, '0');
+        if (barEl) barEl.style.width = Math.round(((45 - speakLeft) / 45) * 100) + '%';
+
+        if (speakLeft <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          stopRecording();
+          playChime(523, 0.28);
+          appState.toeflBComplete[idx] = true;
+          if (stateEl) {
+            stateEl.textContent = 'COMPLETE';
+            stateEl.className = 'phase-pill phase-done';
+          }
+          renderTaskBDots();
+          updateTelemetryDisplay();
+          persistState();
+        }
+      }, 1000);
+    }
+
+    function nextTaskBQuestion() {
+      stopTaskTimers();
+      appState.toeflBIndex = (appState.toeflBIndex + 1) % TASK_B_QUESTIONS.length;
+      renderTaskBDots();
+      loadTaskBUI(appState.toeflBIndex);
+      persistState();
+    }
+
+    function toggleTaskBPanel(which) {
+      const map = { q: 'task-b-panel-q', points: 'task-b-panel-points', c1: 'task-b-panel-c1' };
+      const el = document.getElementById(map[which]);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    /* =========================================================
+       HOMEWORK COUNTERS & .TXT EXPORT
+       ========================================================= */
+    function insertHomeworkChip(text) {
+      const ta = document.getElementById('hw-log-text');
+      if (!ta) return;
+      const start = ta.selectionStart || ta.value.length;
+      const end = ta.selectionEnd || ta.value.length;
+      const prefix = ta.value.slice(0, start);
+      const suffix = ta.value.slice(end);
+      const spaceBefore = prefix.length > 0 && !prefix.endsWith(' ') && !prefix.endsWith('\n') ? ' ' : '';
+      ta.value = prefix + spaceBefore + text + suffix;
+      ta.focus();
+      updateHomeworkCounters();
+    }
+
+    function updateHomeworkCounters(skipSave) {
+      const ta = document.getElementById('hw-log-text');
+      if (!ta) return;
+      const raw = ta.value;
+      appState.hwLog = raw;
+
+      const words = raw.trim() ? raw.trim().split(/\s+/).length : 0;
+      const lower = raw.toLowerCase();
+
+      const hedgePatterns = [
+        /the evidence suggests that/,
+        /one could argue that/,
+        /appears inclined to/
+      ];
+      const phrasePatterns = [
+        /second chance/,
+        /keep up the good work|kept up the good work/,
+        /bring off|brought off/,
+        /to the test/,
+        /cut .* out|cutting .* out/
+      ];
+
+      const hedgeCount = hedgePatterns.filter(function (rx) { return rx.test(lower); }).length;
+      const phraseCount = phrasePatterns.filter(function (rx) { return rx.test(lower); }).length;
+
+      const wEl = document.getElementById('hw-word-count');
+      const hEl = document.getElementById('hw-hedge-count');
+      const pEl = document.getElementById('hw-phrase-count');
+      const mEl = document.getElementById('hw-status-msg');
+
+      if (wEl) wEl.textContent = String(words);
+      if (hEl) hEl.textContent = String(hedgeCount);
+      if (pEl) pEl.textContent = String(phraseCount);
+
+      if (mEl) {
+        if (words >= 120 && words <= 160 && hedgeCount >= 2 && phraseCount >= 2) {
+          mEl.textContent = 'Ready to export! Targets met.';
+          mEl.className = 'status-ok';
+        } else if (words > 160) {
+          mEl.textContent = 'Slightly over 160 words — tighten one sentence.';
+          mEl.className = 'status-warn';
+        } else {
+          mEl.textContent = 'Target: 120–160 words · 2 frames · 2 phrases';
+          mEl.className = 'status-warn';
+        }
+      }
+      if (!skipSave) persistState();
+    }
+
+    function saveHomeworkMysteries() {
+      const a = document.getElementById('hw-mystery-a');
+      const b = document.getElementById('hw-mystery-b');
+      if (a) appState.hwMysteryA = a.value;
+      if (b) appState.hwMysteryB = b.value;
+      persistState();
+    }
+
+    function exportHomeworkTxt() {
+      const log = document.getElementById('hw-log-text') ? document.getElementById('hw-log-text').value : '';
+      const ma = document.getElementById('hw-mystery-a') ? document.getElementById('hw-mystery-a').value : '';
+      const mb = document.getElementById('hw-mystery-b') ? document.getElementById('hw-mystery-b').value : '';
+      const status = document.getElementById('export-status');
+
+      if (log.trim().length < 20) {
+        if (status) {
+          status.textContent = 'Please write your dispatch before exporting.';
+          status.className = 'feedback-inline status-err';
+        }
+        return;
+      }
+
+      const content =
+        `THE GILDED AGE (1.6) — ASYNC HOMEWORK DISPATCH\n` +
+        `Student: Lena (Age 17 · B2 · Geneva Consulate Persona)\n` +
+        `===================================================\n\n` +
+        `TASK 1: 3-MOVE ANALYTICAL LOG\n` +
+        log.trim() + `\n\n` +
+        `TASK 2A: TURNER & CHURCH\n` +
+        (ma.trim() || '(Not completed yet)') + `\n\n` +
+        `TASK 2B: FORTUNE & PEGGY\n` +
+        (mb.trim() || '(Not completed yet)') + `\n`;
+
+      const filename = 'lena_gilded_age_1_6_homework.txt';
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+          window.notebookAppApi.triggerFileDownload({
+            content: content,
+            contentType: 'text/plain',
+            encoding: 'UTF-8',
+            filename: filename
+          });
+        } else {
+          const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }
+        if (status) {
+          status.textContent = 'Exported ' + filename + ' ✓';
+          status.className = 'feedback-inline status-ok';
+        }
+      } catch (e) {
+        if (status) {
+          status.textContent = 'Export unavailable in this preview.';
+          status.className = 'feedback-inline status-err';
+        }
+      }
+    }
+
+    function resetAllProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Click again to reset';
+        btn.classList.add('btn-selected');
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Reset Progress';
+            btn.classList.remove('btn-selected');
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Reset Progress';
+      btn.classList.remove('btn-selected');
+      stopTaskTimers();
+      stopMissionTimer();
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      applyStateToUI();
+      persistState();
+    }
+
+    /* =========================================================
+       INIT
+       ========================================================= */
+    document.addEventListener('DOMContentLoaded', function () {
+      renderScrambledChips();
+      for (let g = 1; g <= 5; g++) {
+        const inp = document.getElementById('cloze-' + g);
+        if (inp) {
+          inp.addEventListener('focus', function () {
+            activeGapId = inp.id;
+          });
+        }
+      }
+      loadInitialState();
+    });
+  </script>
+</body>
+</html>
