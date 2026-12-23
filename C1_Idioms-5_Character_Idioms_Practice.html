@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Character Idioms Story Lesson &amp; Homework — Anastacia (B1–B2 General Fluency)</title>
+<style>
+  :root {
+    --text-main: #1e293b;
+    --text-muted: #475569;
+    --card-radius: 16px;
+    --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+    --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    --font-serif: Georgia, 'Times New Roman', serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f8fafc;
+    color: var(--text-main);
+    line-height: 1.62;
+    padding-bottom: 64px;
+  }
+
+  /* Sticky 7-Tag Navigation Bar */
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  }
+
+  .nav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .pill-tag {
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .pill-tag:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); }
+
+  .pill-01 { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+  .pill-02 { background: #f0fdf4; border-color: #bbf7d0; color: #15803d; }
+  .pill-03 { background: #fefce8; border-color: #fef08a; color: #a16207; }
+  .pill-04 { background: #faf5ff; border-color: #e9d5ff; color: #7e22ce; }
+  .pill-05 { background: #fff1f2; border-color: #fecdd3; color: #be123c; }
+  .pill-06 { background: #f0fdfa; border-color: #99f6e4; color: #0f766e; }
+  .pill-07 { background: #eef2ff; border-color: #c7d2fe; color: #4338ca; }
+
+  .session-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+  .student-input {
+    padding: 6px 10px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #0f172a;
+    width: 195px;
+    background: #f8fafc;
+  }
+
+  .stopwatch-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    padding: 5px 10px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+  }
+
+  .timer-display {
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: #0f172a;
+    min-width: 52px;
+    text-align: center;
+  }
+
+  .btn-mini {
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid #94a3b8;
+    background: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: #334155;
+  }
+
+  .btn-mini:hover { background: #e2e8f0; }
+
+  .container { max-width: 1080px; margin: 24px auto; padding: 0 18px; }
+
+  .lesson-banner {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--card-radius);
+    padding: 22px 26px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .lesson-banner h1 { font-size: 1.38rem; color: #0f172a; margin-bottom: 6px; }
+  .meta-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+  .badge {
+    font-size: 0.79rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+  }
+
+  .module-card {
+    border-radius: var(--card-radius);
+    padding: 26px 28px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow-sm);
+    scroll-margin-top: 76px;
+    border: 2px solid transparent;
+  }
+
+  #mod01 { background-color: #eff6ff; border-color: #bfdbfe; }
+  #mod02 { background-color: #f0fdf4; border-color: #bbf7d0; }
+  #mod03 { background-color: #fefce8; border-color: #fef08a; }
+  #mod04 { background-color: #faf5ff; border-color: #e9d5ff; }
+  #mod05 { background-color: #fff1f2; border-color: #fecdd3; }
+  #mod06 { background-color: #f0fdfa; border-color: #99f6e4; }
+  #mod07 { background-color: #eef2ff; border-color: #c7d2fe; }
+
+  .module-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+  }
+
+  .module-tag {
+    font-size: 0.79rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #0f172a;
+  }
+
+  .module-title { font-size: 1.22rem; font-weight: 700; color: #0f172a; margin-top: 4px; }
+
+  .time-chip {
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    color: #334155;
+  }
+
+  .panel {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+  }
+
+  .panel h3 { font-size: 1.04rem; margin-bottom: 8px; color: #0f172a; }
+
+  .story-box {
+    font-family: var(--font-serif);
+    font-size: 1.01rem;
+    line-height: 1.78;
+    background: #f8fafc;
+    border-left: 4px solid #16a34a;
+    padding: 18px 22px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+  }
+
+  .story-box p { margin-bottom: 12px; }
+  .story-box p:last-child { margin-bottom: 0; }
+
+  .prosody-cue {
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 0.91rem;
+    color: #14532d;
+  }
+
+  .mcq-item {
+    background: #ffffff;
+    border: 1px solid #d1fae5;
+    border-radius: 12px;
+    padding: 15px 17px;
+    margin-bottom: 12px;
+  }
+
+  .mcq-q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .mcq-type-tag {
+    font-size: 0.73rem;
+    font-weight: 700;
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .mcq-options { display: flex; flex-direction: column; gap: 7px; }
+
+  .mcq-option-btn {
+    text-align: left;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 9px 13px;
+    font-size: 0.92rem;
+    color: #1e293b;
+    cursor: pointer;
+    font-family: var(--font-sans);
+  }
+
+  .mcq-option-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .mcq-option-btn.selected-correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+  .mcq-option-btn.selected-wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+  .mcq-feedback {
+    margin-top: 9px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    display: none;
+  }
+
+  .mcq-feedback.show { display: block; }
+  .fb-correct { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
+  .fb-wrong { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
+
+  .colloc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+
+  .colloc-card {
+    background: #ffffff;
+    border: 1.5px solid #fde047;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .colloc-title { font-size: 1.02rem; font-weight: 800; color: #854d0e; margin-bottom: 6px; }
+  .card-btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+
+  .btn-ru-toggle, .btn-shadow {
+    background: #fef9c3;
+    border: 1px solid #eab308;
+    color: #713f12;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .btn-shadow { background: #fef08a; border-color: #ca8a04; }
+
+  .ru-gloss {
+    display: none;
+    background: #fffbeb;
+    border-left: 3px solid #d97706;
+    padding: 5px 9px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #92400e;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+
+  .ru-gloss.visible { display: block; }
+  .colloc-detail { font-size: 0.88rem; margin-bottom: 5px; }
+
+  .gesture-pill {
+    display: inline-block;
+    margin-top: 6px;
+    background: #fefce8;
+    border: 1px solid #facc15;
+    color: #713f12;
+    font-size: 0.79rem;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 8px;
+  }
+
+  .chip-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #ffffff;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1.5px dashed #c084fc;
+    margin-bottom: 16px;
+  }
+
+  .word-chip {
+    background: #f3e8ff;
+    border: 1px solid #d8b4fe;
+    color: #581c87;
+    font-weight: 600;
+    font-size: 0.87rem;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .word-chip.used-chip { opacity: 0.45; text-decoration: line-through; }
+
+  .cloze-paragraph {
+    background: #ffffff;
+    padding: 18px 20px;
+    border-radius: 12px;
+    border: 1px solid #e9d5ff;
+    line-height: 2.3;
+    font-size: 0.96rem;
+    margin-bottom: 14px;
+  }
+
+  .cloze-input {
+    border: none;
+    border-bottom: 2px solid #9333ea;
+    background: #faf5ff;
+    padding: 2px 8px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #3b0764;
+    width: 210px;
+    border-radius: 4px 4px 0 0;
+    text-align: center;
+  }
+
+  .cloze-input.ok { background: #dcfce7; border-bottom-color: #16a34a; color: #14532d; }
+  .cloze-input.err { background: #fee2e2; border-bottom-color: #dc2626; color: #7f1d1d; }
+
+  .hint-btn-gap {
+    background: #ede9fe;
+    border: 1px solid #a78bfa;
+    color: #5b21b6;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 3px;
+  }
+
+  .hint-tray {
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: #f5f3ff;
+    border-left: 4px solid #7c3aed;
+    border-radius: 6px;
+    font-size: 0.87rem;
+    display: none;
+  }
+
+  .hint-tray.show { display: block; }
+
+  .btn-primary {
+    background: #1e293b;
+    color: #ffffff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover { background: #0f172a; }
+
+  .btn-secondary {
+    background: #ffffff;
+    color: #1e293b;
+    border: 1.5px solid #cbd5e1;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.86rem;
+    cursor: pointer;
+  }
+
+  .btn-reveal-ans {
+    background: #ffe4e6;
+    color: #881337;
+    border: 1px solid #fda4af;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+
+  .reveal-box {
+    display: none;
+    margin-top: 12px;
+    padding: 14px 16px;
+    background: #f8fafc;
+    border-left: 4px solid #3b82f6;
+    border-radius: 8px;
+    font-size: 0.9rem;
+  }
+
+  .reveal-box.open { display: block; }
+
+  .ans-reveal-rose {
+    display: none;
+    margin-top: 10px;
+    padding: 11px 14px;
+    background: #fff1f2;
+    border-left: 4px solid #e11d48;
+    border-radius: 8px;
+    font-size: 0.89rem;
+    color: #1e293b;
+  }
+
+  .ans-reveal-rose.open { display: block; }
+
+  .roleplay-box {
+    background: #fff1f2;
+    border: 2px dashed #fb7185;
+    border-radius: 12px;
+    padding: 15px 18px;
+    margin-bottom: 14px;
+  }
+
+  .prompt-card {
+    background: #ffffff;
+    border: 1px solid #fecdd3;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+
+  .prompt-mode-tag {
+    font-size: 0.71rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #ffe4e6;
+    color: #9f1239;
+    margin-left: 6px;
+  }
+
+  .rec-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+  .btn-rec { background: #e11d48; color: #fff; border: none; padding: 5px 11px; border-radius: 6px; font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+  .btn-stop { background: #334155; color: #fff; border: none; padding: 5px 11px; border-radius: 6px; font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+  .btn-rec:disabled, .btn-stop:disabled { opacity: 0.5; cursor: not-allowed; }
+  .rec-status { font-size: 0.8rem; font-weight: 600; color: #be123c; }
+
+  .rubric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin: 12px 0 14px;
+  }
+
+  .rubric-box { background: #fff1f2; border: 1px solid #fecdd3; border-radius: 10px; padding: 12px; }
+  .rubric-box label { display: block; font-weight: 700; font-size: 0.83rem; color: #881337; margin-bottom: 6px; }
+  .rubric-box select { width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid #fda4af; font-weight: 600; background: #ffffff; }
+
+  textarea.notes-area {
+    width: 100%;
+    min-height: 115px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    font-family: var(--font-sans);
+    font-size: 0.93rem;
+    resize: vertical;
+  }
+
+  .sprint-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #e0e7ff;
+    border: 1px solid #a5b4fc;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+
+  .stat-pill {
+    background: #ffffff;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #3730a3;
+    border: 1px solid #c7d2fe;
+  }
+
+  .compare-grid {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 14px;
+  }
+
+  .compare-grid.show { display: grid; }
+  @media (max-width: 760px) { .compare-grid { grid-template-columns: 1fr; } }
+
+  .compare-pane {
+    border: 1px solid #c7d2fe;
+    border-radius: 10px;
+    padding: 14px 16px;
+    background: #f8fafc;
+    font-size: 0.91rem;
+  }
+
+  .hl-phrase {
+    background: #fef08a;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-weight: 700;
+    color: #713f12;
+  }
+
+  .recall-deck pre {
+    background: #eef2ff;
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-top: 8px;
+    overflow-x: auto;
+    font-size: 0.82rem;
+  }
+
+  .svg-wrapper { width: 100%; overflow-x: auto; margin: 10px 0; }
+</style>
+</head>
+<body>
+
+  <!-- Sticky 7-Tag Navigation Bar -->
+  <nav class="top-nav" aria-label="Lesson Modules Navigation">
+    <div class="nav-inner">
+      <div class="pill-group">
+        <a href="#mod01" class="pill-tag pill-01">01 Priming</a>
+        <a href="#mod02" class="pill-tag pill-02">02 Story</a>
+        <a href="#mod03" class="pill-tag pill-03">03 7 Idioms</a>
+        <a href="#mod04" class="pill-tag pill-04">04 DA Cloze</a>
+        <a href="#mod05" class="pill-tag pill-05">05 Speaking</a>
+        <a href="#mod06" class="pill-tag pill-06">06 Socratic</a>
+        <a href="#mod07" class="pill-tag pill-07">07 Homework</a>
+      </div>
+
+      <div class="session-controls">
+        <input type="text" id="studentNameInput" class="student-input" value="Anastacia (B1–B2)" aria-label="Student Name">
+        <div class="stopwatch-box">
+          <span style="font-size:0.74rem;font-weight:700;color:#475569;">LIVE:</span>
+          <span id="liveTimer" class="timer-display">00:00</span>
+          <button type="button" class="btn-mini" onclick="startLiveTimer()">Start</button>
+          <button type="button" class="btn-mini" onclick="pauseLiveTimer()">Pause</button>
+          <button type="button" class="btn-mini" onclick="resetLiveTimer()">Reset</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- Lesson Header Banner -->
+    <header class="lesson-banner">
+      <h1>The Audition Showcase: Reading Character Through Idioms (50-Min Classwork + 20-Min Homework)</h1>
+      <div class="meta-badges">
+        <span class="badge">Student: Anastacia (Adult · General Fluency B1–B2)</span>
+        <span class="badge">Focus Skills: Reading + Speaking</span>
+        <span class="badge">Lexical Ceiling: 7 Character Idioms (Textbook-Aligned B1–B2 Unit)</span>
+        <span class="badge">Theme: Promoting an 11-Year-Old Daughter's Singing Career</span>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         MODULE 01: POLYVAGAL PRIMING & STORY SCHEMA (5 MINS LIVE)
+    ====================================================================== -->
+    <section id="mod01" class="module-card">
+      <div class="module-header">
+        <div>
+          <span class="module-tag">Module 01 · Warm-Up &amp; Story Schema</span>
+          <h2 class="module-title">Backstage Before the Big Audition (5 Mins Live)</h2>
+        </div>
+        <span class="time-chip">5 Mins Live</span>
+      </div>
+
+      <div class="panel">
+        <h3>Warm-Up Hook for Anastacia</h3>
+        <p>When you bring a talented 11-year-old singer to a big audition, you meet many different personalities backstage—friendly producers, quiet judges, strict managers, and energetic performers.</p>
+        <p style="margin-top:8px;"><strong>Quick Prediction:</strong> Imagine a mother meets a famous producer who never smiles, plus a loud, cheerful sound engineer who helps calm her daughter's nerves. Which person do you think turns out to be the biggest ally at the end of the story?</p>
+        <div style="margin-top:12px;">
+          <button type="button" class="btn-primary" onclick="toggleReveal('primingReveal')">Reveal Answer</button>
+        </div>
+        <div id="primingReveal" class="reveal-box">
+          <strong>Answer:</strong> Even though the producer seems distant like a <strong>cold fish</strong> at first, he actually appreciates real talent and keeps every promise he makes—showing he is truly a <strong>man of his word</strong>!
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Infographic 1: 4 Character Types Backstage</h3>
+        <div class="svg-wrapper">
+          <svg viewBox="0 0 840 160" width="100%" height="auto" role="img" aria-label="4 Backstage Character Types">
+            <rect x="4" y="4" width="832" height="152" rx="14" fill="#f8fafc" stroke="#93c5fd" stroke-width="2"/>
+            <rect x="18" y="20" width="188" height="120" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+            <text x="112" y="46" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1e3a8a">The Spark &amp; Energy</text>
+            <text x="112" y="72" font-size="11.5" text-anchor="middle" fill="#1e293b">a live wire</text>
+            <text x="112" y="92" font-size="11.5" text-anchor="middle" fill="#1e293b">a bright spark</text>
+            <text x="112" y="120" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1d4ed8">Lifts the room</text>
+
+            <rect x="222" y="20" width="188" height="120" rx="10" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
+            <text x="316" y="46" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#312e81">The Reliable Ally</text>
+            <text x="316" y="72" font-size="11.5" text-anchor="middle" fill="#1e293b">the salt of the earth</text>
+            <text x="316" y="92" font-size="11.5" text-anchor="middle" fill="#1e293b">a man of his word</text>
+            <text x="316" y="120" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#4338ca">Honest &amp; dependable</text>
+
+            <rect x="426" y="20" width="188" height="120" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="520" y="46" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1e3a8a">Smart Boundaries</text>
+            <text x="520" y="72" font-size="11.5" text-anchor="middle" fill="#1e293b">nobody's fool</text>
+            <text x="520" y="92" font-size="11.5" text-anchor="middle" fill="#1e293b">(not a soft touch!)</text>
+            <text x="520" y="120" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1d4ed8">Protects your child</text>
+
+            <rect x="630" y="20" width="192" height="120" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="726" y="46" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1e3a8a">Routines &amp; Distance</text>
+            <text x="726" y="72" font-size="11.5" text-anchor="middle" fill="#1e293b">a creature of habit</text>
+            <text x="726" y="92" font-size="11.5" text-anchor="middle" fill="#1e293b">a cold fish</text>
+            <text x="726" y="120" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#047857">Observe before judging</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MODULE 02: ORIGINAL CONTEXT STORY & 4-OPTION TRAP MCQs (10 MINS)
+    ====================================================================== -->
+    <section id="mod02" class="module-card">
+      <div class="module-header">
+        <div>
+          <span class="module-tag">Module 02 · Reading Story &amp; Context Clues</span>
+          <h2 class="module-title">Read the Story: "Ten Minutes Before Curtain" (10 Mins Live)</h2>
+        </div>
+        <span class="time-chip">10 Mins Live</span>
+      </div>
+
+      <div class="prosody-cue">
+        <strong>3-Second Webcam Vocal Prosody Cue:</strong> Read this line aloud with warm confidence: <em>"People think a caring mother is <strong>a soft touch</strong>, // but when it comes to contracts, // I'm <strong>nobody's fool</strong>."</em>
+      </div>
+
+      <div class="story-box">
+        <p>Every Saturday morning before an audition, Elena followed the exact same routine—herbal tea at eight, vocal warm-ups at nine, and arriving backstage thirty minutes early. Her friends laughed and said she was <strong>a creature of habit</strong>, yet that steady schedule kept her eleven-year-old daughter, Maya, calm and focused.</p>
+        <p>Inside the waiting hall, the atmosphere felt nervous until Marco, the stage assistant, walked in carrying microphones. He was <strong>a live wire</strong> who told jokes, fixed tangled cables in seconds, and had every young singer smiling. Beside the sound desk stood Maya's music teacher, Mrs. Petrov. She had spent thirty years training local children without ever asking for extra pay; everyone in the music school agreed she was <strong>the salt of the earth</strong>.</p>
+        <p>Suddenly, a flashy young agent slipped into the room and handed Elena a shiny contract. "Sign now for a small registration fee, and I'll make Maya famous!" he whispered. Elena smiled politely, read the fine print, and handed the paper right back. She was generous when helping friends, but she was definitely not <strong>a soft touch</strong>—and when it came to her daughter's career, she was <strong>nobody's fool</strong>.</p>
+        <p>Just before Maya stepped onto the stage, the famous producer, Mr. Vance, entered silently. He barely nodded and never smiled; at first glance, he looked like <strong>a cold fish</strong>. Yet the moment Maya hit her final high note, Mr. Vance stood up and walked straight toward Elena. "Your daughter is <strong>a bright spark</strong>," he said quietly. "I'll email you a proper studio invitation by Monday morning." Sure enough, at 8:55 a.m. on Monday, the invitation arrived. Mr. Vance wasn't warm or chatty, but he was truly <strong>a man of his word</strong>.</p>
+      </div>
+
+      <!-- 4 Four-Option Trap MCQs (Static keys: C, A, D, B + runtime shuffle) -->
+      <div id="mcqContainer">
+        <!-- Q1 (Static Key: C) -->
+        <div class="mcq-item" data-q="1">
+          <div class="mcq-q-header">
+            <p><strong>1. Why do Elena's friends call her "a creature of habit"?</strong></p>
+            <span class="mcq-type-tag">Context Clue</span>
+          </div>
+          <div class="mcq-options">
+            <button type="button" class="mcq-option-btn" data-correct="false" onclick="checkMCQ(this, 1)">A) She likes buying expensive costumes right before every show.</button>
+            <button type="button" class="mcq-option-btn" data-correct="false" onclick="checkMCQ(this, 1)">B) She refuses to let her daughter practice with other singers.</button>
+            <button type="button" class="mcq-option-btn" data-correct="true" onclick="checkMCQ(this, 1)">C) She follows the exact same schedule every Saturday morning.</button>
+            <button type="button" class="mcq-option-btn" data-correct="false" onclick="checkMCQ(this, 1)">D) She gets lost on the way to the concert hall each week.</button>
+          </div>
+          <div class="mcq-feedback" id="fb-1"><strong>Proof:</strong> The story says Elena has "herbal tea at eight, vocal warm-ups at nine, and arriving backstage thirty minutes early" every Saturday.</div>
+        </div>
+
+        <!-- Q2 (Static Key: A) -->
+        <div class="mcq-item" data-q="2">
+          <div class="mcq-q-header">
+            <p><strong>2. In Paragraph 3, how do we know Elena is "nobody's fool"?</strong></p>
+            <span class="mcq-type-tag">Inference</span>
+          </div>
+          <div class="mcq-options">
+            <button type="button" class="mcq-option-btn" data-correct="true" onclick="checkMCQ(this, 2)">A) She reads the fine print carefully and refuses to pay the agent's fee.</button>
+            <button type="button" class="mcq-option-btn" data-correct="false" onclick="checkMCQ(this, 2)">B) She signs the shiny contract immediately without reading it.</button>
+            <button type="button" class="mcq-option-btn" data-correct="false" onclick="checkMCQ(this, 2)">C) She asks Marco to tell jokes until the agent leaves the room.</button>
+            <button type="button" class="mcq-option-btn" data-correct="false" onclick="checkMCQ(this, 2)">D) She gives the agent money just to be polite and kind.</button>
+          </div>
+          <div class="mcq-feedback" id="fb-2"><strong>Proof:</strong> Elena read the fine print and handed the contract back—proving she is too clever to be tricked by the flashy agent.</div>
+        </div>
+
+        <!-- Q3 (Static Key: D) -->
+        <div class="mcq-item" data-q="3">
+          <div class="mcq-q-header">
+            <p><strong>3. Which two characters in the story are described as "a live wire" and "the salt of the earth"?</strong></p>
+            <span class="mcq-type-tag">Detail Match</span>
+          </div>
+          <div class="mcq-options">
+            <button type="button" class="mcq-option-btn" data-correct="false" onclick="checkMCQ(this, 3)">A) Mr. Vance and the flashy young agent.</button>
+            <button type="button" class="mcq-option-btn" data-correct="false" onclick="checkMCQ(this, 3)">B) Elena and her daughter Maya.</button>
+            <button type="button" class="mcq-option-btn" data-correct="false" onclick="checkMCQ(this, 3)">C) The young singers and the concert host.</button>
+            <button type="button" class="mcq-option-btn" data-correct="true" onclick="checkMCQ(this, 3)">D) Marco the stage assistant and Mrs. Petrov the music teacher.</button>
+          </div>
+          <div class="mcq-feedback" id="fb-3"><strong>Proof:</strong> Marco is energetic ("a live wire"), and Mrs. Petrov is honest and generous ("the salt of the earth").</div>
+        </div>
+
+        <!-- Q4 (Static Key: B) -->
+        <div class="mcq-item" data-q="4">
+          <div class="mcq-q-header">
+            <p><strong>4. Why does Elena decide Mr. Vance is "a man of his word" even though he looked like "a cold fish"?</strong></p>
+            <span class="mcq-type-tag">Contrast</span>
+          </div>
+          <div class="mcq-options">
+            <button type="button" class="mcq-option-btn" data-correct="false" onclick="checkMCQ(this, 4)">A) He smiled at everyone and told loud jokes backstage.</button>
+            <button type="button" class="mcq-option-btn" data-correct="true" onclick="checkMCQ(this, 4)">B) He kept his exact promise and emailed the invitation on Monday morning.</button>
+            <button type="button" class="mcq-option-btn" data-correct="false" onclick="checkMCQ(this, 4)">C) He offered to pay for Maya's herbal tea every Saturday.</button>
+            <button type="button" class="mcq-option-btn" data-correct="false" onclick="checkMCQ(this, 4)">D) He asked Elena to sign a shiny contract before the audition.</button>
+          </div>
+          <div class="mcq-feedback" id="fb-4"><strong>Proof:</strong> Mr. Vance promised to email by Monday morning, and "at 8:55 a.m. on Monday, the invitation arrived."</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MODULE 03: 7 TARGET IDIOMS, SHADOWING & 5S GESTURES (10 MINS)
+    ====================================================================== -->
+    <section id="mod03" class="module-card">
+      <div class="module-header">
+        <div>
+          <span class="module-tag">Module 03 · 7 Character Idioms &amp; Acoustic Shadowing</span>
+          <h2 class="module-title">Listen, Shadow &amp; Move (Textbook Unit · 10 Mins Live)</h2>
+        </div>
+        <span class="time-chip">10 Mins Live</span>
+      </div>
+
+      <div class="colloc-grid">
+        <div class="colloc-card">
+          <div>
+            <div class="colloc-title">1. a creature of habit</div>
+            <div class="card-btn-row">
+              <button type="button" class="btn-shadow" onclick="shadowPhrase('a creature of habit')">🔊 Listen &amp; Shadow</button>
+              <button type="button" class="btn-ru-toggle" onclick="toggleRu('ru1', this)">Translate</button>
+            </div>
+            <div id="ru1" class="ru-gloss">раб привычки / человек, любящий строгий распорядок</div>
+            <p class="colloc-detail"><strong>Simple Picture:</strong> Someone who does the exact same thing at the exact same time every day.</p>
+            <p class="colloc-detail"><strong>Watch Out!</strong> Use singular <strong>a</strong> and <strong>habit</strong> (not <em>*habits</em>).</p>
+          </div>
+          <span class="gesture-pill">5s Gesture: Draw a smooth repeating circle in the air with one finger.</span>
+        </div>
+
+        <div class="colloc-card">
+          <div>
+            <div class="colloc-title">2. a live wire</div>
+            <div class="card-btn-row">
+              <button type="button" class="btn-shadow" onclick="shadowPhrase('a live wire')">🔊 Listen &amp; Shadow</button>
+              <button type="button" class="btn-ru-toggle" onclick="toggleRu('ru2', this)">Translate</button>
+            </div>
+            <div id="ru2" class="ru-gloss">живчик / человек, полный энергии и энтузиазма</div>
+            <p class="colloc-detail"><strong>Simple Picture:</strong> Someone sparkling with energy who wakes up a quiet room.</p>
+            <p class="colloc-detail"><strong>Watch Out!</strong> Always include article <strong>a</strong> (<em>He's a live wire</em>).</p>
+          </div>
+          <span class="gesture-pill">5s Gesture: Wiggle all five fingers quickly upward like sparks.</span>
+        </div>
+
+        <div class="colloc-card">
+          <div>
+            <div class="colloc-title">3. a bright spark</div>
+            <div class="card-btn-row">
+              <button type="button" class="btn-shadow" onclick="shadowPhrase('a bright spark')">🔊 Listen &amp; Shadow</button>
+              <button type="button" class="btn-ru-toggle" onclick="toggleRu('ru3', this)">Translate</button>
+            </div>
+            <div id="ru3" class="ru-gloss">талантливый, смышлёный человек (или иронично: «умник»)</div>
+            <p class="colloc-detail"><strong>Simple Picture:</strong> A lively, clever person bringing fresh ideas (or ironically, someone who made a silly mistake).</p>
+            <p class="colloc-detail"><strong>Watch Out!</strong> Notice tone of voice—warm tone = praise; sarcastic tone = criticism.</p>
+          </div>
+          <span class="gesture-pill">5s Gesture: Tap your temple lightly and snap outward once.</span>
+        </div>
+
+        <div class="colloc-card">
+          <div>
+            <div class="colloc-title">4. a soft touch</div>
+            <div class="card-btn-row">
+              <button type="button" class="btn-shadow" onclick="shadowPhrase('a soft touch')">🔊 Listen &amp; Shadow</button>
+              <button type="button" class="btn-ru-toggle" onclick="toggleRu('ru4', this)">Translate</button>
+            </div>
+            <div id="ru4" class="ru-gloss">добряк, которого легко уговорить / мягкотелый человек</div>
+            <p class="colloc-detail"><strong>Simple Picture:</strong> Someone so kind or easy to persuade that people easily get money or favours from them.</p>
+            <p class="colloc-detail"><strong>Watch Out!</strong> Use informal context (<em>He's a bit of a soft touch</em>).</p>
+          </div>
+          <span class="gesture-pill">5s Gesture: Press one palm gently against the other like a soft cushion.</span>
+        </div>
+
+        <div class="colloc-card">
+          <div>
+            <div class="colloc-title">5. the salt of the earth</div>
+            <div class="card-btn-row">
+              <button type="button" class="btn-shadow" onclick="shadowPhrase('the salt of the earth')">🔊 Listen &amp; Shadow</button>
+              <button type="button" class="btn-ru-toggle" onclick="toggleRu('ru5', this)">Translate</button>
+            </div>
+            <div id="ru5" class="ru-gloss">соль земли / добрый, честный, надёжный человек</div>
+            <p class="colloc-detail"><strong>Simple Picture:</strong> A truly good, honest, reliable person you can trust completely.</p>
+            <p class="colloc-detail"><strong>Watch Out!</strong> Fixed phrase with <strong>the</strong> twice (<em>the salt of the earth</em>).</p>
+          </div>
+          <span class="gesture-pill">5s Gesture: Place both hands firmly over your heart.</span>
+        </div>
+
+        <div class="colloc-card">
+          <div>
+            <div class="colloc-title">6. nobody's fool</div>
+            <div class="card-btn-row">
+              <button type="button" class="btn-shadow" onclick="shadowPhrase('nobodys fool')">🔊 Listen &amp; Shadow</button>
+              <button type="button" class="btn-ru-toggle" onclick="toggleRu('ru6', this)">Translate</button>
+            </div>
+            <div id="ru6" class="ru-gloss">не дурак / человек, которого не проведёшь</div>
+            <p class="colloc-detail"><strong>Simple Picture:</strong> Someone smart enough never to be tricked by dishonest offers.</p>
+            <p class="colloc-detail"><strong>Watch Out!</strong> No article <em>a</em> before <strong>nobody's fool</strong>.</p>
+          </div>
+          <span class="gesture-pill">5s Gesture: Shake one index finger side-to-side calmly ("No way").</span>
+        </div>
+
+        <div class="colloc-card">
+          <div>
+            <div class="colloc-title">7. a cold fish</div>
+            <div class="card-btn-row">
+              <button type="button" class="btn-shadow" onclick="shadowPhrase('a cold fish')">🔊 Listen &amp; Shadow</button>
+              <button type="button" class="btn-ru-toggle" onclick="toggleRu('ru7', this)">Translate</button>
+            </div>
+            <div id="ru7" class="ru-gloss">сухарь / холодный, неэмоциональный человек</div>
+            <p class="colloc-detail"><strong>Simple Picture:</strong> Someone who shows very little emotion and rarely smiles or chats.</p>
+            <p class="colloc-detail"><strong>Watch Out!</strong> Disapproving idiom—often softened with <em>a bit of a cold fish</em>.</p>
+          </div>
+          <span class="gesture-pill">5s Gesture: Cross arms lightly and hold a still, neutral face.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MODULE 04: 2-TIER DYNAMIC ASSESSMENT CLOZE (8 MINS)
+    ====================================================================== -->
+    <section id="mod04" class="module-card">
+      <div class="module-header">
+        <div>
+          <span class="module-tag">Module 04 · 2-Tier Dynamic Assessment Cloze</span>
+          <h2 class="module-title">Complete the Backstage Character Notes (8 Mins Live)</h2>
+        </div>
+        <span class="time-chip">8 Mins Live</span>
+      </div>
+
+      <div class="panel">
+        <p style="margin-bottom:10px;">Select 7 idioms from the scrambled bank below to complete the backstage summary. Click <strong>Hint</strong> for graduated support.</p>
+        <div id="chipBank" class="chip-bank">
+          <span class="word-chip" onclick="toggleChip(this)">a creature of habit</span>
+          <span class="word-chip" onclick="toggleChip(this)">a live wire</span>
+          <span class="word-chip" onclick="toggleChip(this)">a bright spark</span>
+          <span class="word-chip" onclick="toggleChip(this)">a soft touch</span>
+          <span class="word-chip" onclick="toggleChip(this)">the salt of the earth</span>
+          <span class="word-chip" onclick="toggleChip(this)">nobody's fool</span>
+          <span class="word-chip" onclick="toggleChip(this)">a cold fish</span>
+          <span class="word-chip" onclick="toggleChip(this)">an unknown quantity</span>
+          <span class="word-chip" onclick="toggleChip(this)">a man of his word</span>
+        </div>
+
+        <div class="cloze-paragraph">
+          Before every concert, Elena prepares at the exact same hour because she is
+          <input type="text" class="cloze-input" id="gap1" placeholder="(1) routine person" aria-label="Gap 1"><button type="button" class="hint-btn-gap" onclick="showDAHint(1)">Hint</button>.
+          Her daughter loves working with the stage assistant Marco—he is
+          <input type="text" class="cloze-input" id="gap2" placeholder="(2) full of energy" aria-label="Gap 2"><button type="button" class="hint-btn-gap" onclick="showDAHint(2)">Hint</button>
+          who keeps everyone laughing. Her honest music teacher, Mrs. Petrov, is truly
+          <input type="text" class="cloze-input" id="gap3" placeholder="(3) honest & reliable" aria-label="Gap 3"><button type="button" class="hint-btn-gap" onclick="showDAHint(3)">Hint</button>.
+          When a pushy agent asks for an upfront fee, Elena refuses to be
+          <input type="text" class="cloze-input" id="gap4" placeholder="(4) easy to persuade" aria-label="Gap 4"><button type="button" class="hint-btn-gap" onclick="showDAHint(4)">Hint</button>,
+          proving she is
+          <input type="text" class="cloze-input" id="gap5" placeholder="(5) too clever to trick" aria-label="Gap 5"><button type="button" class="hint-btn-gap" onclick="showDAHint(5)">Hint</button>.
+          Finally, although Mr. Vance looks like
+          <input type="text" class="cloze-input" id="gap6" placeholder="(6) shows little emotion" aria-label="Gap 6"><button type="button" class="hint-btn-gap" onclick="showDAHint(6)">Hint</button>,
+          he recognizes immediately that Maya is
+          <input type="text" class="cloze-input" id="gap7" placeholder="(7) clever & lively" aria-label="Gap 7"><button type="button" class="hint-btn-gap" onclick="showDAHint(7)">Hint</button>!
+        </div>
+
+        <div id="daHintTray" class="hint-tray"></div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+          <button type="button" class="btn-primary" onclick="checkModule4Cloze()">Check My 7 Answers</button>
+          <button type="button" class="btn-secondary" onclick="toggleReveal('clozeKeyReveal')">Show Answer Key</button>
+          <span style="font-size:0.84rem;font-weight:700;color:#6d28d9;align-self:center;">Hints used: <span id="hintCounter">0</span></span>
+        </div>
+
+        <div id="clozeFeedback" style="margin-top:10px;font-weight:600;font-size:0.9rem;"></div>
+        <div id="clozeKeyReveal" class="reveal-box">
+          <strong>Answer Key:</strong> (1) <em>a creature of habit</em> · (2) <em>a live wire</em> · (3) <em>the salt of the earth</em> · (4) <em>a soft touch</em> · (5) <em>nobody's fool</em> · (6) <em>a cold fish</em> · (7) <em>a bright spark</em>.
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MODULE 05: ROLEPLAY, VOICE RECORDER & FLUENCY EVALUATOR (12 MINS)
+    ====================================================================== -->
+    <section id="mod05" class="module-card">
+      <div class="module-header">
+        <div>
+          <span class="module-tag">Module 05 · Speaking Lab, Micro-Roleplay &amp; Evaluator</span>
+          <h2 class="module-title">Talk About People in the Music World (12 Mins Live)</h2>
+        </div>
+        <span class="time-chip">12 Mins Live</span>
+      </div>
+
+      <div class="panel">
+        <h3>Infographic 2: 3-Step B1–B2 Speaking Frame</h3>
+        <div class="svg-wrapper">
+          <svg viewBox="0 0 840 135" width="100%" height="auto" role="img" aria-label="3 Step B1-B2 Speaking Frame">
+            <rect x="4" y="4" width="832" height="127" rx="12" fill="#ffffff" stroke="#fda4af" stroke-width="2"/>
+            <rect x="20" y="18" width="250" height="98" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+            <text x="145" y="44" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#881337">1. Name &amp; Idiom</text>
+            <text x="145" y="70" font-size="11.5" text-anchor="middle" fill="#1e293b">"My daughter's teacher is</text>
+            <text x="145" y="90" font-size="11.5" text-anchor="middle" fill="#1e293b">the salt of the earth."</text>
+
+            <rect x="295" y="18" width="250" height="98" rx="10" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.5"/>
+            <text x="420" y="44" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#881337">2. Real Example</text>
+            <text x="420" y="70" font-size="11.5" text-anchor="middle" fill="#1e293b">"For instance, she stays</text>
+            <text x="420" y="90" font-size="11.5" text-anchor="middle" fill="#1e293b">late before every concert."</text>
+
+            <rect x="570" y="18" width="250" height="98" rx="10" fill="#ffe4e6" stroke="#be123c" stroke-width="2"/>
+            <text x="695" y="44" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#881337">3. Why It Matters</text>
+            <text x="695" y="70" font-size="11.5" text-anchor="middle" fill="#1e293b">"That helps my child feel</text>
+            <text x="695" y="90" font-size="11.5" text-anchor="middle" fill="#1e293b">safe and confident."</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="roleplay-box">
+        <h3 style="color:#9f1239;font-size:1.02rem;margin-bottom:6px;">3-Minute Live TBLT Micro-Roleplay (Protective Mum vs. Pushy Agent)</h3>
+        <p style="font-size:0.9rem;"><strong>Scenario:</strong> Your teacher is a <strong>pushy music agent</strong> asking for an upfront fee today. Politely turn them down and explain what kind of reliable partner you actually want for your daughter—using at least <strong>2 idioms</strong> (e.g., <em>not a soft touch</em>, <em>nobody's fool</em>, <em>the salt of the earth</em>)!</p>
+      </div>
+
+      <div class="panel">
+        <h3>4 Voice Prompts (2 Live Zoom + 2 Async/Optional)</h3>
+        <div class="prompt-card">
+          <p><strong>Prompt 1</strong><span class="prompt-mode-tag">Live Zoom</span>: Are you <strong>a creature of habit</strong> before big events, or do you like surprises?</p>
+          <div class="rec-controls" id="recBox1">
+            <button type="button" class="btn-rec" onclick="startRecording(1)">● Record</button>
+            <button type="button" class="btn-stop" onclick="stopRecording(1)" disabled>■ Stop</button>
+            <button type="button" class="btn-reveal-ans" onclick="toggleReveal('ansOral1')">Reveal Answer</button>
+            <span class="rec-status" id="recStatus1">Ready</span>
+            <audio id="audioPlay1" controls style="display:none;height:28px;"></audio>
+          </div>
+          <div id="ansOral1" class="ans-reveal-rose"><strong>B2 Sample:</strong> "Before my daughter's performances, I'm definitely a creature of habit—I pack spare shoes, water, and her sheet music the night before so nothing stresses her out."</div>
+        </div>
+
+        <div class="prompt-card">
+          <p><strong>Prompt 2</strong><span class="prompt-mode-tag">Live Zoom</span>: Describe someone you know who is <strong>a live wire</strong> or <strong>the salt of the earth</strong>.</p>
+          <div class="rec-controls" id="recBox2">
+            <button type="button" class="btn-rec" onclick="startRecording(2)">● Record</button>
+            <button type="button" class="btn-stop" onclick="stopRecording(2)" disabled>■ Stop</button>
+            <button type="button" class="btn-reveal-ans" onclick="toggleReveal('ansOral2')">Reveal Answer</button>
+            <span class="rec-status" id="recStatus2">Ready</span>
+            <audio id="audioPlay2" controls style="display:none;height:28px;"></audio>
+          </div>
+          <div id="ansOral2" class="ans-reveal-rose"><strong>B2 Sample:</strong> "My daughter's vocal coach is the salt of the earth—she is endlessly patient, always honest with feedback, and truly cares about her students' confidence."</div>
+        </div>
+
+        <div class="prompt-card">
+          <p><strong>Prompt 3</strong><span class="prompt-mode-tag">Async / Optional</span>: Have you ever met someone who looked like <strong>a cold fish</strong> at first, then surprised you?</p>
+          <div class="rec-controls" id="recBox3">
+            <button type="button" class="btn-rec" onclick="startRecording(3)">● Record</button>
+            <button type="button" class="btn-stop" onclick="stopRecording(3)" disabled>■ Stop</button>
+            <button type="button" class="btn-reveal-ans" onclick="toggleReveal('ansOral3')">Reveal Answer</button>
+            <span class="rec-status" id="recStatus3">Ready</span>
+            <audio id="audioPlay3" controls style="display:none;height:28px;"></audio>
+          </div>
+          <div id="ansOral3" class="ans-reveal-rose"><strong>B2 Sample:</strong> "Yes, one contest judge barely smiled during the rehearsal, so I thought he was a cold fish. Afterward, he praised my daughter warmly and gave us brilliant advice."</div>
+        </div>
+
+        <div class="prompt-card">
+          <p><strong>Prompt 4</strong><span class="prompt-mode-tag">Async / Optional</span>: Why is it important to be <strong>nobody's fool</strong> when promoting a young artist?</p>
+          <div class="rec-controls" id="recBox4">
+            <button type="button" class="btn-rec" onclick="startRecording(4)">● Record</button>
+            <button type="button" class="btn-stop" onclick="stopRecording(4)" disabled>■ Stop</button>
+            <button type="button" class="btn-reveal-ans" onclick="toggleReveal('ansOral4')">Reveal Answer</button>
+            <span class="rec-status" id="recStatus4">Ready</span>
+            <audio id="audioPlay4" controls style="display:none;height:28px;"></audio>
+          </div>
+          <div id="ansOral4" class="ans-reveal-rose"><strong>B2 Sample:</strong> "Parents have to be nobody's fool because some people promise instant fame for money. Reading contracts carefully protects a child's future and passion for music."</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>B1–B2 General Fluency Evaluator &amp; .TXT Export</h3>
+        <div class="rubric-grid">
+          <div class="rubric-box">
+            <label for="crit1">Task Fulfillment</label>
+            <select id="crit1" onchange="updateFluencyScore()">
+              <option value="2">2/4 — Brief replies</option>
+              <option value="3" selected>3/4 — Clear with 1 example</option>
+              <option value="4">4/4 — Rich personal storytelling</option>
+            </select>
+          </div>
+          <div class="rubric-box">
+            <label for="crit2">Flow &amp; Coherence</label>
+            <select id="crit2" onchange="updateFluencyScore()">
+              <option value="2">2/4 — Hesitates often</option>
+              <option value="3" selected>3/4 — Steady, clear rhythm</option>
+              <option value="4">4/4 — Natural expressive flow</option>
+            </select>
+          </div>
+          <div class="rubric-box">
+            <label for="crit3">Vocabulary (7 Idioms)</label>
+            <select id="crit3" onchange="updateFluencyScore()">
+              <option value="2">2/4 — Used 1–2 idioms</option>
+              <option value="3" selected>3/4 — Used 3–5 idioms accurately</option>
+              <option value="4">4/4 — Used 6–7 idioms naturally</option>
+            </select>
+          </div>
+          <div class="rubric-box">
+            <label for="crit4">Grammar (Articles &amp; Fixed Forms)</label>
+            <select id="crit4" onchange="updateFluencyScore()">
+              <option value="2">2/4 — Missed a/the frequently</option>
+              <option value="3" selected>3/4 — Minor article slips</option>
+              <option value="4">4/4 — Clean B2 control</option>
+            </select>
+          </div>
+        </div>
+        <p style="font-weight:700;font-size:0.98rem;color:#881337;margin-bottom:10px;">
+          Session Fluency Score: <span id="fluencyScoreDisplay">12 / 16 (On Track — B1+)</span>
+        </p>
+        <textarea id="tutorDiagNotes" class="notes-area" style="min-height:80px;" placeholder="Tutor notes on Anastacia's intonation, idiom recall, and confidence..."></textarea>
+        <div style="margin-top:10px;">
+          <button type="button" class="btn-primary" onclick="downloadDiagnosticReport()">Download .TXT Classwork Report</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MODULE 06: SOCRATIC HIGHER-ORDER THINKING (5 MINS LIVE)
+    ====================================================================== -->
+    <section id="mod06" class="module-card">
+      <div class="module-header">
+        <div>
+          <span class="module-tag">Module 06 · Socratic Discussion</span>
+          <h2 class="module-title">Judging People Quickly vs. Trusting Actions (5 Mins Live)</h2>
+        </div>
+        <span class="time-chip">5 Mins Live</span>
+      </div>
+
+      <div class="panel">
+        <h3>1. Analysis Question</h3>
+        <p>Why do charming people sometimes turn out to be less reliable than someone who seems like <strong>a cold fish</strong> at first?</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+          <button type="button" class="btn-secondary" onclick="toggleReveal('zpd1')">Hint</button>
+          <button type="button" class="btn-primary" onclick="toggleReveal('ex1')">B2 Exemplar</button>
+        </div>
+        <div id="zpd1" class="reveal-box"><strong>Hint:</strong> Contrast easy smiles and big promises with actually keeping a promise on Monday morning.</div>
+        <div id="ex1" class="reveal-box"><strong>B2 Exemplar:</strong> "Charm is easy to perform for five minutes, whereas quiet professionals focus on doing their job well. In the long run, actions prove who is really trustworthy."</div>
+      </div>
+
+      <div class="panel">
+        <h3>2. Personal Reflection Question</h3>
+        <p>If you could pick just one idiom from today's lesson to describe your daughter's personality on stage, which one fits her best—and why?</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+          <button type="button" class="btn-secondary" onclick="toggleReveal('zpd2')">Hint</button>
+          <button type="button" class="btn-primary" onclick="toggleReveal('ex2')">B2 Exemplar</button>
+        </div>
+        <div id="zpd2" class="reveal-box"><strong>Hint:</strong> Think about <em>a live wire</em> (energy) or <em>a bright spark</em> (clever, lively talent).</div>
+        <div id="ex2" class="reveal-box"><strong>B2 Exemplar:</strong> "On stage she is a real live wire—the moment the music starts, her energy lights up the whole hall and makes the audience smile."</div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MODULE 07: INTEGRATED 20-MINUTE ASYNC HOMEWORK + RECALL DECK
+    ====================================================================== -->
+    <section id="mod07" class="module-card">
+      <div class="module-header">
+        <div>
+          <span class="module-tag">Module 07 · Integrated 20-Minute Homework Assignment</span>
+          <h2 class="module-title">Timed Character-Story Sprint (120–160 Words) &amp; Side-by-Side Self-Eval</h2>
+        </div>
+        <span class="time-chip">Async Homework · 20 Mins</span>
+      </div>
+
+      <div class="panel">
+        <h3>Homework Task: Write Your Own Real-Life Story</h3>
+        <p style="font-size:0.91rem;color:#334155;margin-bottom:10px;">Write a short story (<strong>120–160 words</strong>) about a rehearsal, concert, or memorable day with your daughter (or friends/family). Try to use at least <strong>5 of the 7 character idioms</strong> naturally so a reader understands them from context!</p>
+
+        <div class="sprint-bar">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-weight:700;font-size:0.86rem;color:#312e81;">20-Min Timer:</span>
+            <span id="hwTimerDisplay" class="timer-display">20:00</span>
+            <button type="button" class="btn-mini" onclick="startHwTimer()">Start 20m</button>
+            <button type="button" class="btn-mini" onclick="pauseHwTimer()">Pause</button>
+            <button type="button" class="btn-mini" onclick="resetHwTimer()">Reset</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="stat-pill">Words: <span id="hwWordCount">0</span> / 120–160</span>
+            <span class="stat-pill">Idioms Detected: <span id="hwIdiomCount">0</span> / 7</span>
+          </div>
+        </div>
+
+        <textarea id="hwTextArea" class="notes-area" style="min-height:150px;" oninput="updateHwStats()" placeholder="Write your 120–160 word story here..."></textarea>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+          <button type="button" class="btn-primary" onclick="revealHwComparison()">Finish &amp; Compare with Sample Story</button>
+          <button type="button" class="btn-secondary" onclick="downloadHomeworkTxt()">Download .TXT Homework Report</button>
+        </div>
+
+        <div id="hwCompareGrid" class="compare-grid">
+          <div class="compare-pane">
+            <h3>Your Story</h3>
+            <div id="hwStudentCopy" style="white-space:pre-wrap;"></div>
+          </div>
+          <div class="compare-pane">
+            <h3>B2 Sample Story (143 Words)</h3>
+            <p>Last spring, we travelled to a small singing festival in another town. I'm <span class="hl-phrase">a creature of habit</span>, so I packed two extra outfits and mapped the theatre entrance the night before. At rehearsal, the festival coordinator was <span class="hl-phrase">a live wire</span> who cheered loudly for every child. Our host family was truly <span class="hl-phrase">the salt of the earth</span>—they even drove us to the hall in the rain without asking for anything. Outside the doors, a stranger tried to sell overpriced "VIP photos," but I am not <span class="hl-phrase">a soft touch</span> and politely walked away. One jury member looked like <span class="hl-phrase">a cold fish</span> during the songs, yet afterward he called my daughter <span class="hl-phrase">a bright spark</span> and promised to recommend her for the summer gala. Checking the details paid off—sometimes being <span class="hl-phrase">nobody's fool</span> makes all the difference.</p>
+          </div>
+        </div>
+
+        <div class="recall-deck" style="margin-top:16px;">
+          <strong>Day-3 &amp; Day-7 Spaced-Recall Deck (Paste into Next Lesson's 90s Warm-Up):</strong>
+          <pre id="recallJsonBlock">{
+  "student": "Anastacia (Adult, B1-B2)",
+  "lesson": "Character Idioms — Ten Minutes Before Curtain",
+  "targets": [
+    "a creature of habit",
+    "a live wire",
+    "a bright spark",
+    "a soft touch",
+    "the salt of the earth",
+    "nobody's fool",
+    "a cold fish"
+  ],
+  "da_hints_used": 0,
+  "review_days": ["Day-3", "Day-7"]
+}</pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<script>
+  function playChime(ok) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      const t = ctx.currentTime;
+      osc.type = ok ? 'sine' : 'triangle';
+      osc.frequency.setValueAtTime(ok ? 523.25 : 230, t);
+      if (ok) osc.frequency.exponentialRampToValueAtTime(783.99, t + 0.16);
+      else osc.frequency.linearRampToValueAtTime(185, t + 0.22);
+      gain.gain.setValueAtTime(0.12, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+      osc.start(t); osc.stop(t + 0.34);
+    } catch (e) {}
+  }
+
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function fmtMMSS(sec) {
+    return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+  }
+
+  let liveSec = 0, liveId = null;
+  function startLiveTimer() { if (liveId) return; liveId = setInterval(() => { liveSec++; document.getElementById('liveTimer').textContent = fmtMMSS(liveSec); }, 1000); }
+  function pauseLiveTimer() { clearInterval(liveId); liveId = null; }
+  function resetLiveTimer() { pauseLiveTimer(); liveSec = 0; document.getElementById('liveTimer').textContent = '00:00'; }
+
+  function toggleReveal(id) { document.getElementById(id).classList.toggle('open'); }
+  function toggleRu(id, btn) { const open = document.getElementById(id).classList.toggle('visible'); btn.textContent = open ? 'Hide' : 'Translate'; }
+
+  function shadowPhrase(text) {
+    try {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB'; u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  function checkMCQ(btn, qNum) {
+    btn.parentElement.querySelectorAll('.mcq-option-btn').forEach(b => b.classList.remove('selected-correct', 'selected-wrong'));
+    const ok = btn.getAttribute('data-correct') === 'true';
+    const fb = document.getElementById('fb-' + qNum);
+    fb.classList.add('show');
+    if (ok) { btn.classList.add('selected-correct'); fb.classList.remove('fb-wrong'); fb.classList.add('fb-correct'); playChime(true); }
+    else { btn.classList.add('selected-wrong'); fb.classList.remove('fb-correct'); fb.classList.add('fb-wrong'); playChime(false); }
+  }
+
+  function toggleChip(chip) { chip.classList.toggle('used-chip'); }
+
+  const daHints = {
+    1: ["Tier 1: 'a creature of' + singular noun.", "Tier 2: Someone who likes the same routine every day."],
+    2: ["Tier 1: 'a live' + noun.", "Tier 2: Someone full of energy and enthusiasm."],
+    3: ["Tier 1: 'the salt of the' + planet word.", "Tier 2: A very good, honest, reliable person."],
+    4: ["Tier 1: 'a soft' + noun.", "Tier 2: Easy to persuade to give money or favours."],
+    5: ["Tier 1: Two words, no article, apostrophe-s.", "Tier 2: Too clever to be tricked."],
+    6: ["Tier 1: 'a cold' + sea animal.", "Tier 2: Shows very little emotion or warmth."],
+    7: ["Tier 1: 'a bright' + noun.", "Tier 2: A lively and intelligent person."]
+  };
+  const gapStage = { 1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0 };
+  let totalDAHints = 0;
+
+  function showDAHint(n) {
+    const tray = document.getElementById('daHintTray');
+    tray.innerHTML = '<strong>Gap (' + n + ') Hint:</strong> ' + (gapStage[n] === 0 ? daHints[n][0] : daHints[n][1]);
+    tray.classList.add('show');
+    if (gapStage[n] < 2) { gapStage[n]++; totalDAHints++; document.getElementById('hintCounter').textContent = totalDAHints; syncRecallJson(); }
+  }
+
+  function checkModule4Cloze() {
+    const rules = [
+      { id: 'gap1', rx: /^(a\s+)?creature\s+of\s+habit$/i },
+      { id: 'gap2', rx: /^(a\s+)?live\s+wire$/i },
+      { id: 'gap3', rx: /^the\s+salt\s+of\s+the\s+earth$/i },
+      { id: 'gap4', rx: /^(a\s+)?soft\s+touch$/i },
+      { id: 'gap5', rx: /^nobody'?s\s+fool$/i },
+      { id: 'gap6', rx: /^(a\s+)?cold\s+fish$/i },
+      { id: 'gap7', rx: /^(a\s+)?bright\s+spark$/i }
+    ];
+    let s = 0;
+    rules.forEach(r => {
+      const el = document.getElementById(r.id);
+      el.classList.remove('ok', 'err');
+      if (r.rx.test(el.value.trim().replace(/\s+/g, ' '))) { el.classList.add('ok'); s++; }
+      else el.classList.add('err');
+    });
+    const fb = document.getElementById('clozeFeedback');
+    fb.textContent = s + ' / 7 accurate.';
+    fb.style.color = s === 7 ? '#15803d' : '#b91c1c';
+    playChime(s === 7);
+  }
+
+  const recorders = {}, chunks = {};
+  async function startRecording(idx) {
+    const status = document.getElementById('recStatus' + idx);
+    const box = document.getElementById('recBox' + idx);
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mr = new MediaRecorder(stream);
+      recorders[idx] = mr; chunks[idx] = [];
+      mr.ondataavailable = e => { if (e.data.size > 0) chunks[idx].push(e.data); };
+      mr.onstop = () => {
+        const url = URL.createObjectURL(new Blob(chunks[idx], { type: 'audio/webm' }));
+        const p = document.getElementById('audioPlay' + idx);
+        p.src = url; p.style.display = 'inline-block';
+        status.textContent = 'Recorded';
+        stream.getTracks().forEach(t => t.stop());
+      };
+      mr.start();
+      box.querySelector('.btn-rec').disabled = true;
+      box.querySelector('.btn-stop').disabled = false;
+      status.textContent = 'Recording...';
+    } catch (e) { status.textContent = 'Mic blocked — speak live.'; }
+  }
+  function stopRecording(idx) {
+    const box = document.getElementById('recBox' + idx);
+    if (recorders[idx] && recorders[idx].state !== 'inactive') recorders[idx].stop();
+    box.querySelector('.btn-rec').disabled = false;
+    box.querySelector('.btn-stop').disabled = true;
+  }
+
+  function updateFluencyScore() {
+    const total =
+      parseInt(document.getElementById('crit1').value, 10) +
+      parseInt(document.getElementById('crit2').value, 10) +
+      parseInt(document.getElementById('crit3').value, 10) +
+      parseInt(document.getElementById('crit4').value, 10);
+    const lbl = total >= 14 ? 'Strong B2' : (total >= 11 ? 'On Track — B1+' : 'Developing B1');
+    document.getElementById('fluencyScoreDisplay').textContent = total + ' / 16 (' + lbl + ')';
+    return total + ' / 16 (' + lbl + ')';
+  }
+
+  let hwSec = 1200, hwId = null;
+  function startHwTimer() { if (hwId || hwSec <= 0) return; hwId = setInterval(() => { if (hwSec > 0) { hwSec--; document.getElementById('hwTimerDisplay').textContent = fmtMMSS(hwSec); } else { pauseHwTimer(); playChime(true); } }, 1000); }
+  function pauseHwTimer() { clearInterval(hwId); hwId = null; }
+  function resetHwTimer() { pauseHwTimer(); hwSec = 1200; document.getElementById('hwTimerDisplay').textContent = '20:00'; }
+
+  function updateHwStats() {
+    const txt = document.getElementById('hwTextArea').value;
+    document.getElementById('hwWordCount').textContent = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+    const pats = [
+      /creature\s+of\s+habit/i,
+      /live\s+wire/i,
+      /bright\s+spark/i,
+      /soft\s+touch/i,
+      /salt\s+of\s+the\s+earth/i,
+      /nobody'?s\s+fool/i,
+      /cold\s+fish/i
+    ];
+    let c = 0; pats.forEach(rx => { if (rx.test(txt)) c++; });
+    document.getElementById('hwIdiomCount').textContent = c;
+  }
+
+  function revealHwComparison() {
+    pauseHwTimer();
+    document.getElementById('hwStudentCopy').textContent = document.getElementById('hwTextArea').value.trim() || '[No story entered yet]';
+    document.getElementById('hwCompareGrid').classList.add('show');
+    playChime(true);
+  }
+
+  function syncRecallJson() {
+    const data = {
+      student: document.getElementById('studentNameInput').value.trim() || 'Anastacia (Adult, B1-B2)',
+      lesson: 'Character Idioms — Ten Minutes Before Curtain',
+      targets: ['a creature of habit', 'a live wire', 'a bright spark', 'a soft touch', 'the salt of the earth', "nobody's fool", 'a cold fish'],
+      da_hints_used: totalDAHints,
+      review_days: ['Day-3', 'Day-7']
+    };
+    document.getElementById('recallJsonBlock').textContent = JSON.stringify(data, null, 2);
+  }
+
+  function downloadDiagnosticReport() {
+    syncRecallJson();
+    const student = document.getElementById('studentNameInput').value.trim() || 'Anastacia';
+    const report = [
+      'CHARACTER IDIOMS CLASSWORK REPORT — ANASTACIA',
+      '=============================================',
+      'Student: ' + student,
+      'Live Session Duration: ' + document.getElementById('liveTimer').textContent,
+      'DA Hints Used: ' + totalDAHints,
+      'Fluency Score: ' + updateFluencyScore(),
+      '',
+      'TUTOR NOTES:',
+      document.getElementById('tutorDiagNotes').value.trim() || '[None]',
+      '',
+      'DAY-3 / DAY-7 RECALL DECK:',
+      document.getElementById('recallJsonBlock').textContent
+    ].join('\n');
+    const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Anastacia_Character_Idioms_Classwork_' + student.replace(/[^a-zA-Z0-9]/g, '_') + '.txt';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function downloadHomeworkTxt() {
+    syncRecallJson();
+    const student = document.getElementById('studentNameInput').value.trim() || 'Anastacia';
+    const report = [
+      'CHARACTER IDIOMS HOMEWORK REPORT — ANASTACIA (20 MIN SPRINT)',
+      '============================================================',
+      'Student: ' + student,
+      'Word Count: ' + document.getElementById('hwWordCount').textContent + ' (Target: 120-160)',
+      'Idioms Detected: ' + document.getElementById('hwIdiomCount').textContent + ' / 7',
+      'DA Hints Used in Class: ' + totalDAHints,
+      '',
+      'SUBMITTED STORY:',
+      document.getElementById('hwTextArea').value.trim() || '[No story entered]',
+      '',
+      'DAY-3 / DAY-7 RECALL DECK:',
+      document.getElementById('recallJsonBlock').textContent
+    ].join('\n');
+    const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Anastacia_Character_Idioms_Homework_' + student.replace(/[^a-zA-Z0-9]/g, '_') + '.txt';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const chipBank = document.getElementById('chipBank');
+    if (chipBank) shuffle(Array.from(chipBank.children)).forEach(c => chipBank.appendChild(c));
+
+    const letters = ['A)', 'B)', 'C)', 'D)'];
+    document.querySelectorAll('.mcq-options').forEach(container => {
+      const btns = shuffle(Array.from(container.querySelectorAll('.mcq-option-btn')));
+      btns.forEach((b, i) => {
+        b.textContent = letters[i] + ' ' + b.textContent.replace(/^[A-D]\)\s*/, '');
+        container.appendChild(b);
+      });
+    });
+
+    updateFluencyScore();
+  });
+</script>
+</body>
+</html>
