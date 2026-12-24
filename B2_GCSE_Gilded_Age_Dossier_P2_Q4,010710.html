@@ -1,0 +1,2233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>The Gilded Age (1.1) — GCSE Paper 2 Q4 Interactive Film Dossier</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-button: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-container: #e3eef2;
+      --tertiary: #785008;
+      --tertiary-container: #f5e6c4;
+      --error: #b42318;
+      --error-container: #fdeceb;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-container: #e5f2ec;
+      --warning: #785008;
+      --warning-container: #f5e6c4;
+
+      /* Focus ring */
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --button-border: 1px solid var(--outline-button);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.4rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier Header & Section Bars (Treatment 1 & 2) */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 65ch;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .section-deck {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg);
+      max-width: 65ch;
+    }
+
+    /* Hero KPI & Progress Strip */
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.65rem;
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+      display: block;
+    }
+    .metric-note {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+      display: block;
+    }
+
+    /* Navigation Jumps & Progress Bar */
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-jump {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+      border: var(--button-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-jump:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    /* Buttons */
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-primary:active, .btn-secondary:active {
+      transform: translateY(1px);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--button-border);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn-secondary[aria-expanded="true"],
+    .btn-secondary.is-active {
+      background-color: var(--secondary-container);
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+    .btn-primary:disabled, .btn-secondary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* SVG Container */
+    .svg-frame {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .svg-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      display: block;
+    }
+    svg.diagram {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Dramatis Personae (Max 5, button reveals hidden text) */
+    .persona-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .persona-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .persona-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .persona-identity {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background-color: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .persona-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .persona-bio {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      line-height: 1.55;
+      animation: fadeIn var(--dur-short) var(--ease-out);
+    }
+    .persona-bio[hidden] {
+      display: none;
+    }
+    .persona-motivation {
+      margin-top: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Section 1: Scenes, Prosody & HOTS MCQs */
+    .scenes-stack {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .scene-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+    .scene-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .scene-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.3rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .timestamp-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      background-color: var(--tertiary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .scene-context {
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 68ch;
+    }
+    .gap-marker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--secondary);
+      background-color: var(--secondary-container);
+      padding: 0 var(--space-xs);
+      border-radius: var(--badge-radius);
+    }
+    .prosody-box {
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--primary-container);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .prosody-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+    .prosody-quote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .prosody-tip {
+      font-size: 0.925rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .hots-stem {
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0;
+      font-size: 1.025rem;
+    }
+    .mcq-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    @container (max-width: 620px) {
+      .mcq-options {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .mcq-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--button-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .mcq-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .mcq-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background-color: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+    .mcq-btn.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .mcq-btn.is-correct .mcq-letter {
+      background-color: var(--positive);
+      color: var(--on-primary);
+    }
+    .mcq-btn.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .mcq-btn.is-wrong .mcq-letter {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+    .feedback-panel {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      animation: fadeIn var(--dur-short) var(--ease-out);
+    }
+    .feedback-panel[hidden] { display: none; }
+    .feedback-panel.is-positive {
+      background-color: var(--positive-container);
+      border-left: 3px solid var(--positive);
+    }
+    .feedback-panel.is-error {
+      background-color: var(--error-container);
+      border-left: 3px solid var(--error);
+    }
+
+    /* Section 2: Lexical Architecture */
+    .lex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .lex-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .lex-phrase {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: var(--secondary);
+      margin: 0;
+    }
+    .lex-quote {
+      font-style: italic;
+      color: var(--on-surface);
+      background-color: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      margin: 0;
+    }
+    .lex-block-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+    .lex-watchout {
+      background-color: var(--warning-container);
+      border-left: 3px solid var(--warning);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      margin-top: auto;
+    }
+
+    /* Section 3: Scrambled Chip Bank & Adaptive Gap-Fill */
+    .chip-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .chip-item {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .chip-item:hover {
+      background-color: var(--primary-container);
+    }
+    .chip-item.is-used {
+      background-color: var(--secondary-container);
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .summary-prose {
+      font-family: var(--font-body);
+      font-size: 1.025rem;
+      line-height: 2;
+      color: var(--on-surface);
+      margin-bottom: var(--space-lg);
+    }
+    .gap-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .input-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .text-input, .textarea-input {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-button);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      width: 100%;
+      min-height: 44px;
+    }
+    .text-input:focus, .textarea-input:focus {
+      border-color: var(--secondary);
+    }
+    .text-input.is-correct {
+      border-color: var(--positive);
+      background-color: var(--positive-container);
+    }
+    .text-input.is-wrong {
+      border-color: var(--error);
+      background-color: var(--error-container);
+    }
+    .gap-inline-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--secondary);
+      background-color: var(--secondary-container);
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded);
+      border-bottom: 2px solid var(--secondary);
+    }
+    .answer-key-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      margin-top: var(--space-md);
+    }
+    .answer-key-box[hidden] { display: none; }
+    .answer-list {
+      margin: var(--space-sm) 0 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Section 4: Micro-Roleplay & GCSE Q4 Workshop */
+    .split-workshop {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .source-box {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .source-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+    .source-excerpt {
+      font-family: var(--font-headline);
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      margin: 0;
+    }
+    .method-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .method-compare-panel {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .method-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-sm);
+    }
+
+    .roleplay-panel {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .timer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .timer-readout {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1.5rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .checklist-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .check-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: var(--card-border);
+    }
+    .check-badge.is-met {
+      background-color: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .model-answer-box {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .model-answer-box[hidden] { display: none; }
+    .mark-hedging {
+      background-color: var(--tertiary-container);
+      color: var(--on-surface);
+      padding: 0 var(--space-xs);
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+    }
+    .mark-colloc {
+      background-color: var(--secondary-container);
+      color: var(--secondary);
+      padding: 0 var(--space-xs);
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+    }
+
+    /* Section 5: Plain-Text Rubric */
+    .rubric-pre {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      white-space: pre-wrap;
+      overflow-x: auto;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .status-msg {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 820px) {
+      .hero-layout,
+      .split-workshop,
+      .method-cols {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-lg);
+      }
+      .metrics-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .figure-card, .scene-card, .persona-card, .lex-card, .source-box {
+        padding: var(--space-md);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING HEADER & OVERVIEW -->
+    <header aria-label="Dossier Header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">FILM DOSSIER</span>
+          <span class="dossier-meta">THE GILDED AGE S01E01 &middot; 01:02:10&ndash;01:07:10 &middot; 50 MIN</span>
+        </div>
+        <span class="dossier-meta">LEVEL B2+&ndash; &middot; GCSE PAPER 2 Q4 (AO3)</span>
+      </div>
+
+      <h1 class="title">Old Money Rules vs. New Money Ambition on East 61st Street</h1>
+      <p class="standfirst">Five pivotal minutes from <em>The Gilded Age</em> (&ldquo;Never the New&rdquo;) paired with Liz Kocan&rsquo;s <em>Decider</em> recap to train your ear for hidden motives, natural collocations, and 16-mark comparative exam writing.</p>
+
+      <div class="hero-layout">
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="dossier-meta">SPATIAL CONTEXT &middot; 1882 MANHATTAN</span>
+          </div>
+          <p style="margin: 0 0 var(--space-sm); font-size: 0.95rem;">
+            Imagine two rival worlds separated by a single stretch of asphalt. On one side sits a guarded Old New York brownstone; directly across the avenue, railroad billions are buying a limestone palace—and a clash of values is about to spill onto the sidewalk.
+          </p>
+          <div class="svg-frame" style="margin-top: var(--space-sm);">
+            <svg class="diagram" viewBox="0 0 680 230" role="img" aria-label="Cross-section schematic of East 61st Street showing the Van Rhijn Brownstone facing 801 Fifth Avenue">
+              <!-- Ground & Street -->
+              <rect x="0" y="182" width="680" height="48" fill="var(--surface-container)" />
+              <line x1="0" y1="182" x2="680" y2="182" stroke="var(--outline)" stroke-width="1.5" />
+
+              <!-- Van Rhijn Brownstone (Left) -->
+              <rect x="24" y="42" width="196" height="140" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <polygon points="18,42 122,14 226,42" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="122" y="34" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-primary)" font-weight="600">OLD NEW YORK (EST. 1674)</text>
+              <!-- Windows -->
+              <rect x="44" y="62" width="32" height="42" fill="var(--secondary-container)" stroke="var(--outline)" stroke-width="1" />
+              <rect x="106" y="62" width="32" height="42" fill="var(--secondary-container)" stroke="var(--outline)" stroke-width="1" />
+              <rect x="168" y="62" width="32" height="42" fill="var(--secondary-container)" stroke="var(--outline)" stroke-width="1" />
+              <rect x="44" y="120" width="32" height="42" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" />
+              <rect x="168" y="120" width="32" height="42" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" />
+              <!-- Door -->
+              <rect x="104" y="126" width="36" height="56" fill="var(--primary)" />
+              <text x="122" y="202" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Van Rhijn House</text>
+              <text x="122" y="217" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Agnes, Ada &amp; Marian</text>
+
+              <!-- Center Street & Crossing -->
+              <line x1="255" y1="182" x2="425" y2="182" stroke="var(--primary-container)" stroke-width="5" />
+              <path d="M 140 165 Q 340 118 525 162" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="5 4" />
+              <polygon points="525,162 515,156 518,166" fill="var(--secondary)" />
+              <rect x="256" y="84" width="168" height="44" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1" />
+              <text x="340" y="103" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="var(--on-primary-container)">MARIAN CROSSES OVER</text>
+              <text x="340" y="119" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="var(--on-primary-container)">Fake headache &rarr; 01:07:17</text>
+              <text x="340" y="202" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--tertiary)">EAST 61ST STREET</text>
+              <text x="340" y="217" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">Carpet rolled across sidewalk</text>
+
+              <!-- Russell Mansion (Right) -->
+              <rect x="448" y="30" width="208" height="152" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <rect x="442" y="20" width="220" height="22" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="552" y="35" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-primary)" font-weight="600">801 FIFTH AVE (NEW MONEY)</text>
+              <!-- Grand Windows -->
+              <rect x="466" y="56" width="34" height="46" fill="var(--tertiary-container)" stroke="var(--outline)" stroke-width="1" />
+              <rect x="514" y="56" width="34" height="46" fill="var(--tertiary-container)" stroke="var(--outline)" stroke-width="1" />
+              <rect x="562" y="56" width="34" height="46" fill="var(--tertiary-container)" stroke="var(--outline)" stroke-width="1" />
+              <rect x="610" y="56" width="30" height="46" fill="var(--tertiary-container)" stroke="var(--outline)" stroke-width="1" />
+              <!-- Ballroom Entrance -->
+              <rect x="528" y="120" width="48" height="62" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1" />
+              <rect x="466" y="120" width="42" height="44" fill="var(--tertiary-container)" stroke="var(--outline)" stroke-width="1" />
+              <rect x="596" y="120" width="42" height="44" fill="var(--tertiary-container)" stroke="var(--outline)" stroke-width="1" />
+              <text x="552" y="202" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">The Russell Palace</text>
+              <text x="552" y="217" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Bertha, George &amp; Gladys</text>
+            </svg>
+            <span class="svg-caption">Diagram: Spatial power dynamic during 01:02:10&ndash;01:07:10. Source: Episode 1.1 Script &amp; Decider Recap.</span>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-tile">
+            <span class="metric-label">Session Pacing</span>
+            <span class="metric-value">50 min</span>
+            <span class="metric-note">5 structured modules</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Exam Focus</span>
+            <span class="metric-value">16 Marks</span>
+            <span class="metric-note">GCSE Paper 2 Q4 (AO3)</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Scene Mastery</span>
+            <span class="metric-value" id="stat-mcq-score">0 / 4</span>
+            <span class="metric-note">HOTS subtext checks</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Syntax Retrieval</span>
+            <span class="metric-value" id="stat-gap-score">0 / 6</span>
+            <span class="metric-note">Adapted summary gaps</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-strip" aria-label="Dossier Sections">
+        <div class="nav-links">
+          <button type="button" class="nav-jump" onclick="jumpToSection('sec-personas')">00 Cast</button>
+          <button type="button" class="nav-jump" onclick="jumpToSection('sec-scenes')">01 Scenes</button>
+          <button type="button" class="nav-jump" onclick="jumpToSection('sec-lexis')">02 Lexis</button>
+          <button type="button" class="nav-jump" onclick="jumpToSection('sec-gaps')">03 Summary</button>
+          <button type="button" class="nav-jump" onclick="jumpToSection('sec-q4')">04 Q4 &amp; Roleplay</button>
+          <button type="button" class="nav-jump" onclick="jumpToSection('sec-rubric')">05 Rubric</button>
+        </div>
+        <div class="action-row">
+          <button type="button" class="btn-secondary btn-sm" onclick="exportDossierWork()">Export Notes (.txt)</button>
+          <button type="button" class="btn-secondary btn-sm" id="btn-reset-all" onclick="handleResetClick(this)">Reset Progress</button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- DRAMATIS PERSONAE -->
+    <section id="sec-personas" aria-labelledby="heading-personas">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">00 &middot; CAST BRIEFING</span>
+          <span class="dossier-meta">DRAMATIS PERSONAE &middot; ~3 MIN</span>
+        </div>
+        <span class="dossier-meta" id="persona-progress">0 / 5 REVEALED</span>
+      </div>
+      <h2 class="section-title" id="heading-personas">Five players, two competing playbooks</h2>
+      <p class="section-deck">Click the button beside each name to reveal who they are, how they connect, and what they are secretly chasing in this 5-minute clip.</p>
+
+      <div class="persona-grid">
+        <article class="persona-card">
+          <div class="persona-header">
+            <div class="persona-identity">
+              <span class="index-num">01</span>
+              <h3 class="persona-name">Marian Brook</h3>
+            </div>
+            <button type="button" class="btn-secondary btn-sm" id="btn-persona-marian" aria-expanded="false" aria-controls="bio-marian" onclick="togglePersona('marian', this)">Reveal bio</button>
+          </div>
+          <div class="persona-bio" id="bio-marian" hidden>
+            Newly arrived from Pennsylvania with only $30 after her father died, Marian lives under her aunts&rsquo; strict roof. Think of her as someone forced to join an ultra-exclusive group chat whose rules she finds outdated.
+            <div class="persona-motivation">Hidden drive: Wants independence, curiosity, and real connection—even if it means slipping out behind Agnes&rsquo;s back.</div>
+          </div>
+        </article>
+
+        <article class="persona-card">
+          <div class="persona-header">
+            <div class="persona-identity">
+              <span class="index-num">02</span>
+              <h3 class="persona-name">Ada Brook</h3>
+            </div>
+            <button type="button" class="btn-secondary btn-sm" id="btn-persona-ada" aria-expanded="false" aria-controls="bio-ada" onclick="togglePersona('ada', this)">Reveal bio</button>
+          </div>
+          <div class="persona-bio" id="bio-ada" hidden>
+            Agnes&rsquo;s gentler unmarried sister, who invited Marian to New York and depends financially on the Van Rhijn household. She acts like a peacekeeper caught between two stubborn personalities.
+            <div class="persona-motivation">Hidden drive: Hopes to protect Marian from Agnes&rsquo;s bitterness while quietly encouraging her niece&rsquo;s moral compass.</div>
+          </div>
+        </article>
+
+        <article class="persona-card">
+          <div class="persona-header">
+            <div class="persona-identity">
+              <span class="index-num">03</span>
+              <h3 class="persona-name">Agnes van Rhijn</h3>
+            </div>
+            <button type="button" class="btn-secondary btn-sm" id="btn-persona-agnes" aria-expanded="false" aria-controls="bio-agnes" onclick="togglePersona('agnes', this)">Reveal bio</button>
+          </div>
+          <div class="persona-bio" id="bio-agnes" hidden>
+            The fierce gatekeeper of Old New York, proud of her 1674 Livingston roots and still furious at her late brother Henry for squandering the family inheritance. She guards the social border like a strict moderator banning new accounts.
+            <div class="persona-motivation">Hidden drive: Refuses to let &ldquo;new money&rdquo; outsiders or rebellious cleverness threaten the traditions she sacrificed for.</div>
+          </div>
+        </article>
+
+        <article class="persona-card">
+          <div class="persona-header">
+            <div class="persona-identity">
+              <span class="index-num">04</span>
+              <h3 class="persona-name">Bertha Russell</h3>
+            </div>
+            <button type="button" class="btn-secondary btn-sm" id="btn-persona-bertha" aria-expanded="false" aria-controls="bio-bertha" onclick="togglePersona('bertha', this)">Reveal bio</button>
+          </div>
+          <div class="persona-bio" id="bio-bertha" hidden>
+            The relentless strategist behind the brand-new mansion at 801 Fifth Avenue, hosting an &ldquo;at home&rdquo; reception to force Old New York to notice her family. She treats society like a high-stakes championship she refuses to lose.
+            <div class="persona-motivation">Hidden drive: Wants elite validation on her own terms—and controls every family milestone, including Gladys&rsquo;s debut, to win it.</div>
+          </div>
+        </article>
+
+        <article class="persona-card">
+          <div class="persona-header">
+            <div class="persona-identity">
+              <span class="index-num">05</span>
+              <h3 class="persona-name">George Russell</h3>
+            </div>
+            <button type="button" class="btn-secondary btn-sm" id="btn-persona-george" aria-expanded="false" aria-controls="bio-george" onclick="togglePersona('george', this)">Reveal bio</button>
+          </div>
+          <div class="persona-bio" id="bio-george" hidden>
+            A ruthless railroad tycoon who funded the Fifth Avenue palace and backs Bertha&rsquo;s ambitions, though he cares far less about impressing snooty neighbors. He speaks directly and backs his daughter Gladys against strict rules.
+            <div class="persona-motivation">Hidden drive: Sees social climbing as secondary to real power, yet softens immediately when his wife and kids push back.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 1: MAIN SCENES, PROSODY CUES & SOCRATIC HOTS EVALUATION -->
+    <section id="sec-scenes" aria-labelledby="heading-scenes">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECTION 01</span>
+          <span class="dossier-meta">MAIN SCENES, PROSODY CUES &amp; HOTS INQUIRY &middot; ~12 MIN</span>
+        </div>
+        <span class="dossier-meta">SUBTEXT &amp; METHOD</span>
+      </div>
+      <h2 class="section-title" id="heading-scenes">Reading what characters leave unsaid</h2>
+      <p class="section-deck">Each scene strips away spoilers with a gap marker so you can test the hidden psychology behind the lines. Try the 3-second vocal cue aloud before locking in your answer.</p>
+
+      <div class="scenes-stack">
+
+        <!-- SCENE 1 -->
+        <article class="scene-card" id="scene-1">
+          <div class="scene-top">
+            <h3 class="scene-heading">Scene 1: Across the Street &amp; Old Grudges</h3>
+            <span class="timestamp-badge">01:02:13 &ndash; 01:03:01</span>
+          </div>
+          <p class="scene-context">
+            Watching party preparations across East 61st Street, Marian tells Ada that Agnes cannot make her dislike the Russells. When Marian asks why Agnes hated her late father so deeply, Ada quietly reveals that <span class="gap-marker">&hellip;</span>
+          </p>
+
+          <div class="prosody-box">
+            <span class="prosody-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12h3l2-7 4 14 3-10 2 5 2-2h4"/></svg>
+              3-Second Vocal Prosody Cue &middot; Mimic Ada (01:02:50)
+            </span>
+            <p class="prosody-quote">&ldquo;He bought <strong>nothing</strong>. He saved <strong>nothing</strong>. He gave <strong>us</strong>, his sisters, <strong>nothing</strong>.&rdquo;</p>
+            <p class="prosody-tip">Drop your pitch slightly on each &ldquo;nothing,&rdquo; and pause half a beat before &ldquo;his sisters&rdquo; so the triple beat lands with quiet, wounded finality rather than shouting.</p>
+          </div>
+
+          <p class="hots-stem">Why does Ada break her explanation into three short, repetitive sentences ending with &ldquo;nothing&rdquo;?</p>
+          <div class="mcq-options" role="group" aria-label="Scene 1 options">
+            <button type="button" class="mcq-btn" onclick="answerMcq(1, 'A', this)">
+              <span class="mcq-letter">A</span>
+              <span>To shift the blame onto Agnes for refusing to forgive her brother quickly.</span>
+            </button>
+            <button type="button" class="mcq-btn" onclick="answerMcq(1, 'B', this)">
+              <span class="mcq-letter">B</span>
+              <span>To defend Henry&rsquo;s spending habits as generous choices made for his daughter&rsquo;s future.</span>
+            </button>
+            <button type="button" class="mcq-btn" onclick="answerMcq(1, 'C', this)">
+              <span class="mcq-letter">C</span>
+              <span>To emphasize how completely Henry&rsquo;s selfishness stripped his sisters of security and home.</span>
+            </button>
+            <button type="button" class="mcq-btn" onclick="answerMcq(1, 'D', this)">
+              <span class="mcq-letter">D</span>
+              <span>To warn Marian that she will inherit nothing unless she obeys Agnes immediately.</span>
+            </button>
+          </div>
+          <div class="feedback-panel" id="mcq-fb-1" hidden></div>
+        </article>
+
+        <!-- SCENE 2 -->
+        <article class="scene-card" id="scene-2">
+          <div class="scene-top">
+            <h3 class="scene-heading">Scene 2: Rolling Out the Carpet &amp; Controlling the Debut</h3>
+            <span class="timestamp-badge">01:04:17 &ndash; 01:05:34</span>
+          </div>
+          <p class="scene-context">
+            As staff unroll a reception carpet across the sidewalk outside 801 Fifth Avenue, Bertha checks on the French chef before dinner. Inside, George asks why Gladys is still kept out of society, and Bertha insists <span class="gap-marker">&hellip;</span>
+          </p>
+
+          <div class="prosody-box">
+            <span class="prosody-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12h3l2-7 4 14 3-10 2 5 2-2h4"/></svg>
+              3-Second Vocal Prosody Cue &middot; Mimic Bertha (01:05:14)
+            </span>
+            <p class="prosody-quote">&ldquo;I wish to present her at a <strong>ball</strong> in <strong>this</strong> house, and I&rsquo;m <strong>not</strong> giving one until I know we can <strong>fill</strong> the rooms.&rdquo;</p>
+            <p class="prosody-tip">Stress &ldquo;ball,&rdquo; &ldquo;this,&rdquo; and &ldquo;fill&rdquo; briskly—keep a crisp, executive rhythm that turns a family milestone into a strategic power move.</p>
+          </div>
+
+          <p class="hots-stem">What does Bertha&rsquo;s refusal to schedule Gladys&rsquo;s debut ball reveal about her underlying priorities?</p>
+          <div class="mcq-options" role="group" aria-label="Scene 2 options">
+            <button type="button" class="mcq-btn" onclick="answerMcq(2, 'A', this)">
+              <span class="mcq-letter">A</span>
+              <span>She worries that Gladys lacks the social confidence needed to host large crowds.</span>
+            </button>
+            <button type="button" class="mcq-btn" onclick="answerMcq(2, 'B', this)">
+              <span class="mcq-letter">B</span>
+              <span>She treats her daughter&rsquo;s social milestone as high-stakes leverage for conquering New York.</span>
+            </button>
+            <button type="button" class="mcq-btn" onclick="answerMcq(2, 'C', this)">
+              <span class="mcq-letter">C</span>
+              <span>She prefers protecting Gladys from the harsh gossip of older Fifth Avenue families.</span>
+            </button>
+            <button type="button" class="mcq-btn" onclick="answerMcq(2, 'D', this)">
+              <span class="mcq-letter">D</span>
+              <span>She doubts that George&rsquo;s fortune can cover two major parties in one month.</span>
+            </button>
+          </div>
+          <div class="feedback-panel" id="mcq-fb-2" hidden></div>
+        </article>
+
+        <!-- SCENE 3 -->
+        <article class="scene-card" id="scene-3">
+          <div class="scene-top">
+            <h3 class="scene-heading">Scene 3: The Strategic Excuse</h3>
+            <span class="timestamp-badge">01:05:38 &ndash; 01:06:02</span>
+          </div>
+          <p class="scene-context">
+            Just as guests are meant to start arriving across the avenue, Marian calmly stands up in the Van Rhijn parlor and asks to go upstairs early, claiming she has <span class="gap-marker">&hellip;</span>
+          </p>
+
+          <div class="prosody-box">
+            <span class="prosody-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12h3l2-7 4 14 3-10 2 5 2-2h4"/></svg>
+              3-Second Vocal Prosody Cue &middot; Mimic Marian (01:05:38)
+            </span>
+            <p class="prosody-quote">&ldquo;I think I may go up and lie down. <strong>I&rsquo;ve got rather a headache.</strong>&rdquo;</p>
+            <p class="prosody-tip">Keep your tone casual and slightly understated—no theatrical groaning—so the excuse slides past naturally without triggering suspicion.</p>
+          </div>
+
+          <p class="hots-stem">Why does Marian invent a mild ailment instead of openly defending her plan to visit the Russells?</p>
+          <div class="mcq-options" role="group" aria-label="Scene 3 options">
+            <button type="button" class="mcq-btn" onclick="answerMcq(3, 'A', this)">
+              <span class="mcq-letter">A</span>
+              <span>She wants to avoid triggering a loud confrontation while secretly keeping her freedom.</span>
+            </button>
+            <button type="button" class="mcq-btn" onclick="answerMcq(3, 'B', this)">
+              <span class="mcq-letter">B</span>
+              <span>She wants to test whether Ada truly believes her excuses about feeling unwell.</span>
+            </button>
+            <button type="button" class="mcq-btn" onclick="answerMcq(3, 'C', this)">
+              <span class="mcq-letter">C</span>
+              <span>She wants to show Agnes that she respects the household rules after dinner.</span>
+            </button>
+            <button type="button" class="mcq-btn" onclick="answerMcq(3, 'D', this)">
+              <span class="mcq-letter">D</span>
+              <span>She wants to hide her fear of facing the Russells&rsquo; wealthy society guests.</span>
+            </button>
+          </div>
+          <div class="feedback-panel" id="mcq-fb-3" hidden></div>
+        </article>
+
+        <!-- SCENE 4 -->
+        <article class="scene-card" id="scene-4">
+          <div class="scene-top">
+            <h3 class="scene-heading">Scene 4: Fear of Clever Rebels</h3>
+            <span class="timestamp-badge">01:06:26 &ndash; 01:07:17</span>
+          </div>
+          <p class="scene-context">
+            After Marian heads upstairs, Ada tries to calm Agnes by promising that Marian is clever and will soon learn the household rules. Agnes fires back that <span class="gap-marker">&hellip;</span> right before Marian slips into the Russells&rsquo; party anyway.
+          </p>
+
+          <div class="prosody-box">
+            <span class="prosody-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12h3l2-7 4 14 3-10 2 5 2-2h4"/></svg>
+              3-Second Vocal Prosody Cue &middot; Mimic Agnes (01:06:32)
+            </span>
+            <p class="prosody-quote">&ldquo;<strong>Revolutions</strong> are launched by <strong>clever</strong> people with <strong>strong</strong> views and <strong>excess</strong> energy.&rdquo;</p>
+            <p class="prosody-tip">Punch &ldquo;Revolutions&rdquo; with sharp authority, then slow down slightly to give equal, ominous weight to &ldquo;clever,&rdquo; &ldquo;strong,&rdquo; and &ldquo;excess.&rdquo;</p>
+          </div>
+
+          <p class="hots-stem">What does Agnes imply by linking &ldquo;clever people&rdquo; to &ldquo;revolutions&rdquo; right after Ada praises Marian&rsquo;s brains?</p>
+          <div class="mcq-options" role="group" aria-label="Scene 4 options">
+            <button type="button" class="mcq-btn" onclick="answerMcq(4, 'A', this)">
+              <span class="mcq-letter">A</span>
+              <span>Agnes recognizes that sharp minds question tradition instead of blindly obeying social gatekeepers.</span>
+            </button>
+            <button type="button" class="mcq-btn" onclick="answerMcq(4, 'B', this)">
+              <span class="mcq-letter">B</span>
+              <span>Agnes recognizes that Marian plans to write political pamphlets attacking Fifth Avenue elites.</span>
+            </button>
+            <button type="button" class="mcq-btn" onclick="answerMcq(4, 'C', this)">
+              <span class="mcq-letter">C</span>
+              <span>Agnes recognizes that Ada is encouraging Marian to leave New York for good.</span>
+            </button>
+            <button type="button" class="mcq-btn" onclick="answerMcq(4, 'D', this)">
+              <span class="mcq-letter">D</span>
+              <span>Agnes recognizes that clever women rarely succeed in finding wealthy husbands in society.</span>
+            </button>
+          </div>
+          <div class="feedback-panel" id="mcq-fb-4" hidden></div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SECTION 2: AUTHENTIC COLLOCATIONS & PRAGMATIC ARCHITECTURE -->
+    <section id="sec-lexis" aria-labelledby="heading-lexis">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECTION 02</span>
+          <span class="dossier-meta">AUTHENTIC COLLOCATIONS &amp; PRAGMATIC ARCHITECTURE &middot; ~10 MIN</span>
+        </div>
+        <span class="dossier-meta">5 TARGET EXPRESSIONS</span>
+      </div>
+      <h2 class="section-title" id="heading-lexis">High-utility phrases for nuance &amp; essay precision</h2>
+      <p class="section-deck">These five verbatim expressions appear right inside the 5-minute clip. Study their real-world vibe and watch out for traps that trip up learners in speaking and GCSE writing.</p>
+
+      <div class="lex-grid">
+        <article class="lex-card">
+          <span class="index-num">01 &middot; 01:02:13</span>
+          <h3 class="lex-phrase">take a lot of trouble</h3>
+          <p class="lex-quote">&ldquo;Well, they sure are taking a lot of trouble.&rdquo;</p>
+          <span class="lex-block-title">Real-world vibe &amp; register</span>
+          <p style="margin: 0; font-size: 0.94rem;">Conversational to semi-formal. Signals you notice someone investing huge care or effort into something—often with subtle surprise or side-eye.</p>
+          <div class="lex-watchout">
+            <strong>Watch out!</strong> Never swap <em>take</em> for <em>make</em>! In English, <em>make trouble</em> means causing chaos or picking a fight, whereas <em>take trouble</em> means putting in thoughtful effort.
+          </div>
+        </article>
+
+        <article class="lex-card">
+          <span class="index-num">02 &middot; 01:02:20</span>
+          <h3 class="lex-phrase">feel strongly (about)</h3>
+          <p class="lex-quote">&ldquo;It must seem hard to miss the party, but Agnes feels so very strongly.&rdquo;</p>
+          <span class="lex-block-title">Real-world vibe &amp; register</span>
+          <p style="margin: 0; font-size: 0.94rem;">Versatile everywhere—from everyday chats to top-band GCSE Q4 essays (e.g., &ldquo;Fellowes shows Agnes feels strongly about protecting old-money status&rdquo;).</p>
+          <div class="lex-watchout">
+            <strong>Watch out!</strong> Don&rsquo;t pair <em>feel</em> with <em>heavily</em> or <em>hardly</em>. Stick strictly to <em>strongly</em> or <em>deeply</em>, and always follow with <em>about</em> before a noun or gerund.
+          </div>
+        </article>
+
+        <article class="lex-card">
+          <span class="index-num">03 &middot; 01:02:40</span>
+          <h3 class="lex-phrase">think harshly of</h3>
+          <p class="lex-quote">&ldquo;You mustn&rsquo;t think harshly of Agnes. Her life has not always been easy.&rdquo;</p>
+          <span class="lex-block-title">Real-world vibe &amp; register</span>
+          <p style="margin: 0; font-size: 0.94rem;">Thoughtful and diplomatic. Far sharper for exam evaluation than basic verbs like &ldquo;hate&rdquo; or &ldquo;judge,&rdquo; because it implies overly strict moral judgment.</p>
+          <div class="lex-watchout">
+            <strong>Watch out!</strong> Use the preposition <em>of</em>, never <em>on</em> or <em>to</em> (not <em>*think harshly on her</em>). Also avoid using <em>harshly</em> for physical pain; it fits attitudes and criticism.
+          </div>
+        </article>
+
+        <article class="lex-card">
+          <span class="index-num">04 &middot; 01:04:37</span>
+          <h3 class="lex-phrase">have a fit</h3>
+          <p class="lex-quote">&ldquo;Why don&rsquo;t you look in?&rdquo; / &ldquo;Aunt Agnes would have a fit.&rdquo;</p>
+          <span class="lex-block-title">Real-world vibe &amp; register</span>
+          <p style="margin: 0; font-size: 0.94rem;">Punchy, informal idiom meaning &ldquo;lose her temper&rdquo; or &ldquo;explode in shock.&rdquo; Great in spoken roleplay or breezy commentary like Kocan&rsquo;s <em>Decider</em> recap.</p>
+          <div class="lex-watchout">
+            <strong>Watch out!</strong> Too casual for your own analytical voice in a GCSE essay! Either put it in quotation marks as evidence or upgrade it to &ldquo;react with outrage.&rdquo;
+          </div>
+        </article>
+
+        <article class="lex-card">
+          <span class="index-num">05 &middot; 01:06:32</span>
+          <h3 class="lex-phrase">launch a revolution</h3>
+          <p class="lex-quote">&ldquo;Revolutions are launched by clever people with strong views and excess energy.&rdquo;</p>
+          <span class="lex-block-title">Real-world vibe &amp; register</span>
+          <p style="margin: 0; font-size: 0.94rem;">Dramatic, high-impact collocation. Turns a domestic rule-break into a full-scale historical threat—ideal for analyzing hyperbole and tone.</p>
+          <div class="lex-watchout">
+            <strong>Watch out!</strong> <em>Launch</em> works with big initiatives (<em>launch a revolution, a campaign, a startup</em>), never small personal arguments (not <em>*launch a fight</em>).
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SCRAMBLED CHIP BANK & ADAPTIVE GAPPED SUMMARY -->
+    <section id="sec-gaps" aria-labelledby="heading-gaps">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECTION 03</span>
+          <span class="dossier-meta">EFFORTFUL RETRIEVAL &amp; SYNTACTIC PERTURBATION &middot; ~10 MIN</span>
+        </div>
+        <span class="dossier-meta">GRAMMATICAL ADAPTATION MANDATORY</span>
+      </div>
+      <h2 class="section-title" id="heading-gaps">Adapt the base phrases to fit the grammar</h2>
+      <p class="section-deck">
+        Every chip below is in its base form—copying and pasting directly will break the sentence. <strong>Grammatical adaptation is mandatory:</strong> adjust tense, agreement, participles, gerunds, modals, or passive voice to fit each clause cleanly. Click any chip to copy its base form into the next empty gap, then reshape it.
+      </p>
+
+      <div class="figure-card">
+        <span class="dossier-meta" style="display: block; margin-bottom: var(--space-sm);">SCRAMBLED CHIP BANK (CLICK A CHIP TO INSERT INTO NEXT EMPTY BOX)</span>
+        <div class="chip-bank" role="group" aria-label="Scrambled vocabulary chips">
+          <button type="button" class="chip-item" onclick="insertChip('launch a revolution', this)">launch a revolution</button>
+          <button type="button" class="chip-item" onclick="insertChip('have a fit', this)">have a fit</button>
+          <button type="button" class="chip-item" onclick="insertChip('feel strongly', this)">feel strongly</button>
+          <button type="button" class="chip-item" onclick="insertChip('think harshly of', this)">think harshly of</button>
+          <button type="button" class="chip-item" onclick="insertChip('take a lot of trouble', this)">take a lot of trouble</button>
+          <button type="button" class="chip-item" onclick="insertChip('fill the rooms', this)">fill the rooms</button>
+        </div>
+
+        <p class="summary-prose">
+          As evening settles over East 61st Street, Marian watches the Russells <span class="gap-inline-tag">(1)</span> to lay a carpet across the sidewalk for their debut reception. Inside the brownstone, Ada explains why her sister <span class="gap-inline-tag">(2)</span> against welcoming newcomers, urging Marian not <span class="gap-inline-tag">(3)</span> Agnes once she learns how Henry Brook gambled away the sisters&rsquo; security. Across the avenue, Bertha refuses to let Gladys come out socially until she is sure of <span class="gap-inline-tag">(4)</span> with Manhattan&rsquo;s elite names. Knowing that Agnes <span class="gap-inline-tag">(5)</span> if she attended openly, Marian invents a headache and sneaks across the street anyway—ironically proving Agnes right when she warns Ada that quiet rules collapse whenever <span class="gap-inline-tag">(6)</span> by clever young rebels.
+        </p>
+
+        <div class="gap-inputs-grid">
+          <div class="input-group">
+            <label class="input-label" for="gap-1">Gap (1) &middot; after &ldquo;watches the Russells&rdquo;</label>
+            <input type="text" id="gap-1" class="text-input" autocomplete="off" placeholder="Adapt base phrase…" oninput="saveGapDraft(1, this.value)">
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="gap-2">Gap (2) &middot; 3rd-person singular present</label>
+            <input type="text" id="gap-2" class="text-input" autocomplete="off" placeholder="Adapt base phrase…" oninput="saveGapDraft(2, this.value)">
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="gap-3">Gap (3) &middot; after &ldquo;urging Marian not&rdquo;</label>
+            <input type="text" id="gap-3" class="text-input" autocomplete="off" placeholder="Adapt base phrase…" oninput="saveGapDraft(3, this.value)">
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="gap-4">Gap (4) &middot; gerund after &ldquo;sure of&rdquo;</label>
+            <input type="text" id="gap-4" class="text-input" autocomplete="off" placeholder="Adapt base phrase…" oninput="saveGapDraft(4, this.value)">
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="gap-5">Gap (5) &middot; conditional (&ldquo;if she attended&rdquo;)</label>
+            <input type="text" id="gap-5" class="text-input" autocomplete="off" placeholder="Adapt base phrase…" oninput="saveGapDraft(5, this.value)">
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="gap-6">Gap (6) &middot; plural + passive (&ldquo;by clever…&rdquo;)</label>
+            <input type="text" id="gap-6" class="text-input" autocomplete="off" placeholder="Adapt base phrase…" oninput="saveGapDraft(6, this.value)">
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn-primary" onclick="checkGaps()">Check Adapted Answers</button>
+          <button type="button" class="btn-secondary" id="btn-toggle-key" aria-expanded="false" aria-controls="gap-answer-key" onclick="toggleAnswerKey(this)">Reveal Answer Key &amp; Tips</button>
+          <span class="status-msg" id="gap-status-msg" aria-live="polite"></span>
+        </div>
+
+        <div class="answer-key-box" id="gap-answer-key" hidden>
+          <span class="dossier-meta">DELAYED ANSWER KEY &amp; GRAMMAR TIPS</span>
+          <ol class="answer-list">
+            <li><strong>taking a lot of trouble</strong> — After perception verbs like <em>watch / see / hear + object</em>, use the bare <em>-ing</em> participle to show an action in progress.</li>
+            <li><strong>feels strongly</strong> (or <em>feels so strongly</em>) — Present-tense narrative summary requires the 3rd-person singular <em>-s</em> on <em>her sister feels</em>.</li>
+            <li><strong>to think harshly of</strong> — After reporting verbs like <em>urge someone (not)</em>, English requires the full <em>to</em>-infinitive.</li>
+            <li><strong>filling the rooms</strong> — Prepositions like <em>of</em> always trigger a gerund (<em>-ing</em> noun form), never a bare infinitive.</li>
+            <li><strong>would have a fit</strong> — Second conditional hypothetical (<em>if she attended…</em>) pairs past simple in the <em>if</em>-clause with <em>would + base verb</em> in the main clause.</li>
+            <li><strong>revolutions are launched</strong> — Because the agent follows <em>by clever young rebels</em>, shift to the passive voice and pluralize <em>revolution</em> to match Agnes&rsquo;s general rule.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: LIVE MICRO-ROLEPLAY & GCSE PAPER 2 Q4 WORKSHOP -->
+    <section id="sec-q4" aria-labelledby="heading-q4">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECTION 04</span>
+          <span class="dossier-meta">LIVE ROLEPLAY (3 MIN) &amp; GCSE PAPER 2 Q4 TRANSFER TASK (20 MIN)</span>
+        </div>
+        <span class="dossier-meta">AO3 &middot; 16 MARKS</span>
+      </div>
+      <h2 class="section-title" id="heading-q4">Speak under pressure, then compare two writers&rsquo; methods</h2>
+      <p class="section-deck">First, test the collocations aloud in a 3-minute negotiation. Then step into the GCSE Paper 2 Q4 seat: compare Julian Fellowes&rsquo; dramatic screenplay against Liz Kocan&rsquo;s punchy <em>Decider</em> recap.</p>
+
+      <!-- PART A: LIVE MICRO-ROLEPLAY -->
+      <div class="roleplay-panel">
+        <div class="timer-row">
+          <div>
+            <span class="dossier-meta" style="color: var(--tertiary);">PART A &middot; LIVE MICRO-ROLEPLAY (3 MINS)</span>
+            <h3 style="font-family: var(--font-headline); font-weight: 600; font-size: 1.25rem; margin: var(--space-xs) 0 0;">The Banned Launch Party</h3>
+          </div>
+          <div class="action-row">
+            <span class="timer-readout" id="rp-timer">03:00</span>
+            <button type="button" class="btn-secondary btn-sm" id="rp-toggle-btn" onclick="toggleTimer('rp')">Start 3:00 Timer</button>
+            <button type="button" class="btn-secondary btn-sm" onclick="resetTimer('rp')">Reset</button>
+          </div>
+        </div>
+        <p style="margin: 0 0 var(--space-sm); font-size: 0.96rem;">
+          <strong>Your dilemma:</strong> An older relative or team captain has banned your household from attending a rival creator&rsquo;s huge launch event because of past drama. Deliver a 60&ndash;90 second spoken response deciding whether to sneak out like Marian or confront them calmly.
+        </p>
+        <p style="margin: 0 0 var(--space-sm); font-size: 0.93rem; color: var(--secondary); font-weight: 600;">
+          Speaking target: Use at least 2 expressions from Section 2 (e.g., <em>feel strongly</em>, <em>think harshly of</em>, <em>have a fit</em>, <em>take a lot of trouble</em>, <em>launch a revolution</em>) plus one calm hedging phrase (<em>It seems to me…</em>).
+        </p>
+        <div class="action-row">
+          <button type="button" class="btn-secondary btn-sm" id="btn-rp-check" onclick="toggleRoleplayDone(this)">Mark Spoken Roleplay Complete</button>
+          <span class="status-msg" id="rp-status"></span>
+        </div>
+      </div>
+
+      <!-- PART B: GCSE PAPER 2 SECTION A Q4 COMPARATIVE WORKSHOP -->
+      <div class="figure-card" style="margin-bottom: var(--space-lg);">
+        <span class="dossier-meta" style="color: var(--secondary);">PART B &middot; GCSE PAPER 2 SECTION A: QUESTION 4 (AO3 &middot; 16 MARKS &middot; 20 MINS)</span>
+        <h3 style="font-family: var(--font-headline); font-weight: 600; font-size: 1.35rem; margin: var(--space-xs) 0 var(--space-sm);">
+          Compare how both writers convey their differing attitudes toward Old New York and New Money
+        </h3>
+        <p style="margin: 0 0 var(--space-md); font-size: 0.95rem;">
+          For Q4, you are marked on <strong>AO3</strong>: comparing writers&rsquo; differing ideas, attitudes, values, and tones, and evaluating the <strong>explicit methods</strong> (rhetoric, anecdotes, humor, structure) they use to communicate them.
+        </p>
+
+        <!-- SVG 2: Comparative Tone & Method Diagram -->
+        <div class="svg-frame" style="margin-bottom: var(--space-lg);">
+          <svg class="diagram" viewBox="0 0 680 185" role="img" aria-label="Comparison chart of Source A (Julian Fellowes Script) versus Source B (Liz Kocan Recap) across Tone, Rhetoric, Humor, and Structure">
+            <rect x="0" y="0" width="680" height="185" fill="var(--surface-container-low)" />
+            <text x="16" y="24" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface-variant)">AO3 METHOD &amp; PERSPECTIVE SPECTRUM</text>
+
+            <!-- Source A Track -->
+            <rect x="16" y="38" width="316" height="132" rx="4" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="1.2" />
+            <text x="28" y="58" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="var(--secondary)">SOURCE A &middot; JULIAN FELLOWES (SCRIPT 1.1)</text>
+            <text x="28" y="80" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Tone: Earnest, tense, empathetic yet guarded</text>
+            <text x="28" y="102" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface)">&bull; Rhetoric: Triple anaphora (&ldquo;nothing&hellip; nothing&rdquo;)</text>
+            <text x="28" y="122" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface)">&bull; Detail: Family farm loss; sidewalk carpet</text>
+            <text x="28" y="142" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface)">&bull; Structure: Parallel cross-cutting between houses</text>
+            <text x="28" y="160" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">Invites sympathy for both sides&rsquo; pressures</text>
+
+            <!-- Source B Track -->
+            <rect x="348" y="38" width="316" height="132" rx="4" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.2" />
+            <text x="360" y="58" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="var(--tertiary)">SOURCE B &middot; LIZ KOCAN (DECIDER RECAP)</text>
+            <text x="360" y="80" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Tone: Wry, irreverent, brisk pop-culture satire</text>
+            <text x="360" y="102" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface)">&bull; Rhetoric: Direct address (&ldquo;How very middle class&rdquo;)</text>
+            <text x="360" y="122" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface)">&bull; Humor: Anachronisms (NYC $1 pizza; Queer Eye)</text>
+            <text x="360" y="142" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface)">&bull; Structure: Punchy commentary + witty asides</text>
+            <text x="360" y="160" font-family="Geist Mono, monospace" font-size="10" fill="var(--tertiary)">Mocks elite snobbery from an outsider lens</text>
+          </svg>
+        </div>
+
+        <!-- Side-by-side Sources -->
+        <div class="split-workshop">
+          <div class="source-box">
+            <span class="source-tag">SOURCE A &middot; JULIAN FELLOWES (1.1 SCRIPT, 01:02:10&ndash;01:07:10)</span>
+            <p class="source-excerpt">
+              <strong>ADA:</strong> &ldquo;He sold our family farms. He sold the house where we were born and where we had lived for a century and a half&hellip; He bought nothing. He saved nothing. He gave us, his sisters, nothing.&rdquo;<br><br>
+              <strong>BERTHA:</strong> &ldquo;I wish to present her at a ball in this house, and I&rsquo;m not giving one until I know we can fill the rooms.&rdquo;<br><br>
+              <strong>AGNES:</strong> &ldquo;Revolutions are launched by clever people with strong views and excess energy.&rdquo;
+            </p>
+          </div>
+          <div class="source-box">
+            <span class="source-tag">SOURCE B &middot; LIZ KOCAN (DECIDER RECAP, &ldquo;NEVER THE NEW&rdquo;)</span>
+            <p class="source-excerpt">
+              &ldquo;The dichotomy that&rsquo;s presented in greater detail here is of the old rich and the new rich. Don&rsquo;t think there&rsquo;s a difference between two kinds of rich? How very middle class of you.&rdquo;<br><br>
+              &ldquo;Even in 1882, a New York slice cost a dollar, so Marion knows she&rsquo;s screwed&hellip; Though Agnes has forbade anyone from their family from attending the Russell&rsquo;s party, with Peggy&rsquo;s help Marion sneaks out of the house to attend.&rdquo;
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Method Explorer -->
+        <span class="dossier-meta" style="display: block; margin-bottom: var(--space-sm);">INTERACTIVE METHOD EXPLORER &middot; CLICK TO COMPARE HOW BOTH WRITERS USE EACH TOOL</span>
+        <div class="method-tabs" role="tablist" aria-label="Compare writer methods">
+          <button type="button" class="btn-secondary btn-sm is-active" role="tab" aria-selected="true" onclick="selectMethod('rhetoric', this)">Rhetoric &amp; Repetition</button>
+          <button type="button" class="btn-secondary btn-sm" role="tab" aria-selected="false" onclick="selectMethod('anecdotes', this)">Anecdotes &amp; Detail</button>
+          <button type="button" class="btn-secondary btn-sm" role="tab" aria-selected="false" onclick="selectMethod('humor', this)">Humor &amp; Irony</button>
+          <button type="button" class="btn-secondary btn-sm" role="tab" aria-selected="false" onclick="selectMethod('structure', this)">Structure &amp; Pacing</button>
+        </div>
+        <div class="method-compare-panel" id="method-detail-panel"></div>
+
+        <!-- Productive Transfer Writing Box -->
+        <div class="timer-row" style="margin-top: var(--space-lg);">
+          <div>
+            <span class="dossier-meta" style="color: var(--tertiary);">PRODUCTIVE TRANSFER TASK &middot; WRITE YOUR COMPARATIVE RESPONSE</span>
+            <p style="margin: var(--space-xs) 0 0; font-size: 0.94rem;">
+              Write 2&ndash;3 comparative paragraphs answering the Q4 prompt above. Include <strong>modal hedging</strong> (<em>seems to be, is expected to, could reasonably, appears to</em>), evaluate explicit <strong>methods</strong>, and weave in at least <strong>2 collocations</strong> from Section 2.
+            </p>
+          </div>
+          <div class="action-row">
+            <span class="timer-readout" id="q4-timer">20:00</span>
+            <button type="button" class="btn-secondary btn-sm" id="q4-toggle-btn" onclick="toggleTimer('q4')">Start 20:00 Timer</button>
+            <button type="button" class="btn-secondary btn-sm" onclick="resetTimer('q4')">Reset</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="q4-draft">Your GCSE Paper 2 Q4 Comparative Analysis</label>
+          <textarea id="q4-draft" class="textarea-input" rows="8" placeholder="Start comparing Source A and Source B here—for instance: While Fellowes seems to treat Old New York's bitterness with quiet sympathy, Kocan uses sharp sarcasm to mock both sides…" oninput="updateQ4Metrics(this.value)"></textarea>
+        </div>
+
+        <div class="checklist-row" aria-label="Live analytical skill tracker">
+          <span class="check-badge" id="chk-words">Words: 0 / 150+</span>
+          <span class="check-badge" id="chk-compare">Comparative links</span>
+          <span class="check-badge" id="chk-hedging">Modal hedging</span>
+          <span class="check-badge" id="chk-methods">Explicit methods</span>
+          <span class="check-badge" id="chk-colloc">Target collocations</span>
+        </div>
+
+        <div class="action-row" style="margin-top: var(--space-md);">
+          <button type="button" class="btn-primary" id="btn-model-answer" aria-expanded="false" aria-controls="q4-model-box" onclick="toggleModelAnswer(this)">Reveal Grade 8&ndash;9 Model Answer</button>
+        </div>
+
+        <div class="model-answer-box" id="q4-model-box" hidden>
+          <span class="dossier-meta" style="color: var(--secondary);">TARGET-LEVEL EXEMPLAR (B2+&ndash;C1 / GCSE GRADE 8&ndash;9)</span>
+          <p style="margin: var(--space-sm) 0 0; font-size: 0.97rem; line-height: 1.65;">
+            Both writers explore the clash between Old New York and wealthy newcomers, yet their attitudes and tones diverge sharply. In Source A, Julian Fellowes <span class="mark-hedging">appears to adopt</span> a sympathetic, dramatic perspective that treats emotional wounds seriously. Through Ada&rsquo;s painful anecdote about Henry selling &ldquo;our family farms,&rdquo; Fellowes uses triple rhetorical repetition (&ldquo;bought nothing&hellip; saved nothing&hellip; gave us&hellip; nothing&rdquo;) to show why Agnes <span class="mark-colloc">feels strongly</span> about protecting her security, urging viewers not to <span class="mark-colloc">think harshly of</span> her rigidity. Structurally, Fellowes cross-cuts between the quiet brownstone and Bertha&rsquo;s bustling preparations—where staff <span class="mark-colloc">take a lot of trouble</span> over a sidewalk carpet—to build unspoken tension, culminating in Agnes&rsquo;s warning that <span class="mark-colloc">revolutions are launched</span> by clever outsiders.
+          </p>
+          <p style="margin: var(--space-sm) 0 0; font-size: 0.97rem; line-height: 1.65;">
+            Conversely, in Source B, Liz Kocan <span class="mark-hedging">seems to be</span> playfully skeptical of elite drama, using brisk satire to deflate both camps. Rather than mirroring Fellowes&rsquo; stately dialogue, Kocan deploys direct rhetorical mockery—asking readers, &ldquo;Don&rsquo;t think there&rsquo;s a difference between two kinds of rich? How very middle class of you&rdquo;—to expose society&rsquo;s absurdity. Her anachronistic humor about &ldquo;a New York slice&rdquo; costing a dollar <span class="mark-hedging">could reasonably be seen</span> as a method that grounds historical privilege in modern reality. Whereas Fellowes <span class="mark-hedging">is expected to</span> immerse audiences inside characters&rsquo; anxieties, Kocan&rsquo;s conversational asides keep us laughing from the outside looking in.
+          </p>
+          <p style="margin: var(--space-sm) 0 0; font-size: 0.85rem; color: var(--on-surface-variant);">
+            <strong>Key highlights:</strong> <span class="mark-hedging">Amber = Modal hedging</span> &middot; <span class="mark-colloc">Slate = Target collocations</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: GCSE PAPER 2 Q4 ANALYTIC RUBRIC (PLAIN-TEXT FORMAT) -->
+    <section id="sec-rubric" aria-labelledby="heading-rubric">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECTION 05</span>
+          <span class="dossier-meta">GCSE PAPER 2 Q4 (AO3) ANALYTIC RUBRIC</span>
+        </div>
+        <span class="dossier-meta">PLAIN-TEXT BANDS &middot; 1&ndash;16 MARKS</span>
+      </div>
+      <h2 class="section-title" id="heading-rubric">How examiners score your 16-mark comparison</h2>
+      <p class="section-deck">Use this plain-text AO3 rubric to self-assess your Q4 draft before finishing the session.</p>
+
+      <pre class="rubric-pre">GCSE ENGLISH LANGUAGE PAPER 2 — SECTION A: QUESTION 4 (16 MARKS, AO3)
+Task: Compare how the two writers convey their different perspectives and attitudes, evaluating explicit methods.
+
+LEVEL 4 | 13–16 MARKS (Grades 8–9) — Perceptive, Detailed Comparison
+- Compares ideas, attitudes, values, and subtle tonal shifts perceptively across both Source A and Source B.
+- Analyzes how writers' explicit methods (rhetoric, anecdotes, humor, structure, irony) shape reader response.
+- Integrates apt, concise textual references from both sources plus nuanced modal hedging (e.g., "appears to", "could reasonably").
+
+LEVEL 3 | 9–12 MARKS (Grades 5–7) — Clear, Relevant Comparison
+- Identifies clear similarities and differences in both writers' perspectives and attitudes.
+- Clearly explains how named methods (humor, repetition, direct address, contrasting structure) convey those views.
+- Supports points with relevant quotations from both Source A and Source B using steady comparative connectives.
+
+LEVEL 2 | 5–8 MARKS (Grades 3–4) — Some Attempts at Comparison
+- Makes broad or generalized comparisons of what the two writers think or feel about the topic.
+- Mentions basic features or methods, though comments may drift into retelling plot events rather than analyzing effect.
+- Includes occasional references or paraphrases, sometimes imbalanced between Source A and Source B.
+
+LEVEL 1 | 1–4 MARKS (Grades 1–2) — Simple, Limited Awareness
+- Offers simple, isolated comments on one or both texts with minimal direct comparison.
+- Limited or descriptive mention of writers' choices with little explanation of tone or reader impact.</pre>
+
+      <div class="figure-card">
+        <div class="input-group" style="max-width: 360px;">
+          <label class="input-label" for="self-band-select">Self-Assessment Estimate (Based on Rubric)</label>
+          <select id="self-band-select" class="text-input" onchange="saveSelfBand(this.value)">
+            <option value="">Select your current target band…</option>
+            <option value="Level 1 (1–4 Marks)">Level 1 (1&ndash;4 Marks &middot; Grades 1&ndash;2)</option>
+            <option value="Level 2 (5–8 Marks)">Level 2 (5&ndash;8 Marks &middot; Grades 3&ndash;4)</option>
+            <option value="Level 3 (9–12 Marks)">Level 3 (9&ndash;12 Marks &middot; Grades 5&ndash;7)</option>
+            <option value="Level 4 (13–16 Marks)">Level 4 (13&ndash;16 Marks &middot; Grades 8&ndash;9)</option>
+          </select>
+        </div>
+        <p style="margin: var(--space-md) 0 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+          Sources credited: <em>The Gilded Age</em> Season 1, Episode 1 (&ldquo;Never the New&rdquo;) screenplay by Julian Fellowes (01:02:10&ndash;01:07:10) and episode recap by Liz Kocan in <em>Decider</em>.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const MCQ_DATA = {
+      1: {
+        correct: 'C',
+        rationale: `Correct! Ada isn't defending Henry or attacking Agnes—she uses triple repetition ("bought nothing… saved nothing… gave us… nothing") as emotional rhetoric to help Marian understand how totally Henry wiped out their family home and security.`
+      },
+      2: {
+        correct: 'B',
+        rationale: `Spot on. By holding Gladys's debut hostage until the ballroom can be packed with high-status guests, Bertha turns her daughter's coming-of-age into a strategic weapon to prove the Russells belong.`
+      },
+      3: {
+        correct: 'A',
+        rationale: `Exactly right. Marian knows arguing directly with Agnes will trigger an explosion, so her understated "headache" acts as polite camouflage—preserving peace at the dinner table while letting her slip across the street.`
+      },
+      4: {
+        correct: 'A',
+        rationale: `Nailed it. Agnes's metaphor treats intelligence plus restless energy as dangerous because independent thinkers refuse to accept "that's just how it's done" without questioning the gatekeepers.`
+      }
+    };
+
+    const METHOD_COMPARISON = {
+      rhetoric: {
+        title: `Rhetoric & Repetition`,
+        sourceA: `Julian Fellowes builds persuasive weight through classical rhythm: Ada's triple anaphora ("bought nothing… saved nothing… gave us… nothing") forces Marian—and the audience—to feel the cumulative sting of Henry's betrayal, while Agnes's "Revolutions are launched…" sounds like a solemn maxim.`,
+        sourceB: `Liz Kocan uses snappy, conversational rhetoric—especially direct second-person questions ("Don't think there's a difference between two kinds of rich? How very middle class of you"). Instead of solemn gravity, her rhetoric teases the reader like a sharp friend narrating from the couch.`
+      },
+      anecdotes: {
+        title: `Anecdotes & Cultural Detail`,
+        sourceA: `Fellowes anchors conflict in concrete, inherited memory (the 150-year-old family farms) versus lavish physical status symbols (the carpet laid across the sidewalk, Monsieur Baudin's kitchen drama), showing how both sides obsess over legacy and presentation.`,
+        sourceB: `Kocan translates 1882 luxury into modern New York apartment nostalgia ("subdivided old single family brownstones that now hold no less than 48 units") and $1 pizza jokes—anecdotes that puncture aristocratic pretensions and make the class divide instantly relatable.`
+      },
+      humor: {
+        title: `Humor & Irony`,
+        sourceA: `Humor in the script is dry, character-driven, and laced with dramatic irony: Bertha complains about "bullying" while micromanaging everyone, and Agnes warns about "revolutions" at the exact moment Marian is sneaking out to join one.`,
+        sourceB: `Kocan's humor is overt, punchy, and anachronistic—comparing Stanford White to "the Bobby Berk… doubling down as the Karamo" on "Queer Eye For The Gilded Age." Her irony mocks both Old Money stiffness and New Money desperation.`
+      },
+      structure: {
+        title: `Structure & Pacing`,
+        sourceA: `Fellowes uses cross-cutting between 801 Fifth Avenue and the Van Rhijn brownstone across 01:02:10–01:07:10. Moving from Ada's quiet confession to Bertha's bustling prep and back to Marian's escape creates rising suspense and mirrors the physical divide of East 61st Street.`,
+        sourceB: `Kocan structures her recap chronologically with brisk editorial pivots and parenthetical asides ("(An address that no longer exists in real life, to save you a Google Street View search)"). The rapid pace keeps emotional distance and prioritizes sharp commentary over suspense.`
+      }
+    };
+
+    const GAP_ACCEPTED = {
+      1: ['taking a lot of trouble', 'taking trouble'],
+      2: ['feels strongly', 'feels so strongly', 'feels so very strongly'],
+      3: ['to think harshly of'],
+      4: ['filling the rooms'],
+      5: ['would have a fit'],
+      6: ['revolutions are launched', 'a revolution is launched']
+    };
+
+    let appState = {
+      revealedPersonas: {},
+      mcqAnswers: {},
+      gaps: { 1: '', 2: '', 3: '', 4: '', 5: '', 6: '' },
+      gapsChecked: false,
+      activeMethod: 'rhetoric',
+      roleplayDone: false,
+      q4Draft: '',
+      selfBand: ''
+    };
+
+    const timers = {
+      rp: { remaining: 180, defaultSecs: 180, interval: null, label: 'Start 3:00 Timer' },
+      q4: { remaining: 1200, defaultSecs: 1200, interval: null, label: 'Start 20:00 Timer' }
+    };
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState(appState).catch(() => {});
+      }
+    }
+
+    function jumpToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function togglePersona(key, btn) {
+      const bio = document.getElementById(`bio-${key}`);
+      if (!bio || !btn) return;
+      const isHidden = bio.hasAttribute('hidden');
+      if (isHidden) {
+        bio.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.textContent = `Hide bio`;
+        appState.revealedPersonas[key] = true;
+      } else {
+        bio.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = `Reveal bio`;
+        delete appState.revealedPersonas[key];
+      }
+      updatePersonaCount();
+      persistState();
+    }
+
+    function updatePersonaCount() {
+      const count = Object.keys(appState.revealedPersonas).length;
+      const el = document.getElementById('persona-progress');
+      if (el) el.textContent = `${count} / 5 REVEALED`;
+    }
+
+    function answerMcq(sceneNum, choice, clickedBtn) {
+      const data = MCQ_DATA[sceneNum];
+      if (!data) return;
+      const card = document.getElementById(`scene-${sceneNum}`);
+      const fb = document.getElementById(`mcq-fb-${sceneNum}`);
+      if (!card || !fb) return;
+
+      const buttons = card.querySelectorAll('.mcq-btn');
+      buttons.forEach((b) => {
+        b.classList.remove('is-correct', 'is-wrong');
+      });
+
+      const isCorrect = choice === data.correct;
+      if (clickedBtn) {
+        clickedBtn.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+      }
+
+      fb.removeAttribute('hidden');
+      fb.className = `feedback-panel ${isCorrect ? 'is-positive' : 'is-error'}`;
+      if (isCorrect) {
+        fb.innerHTML = `<strong>Socratic Insight:</strong> ${data.rationale}`;
+      } else {
+        fb.innerHTML = `<strong>Not quite (${choice}).</strong> Re-check the subtext and prosody cue: why does the character choose those exact words right now? Try another option!`;
+      }
+
+      appState.mcqAnswers[sceneNum] = choice;
+      updateMcqScore();
+      persistState();
+    }
+
+    function updateMcqScore() {
+      let score = 0;
+      for (let i = 1; i <= 4; i++) {
+        if (appState.mcqAnswers[i] && appState.mcqAnswers[i] === MCQ_DATA[i].correct) {
+          score++;
+        }
+      }
+      const el = document.getElementById('stat-mcq-score');
+      if (el) el.textContent = `${score} / 4`;
+    }
+
+    function insertChip(basePhrase, chipBtn) {
+      for (let i = 1; i <= 6; i++) {
+        const input = document.getElementById(`gap-${i}`);
+        if (input && input.value.trim() === '') {
+          input.value = basePhrase;
+          input.focus();
+          appState.gaps[i] = basePhrase;
+          if (chipBtn) chipBtn.classList.add('is-used');
+          persistState();
+          return;
+        }
+      }
+      const msg = document.getElementById('gap-status-msg');
+      if (msg) msg.textContent = `All 6 boxes already have text—edit them directly to adapt their grammar!`;
+    }
+
+    function saveGapDraft(idx, val) {
+      appState.gaps[idx] = val;
+      const input = document.getElementById(`gap-${idx}`);
+      if (input) input.classList.remove('is-correct', 'is-wrong');
+      persistState();
+    }
+
+    function normalizeAnswer(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/[.,!?;:'"()]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function checkGaps() {
+      let score = 0;
+      for (let i = 1; i <= 6; i++) {
+        const input = document.getElementById(`gap-${i}`);
+        if (!input) continue;
+        const val = normalizeAnswer(input.value);
+        appState.gaps[i] = input.value;
+        input.classList.remove('is-correct', 'is-wrong');
+        if (GAP_ACCEPTED[i].includes(val)) {
+          input.classList.add('is-correct');
+          score++;
+        } else {
+          input.classList.add('is-wrong');
+        }
+      }
+      appState.gapsChecked = true;
+      const stat = document.getElementById('stat-gap-score');
+      if (stat) stat.textContent = `${score} / 6`;
+      const msg = document.getElementById('gap-status-msg');
+      if (msg) {
+        msg.textContent = score === 6
+          ? `6 / 6! Every clause is grammatically adapted and accurate.`
+          : `${score} / 6 adapted accurately. Check the highlighted boxes or open the Answer Key for grammar tips.`;
+      }
+      persistState();
+    }
+
+    function toggleAnswerKey(btn) {
+      const box = document.getElementById('gap-answer-key');
+      if (!box || !btn) return;
+      const isHidden = box.hasAttribute('hidden');
+      if (isHidden) {
+        box.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.textContent = `Hide Answer Key & Tips`;
+      } else {
+        box.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = `Reveal Answer Key & Tips`;
+      }
+    }
+
+    function selectMethod(key, clickedTab) {
+      const data = METHOD_COMPARISON[key];
+      const panel = document.getElementById('method-detail-panel');
+      if (!data || !panel) return;
+
+      document.querySelectorAll('.method-tabs [role="tab"]').forEach((t) => {
+        t.classList.remove('is-active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      if (clickedTab) {
+        clickedTab.classList.add('is-active');
+        clickedTab.setAttribute('aria-selected', 'true');
+      }
+
+      panel.innerHTML = `
+        <strong style="font-family: var(--font-headline); font-size: 1.15rem;">${data.title}</strong>
+        <div class="method-cols">
+          <div>
+            <span class="dossier-meta" style="color: var(--secondary); display: block; margin-bottom: var(--space-xs);">SOURCE A &middot; JULIAN FELLOWES</span>
+            <p style="margin: 0; font-size: 0.94rem;">${data.sourceA}</p>
+          </div>
+          <div>
+            <span class="dossier-meta" style="color: var(--tertiary); display: block; margin-bottom: var(--space-xs);">SOURCE B &middot; LIZ KOCAN</span>
+            <p style="margin: 0; font-size: 0.94rem;">${data.sourceB}</p>
+          </div>
+        </div>
+      `;
+      appState.activeMethod = key;
+      persistState();
+    }
+
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function toggleTimer(key) {
+      const t = timers[key];
+      const readout = document.getElementById(`${key}-timer`);
+      const btn = document.getElementById(`${key}-toggle-btn`);
+      if (!t || !readout || !btn) return;
+
+      if (t.interval) {
+        clearInterval(t.interval);
+        t.interval = null;
+        btn.textContent = `Resume Timer`;
+        return;
+      }
+      if (t.remaining <= 0) t.remaining = t.defaultSecs;
+      btn.textContent = `Pause Timer`;
+      t.interval = setInterval(() => {
+        t.remaining = Math.max(0, t.remaining - 1);
+        readout.textContent = formatTime(t.remaining);
+        if (t.remaining === 0) {
+          clearInterval(t.interval);
+          t.interval = null;
+          btn.textContent = `Time Up (Restart)`;
+        }
+      }, 1000);
+    }
+
+    function resetTimer(key) {
+      const t = timers[key];
+      const readout = document.getElementById(`${key}-timer`);
+      const btn = document.getElementById(`${key}-toggle-btn`);
+      if (!t || !readout || !btn) return;
+      if (t.interval) {
+        clearInterval(t.interval);
+        t.interval = null;
+      }
+      t.remaining = t.defaultSecs;
+      readout.textContent = formatTime(t.remaining);
+      btn.textContent = t.label;
+    }
+
+    function toggleRoleplayDone(btn) {
+      appState.roleplayDone = !appState.roleplayDone;
+      const status = document.getElementById('rp-status');
+      if (btn) {
+        btn.classList.toggle('is-active', appState.roleplayDone);
+        btn.textContent = appState.roleplayDone ? `Roleplay Completed` : `Mark Spoken Roleplay Complete`;
+      }
+      if (status) {
+        status.textContent = appState.roleplayDone ? `Logged! Ready for your written Q4 comparison.` : ``;
+      }
+      persistState();
+    }
+
+    function updateQ4Metrics(text) {
+      appState.q4Draft = text;
+      const trimmed = (text || '').trim();
+      const words = trimmed ? trimmed.split(/\s+/).length : 0;
+      const lower = trimmed.toLowerCase();
+
+      const wEl = document.getElementById('chk-words');
+      if (wEl) {
+        wEl.textContent = `Words: ${words} / 150+`;
+        wEl.classList.toggle('is-met', words >= 150);
+      }
+
+      const hasCompare = /(whereas|in contrast|conversely|however|unlike|similarly|on the other hand|while)/.test(lower);
+      const cEl = document.getElementById('chk-compare');
+      if (cEl) cEl.classList.toggle('is-met', hasCompare);
+
+      const hasHedging = /(seems to|appears to|is expected to|could reasonably|might suggest|arguably|perhaps)/.test(lower);
+      const hEl = document.getElementById('chk-hedging');
+      if (hEl) hEl.classList.toggle('is-met', hasHedging);
+
+      const hasMethods = /(rhetoric|anecdote|humor|humour|irony|sarcasm|structure|repetition|tone|dialogue|satire)/.test(lower);
+      const mEl = document.getElementById('chk-methods');
+      if (mEl) mEl.classList.toggle('is-met', hasMethods);
+
+      const hasColloc = /(feel[s]? .*strongly|think[s]? harshly|take[s]? .*trouble|taking .*trouble|have a fit|launch.* revolution|revolution.* launched)/.test(lower);
+      const colEl = document.getElementById('chk-colloc');
+      if (colEl) colEl.classList.toggle('is-met', hasColloc);
+
+      persistState();
+    }
+
+    function toggleModelAnswer(btn) {
+      const box = document.getElementById('q4-model-box');
+      if (!box || !btn) return;
+      const isHidden = box.hasAttribute('hidden');
+      if (isHidden) {
+        box.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.textContent = `Hide Grade 8–9 Model Answer`;
+      } else {
+        box.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = `Reveal Grade 8–9 Model Answer`;
+      }
+    }
+
+    function saveSelfBand(val) {
+      appState.selfBand = val;
+      persistState();
+    }
+
+    function exportDossierWork() {
+      const lines = [
+        `THE GILDED AGE (1.1) — GCSE PAPER 2 Q4 DOSSIER NOTES`,
+        `===================================================`,
+        `MCQ Score: ${document.getElementById('stat-mcq-score')?.textContent || '0 / 4'}`,
+        `Adapted Gap-Fill Score: ${document.getElementById('stat-gap-score')?.textContent || '0 / 6'}`,
+        `Roleplay Completed: ${appState.roleplayDone ? 'Yes' : 'No'}`,
+        `Self-Assessed Band: ${appState.selfBand || 'Not selected'}`,
+        ``,
+        `--- ADAPTED SUMMARY ANSWERS ---`,
+        `1. ${appState.gaps[1] || '(blank)'}`,
+        `2. ${appState.gaps[2] || '(blank)'}`,
+        `3. ${appState.gaps[3] || '(blank)'}`,
+        `4. ${appState.gaps[4] || '(blank)'}`,
+        `5. ${appState.gaps[5] || '(blank)'}`,
+        `6. ${appState.gaps[6] || '(blank)'}`,
+        ``,
+        `--- GCSE Q4 COMPARATIVE DRAFT ---`,
+        appState.q4Draft || '(No draft written yet)'
+      ];
+      const text = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: text,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'gilded_age_q4_dossier.txt'
+        });
+      }
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Click again to reset`;
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Reset Progress`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reset Progress`;
+
+      appState = {
+        revealedPersonas: {},
+        mcqAnswers: {},
+        gaps: { 1: '', 2: '', 3: '', 4: '', 5: '', 6: '' },
+        gapsChecked: false,
+        activeMethod: 'rhetoric',
+        roleplayDone: false,
+        q4Draft: '',
+        selfBand: ''
+      };
+
+      ['marian', 'ada', 'agnes', 'bertha', 'george'].forEach((k) => {
+        const bio = document.getElementById(`bio-${k}`);
+        const pBtn = document.getElementById(`btn-persona-${k}`);
+        if (bio) bio.setAttribute('hidden', '');
+        if (pBtn) {
+          pBtn.setAttribute('aria-expanded', 'false');
+          pBtn.textContent = `Reveal bio`;
+        }
+      });
+      updatePersonaCount();
+
+      for (let i = 1; i <= 4; i++) {
+        const card = document.getElementById(`scene-${i}`);
+        const fb = document.getElementById(`mcq-fb-${i}`);
+        if (card) card.querySelectorAll('.mcq-btn').forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+        if (fb) fb.setAttribute('hidden', '');
+      }
+      updateMcqScore();
+
+      for (let i = 1; i <= 6; i++) {
+        const input = document.getElementById(`gap-${i}`);
+        if (input) {
+          input.value = '';
+          input.classList.remove('is-correct', 'is-wrong');
+        }
+      }
+      document.querySelectorAll('.chip-item').forEach((c) => c.classList.remove('is-used'));
+      const gStat = document.getElementById('stat-gap-score');
+      if (gStat) gStat.textContent = `0 / 6`;
+      const gMsg = document.getElementById('gap-status-msg');
+      if (gMsg) gMsg.textContent = ``;
+
+      const rpBtn = document.getElementById('btn-rp-check');
+      if (rpBtn) {
+        rpBtn.classList.remove('is-active');
+        rpBtn.textContent = `Mark Spoken Roleplay Complete`;
+      }
+      const rpStatus = document.getElementById('rp-status');
+      if (rpStatus) rpStatus.textContent = ``;
+      resetTimer('rp');
+      resetTimer('q4');
+
+      const draft = document.getElementById('q4-draft');
+      if (draft) draft.value = '';
+      updateQ4Metrics('');
+
+      const sel = document.getElementById('self-band-select');
+      if (sel) sel.value = '';
+
+      persistState();
+    }
+
+    function restoreState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      appState = {
+        revealedPersonas: saved.revealedPersonas || {},
+        mcqAnswers: saved.mcqAnswers || {},
+        gaps: saved.gaps || { 1: '', 2: '', 3: '', 4: '', 5: '', 6: '' },
+        gapsChecked: Boolean(saved.gapsChecked),
+        activeMethod: saved.activeMethod || 'rhetoric',
+        roleplayDone: Boolean(saved.roleplayDone),
+        q4Draft: saved.q4Draft || '',
+        selfBand: saved.selfBand || ''
+      };
+
+      // Note: Dramatis Personae descriptions stay hidden on initial load unless previously revealed by user interaction.
+      Object.keys(appState.revealedPersonas).forEach((k) => {
+        if (appState.revealedPersonas[k]) {
+          const bio = document.getElementById(`bio-${k}`);
+          const btn = document.getElementById(`btn-persona-${k}`);
+          if (bio && btn) {
+            bio.removeAttribute('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+            btn.textContent = `Hide bio`;
+          }
+        }
+      });
+      updatePersonaCount();
+
+      for (let i = 1; i <= 4; i++) {
+        const choice = appState.mcqAnswers[i];
+        if (choice) {
+          const card = document.getElementById(`scene-${i}`);
+          const letters = ['A', 'B', 'C', 'D'];
+          const idx = letters.indexOf(choice);
+          if (card && idx >= 0) {
+            const btns = card.querySelectorAll('.mcq-btn');
+            if (btns[idx]) answerMcq(i, choice, btns[idx]);
+          }
+        }
+      }
+
+      for (let i = 1; i <= 6; i++) {
+        const input = document.getElementById(`gap-${i}`);
+        if (input && appState.gaps[i]) {
+          input.value = appState.gaps[i];
+        }
+      }
+      if (appState.gapsChecked) checkGaps();
+
+      const tabBtns = document.querySelectorAll('.method-tabs [role="tab"]');
+      const methodKeys = ['rhetoric', 'anecdotes', 'humor', 'structure'];
+      const mIdx = methodKeys.indexOf(appState.activeMethod);
+      selectMethod(appState.activeMethod, tabBtns[mIdx >= 0 ? mIdx : 0]);
+
+      if (appState.roleplayDone) {
+        appState.roleplayDone = false;
+        toggleRoleplayDone(document.getElementById('btn-rp-check'));
+      }
+
+      const draft = document.getElementById('q4-draft');
+      if (draft && appState.q4Draft) {
+        draft.value = appState.q4Draft;
+        updateQ4Metrics(appState.q4Draft);
+      }
+
+      const sel = document.getElementById('self-band-select');
+      if (sel && appState.selfBand) sel.value = appState.selfBand;
+    }
+
+    async function initApp() {
+      const initialTab = document.querySelector('.method-tabs [role="tab"]');
+      selectMethod('rhetoric', initialTab);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreState(saved);
+        } catch (err) {
+          // Proceed with fresh state
+        }
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

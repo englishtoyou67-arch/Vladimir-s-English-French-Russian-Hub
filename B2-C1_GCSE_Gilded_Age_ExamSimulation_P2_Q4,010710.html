@@ -1,0 +1,2253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="briefing">
+<title>GCSE Paper 2 Q4 Simulator — The Gilded Age (1.1)</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Briefing style tokens */
+  --background: #faf9f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #f1efe8;
+  --surface-container-high: #e6e2d6;
+
+  --on-surface: #17181a;
+  --on-surface-variant: #56585c;
+
+  --outline: #17181a;
+  --outline-variant: #dedad0;
+
+  --primary: #17181a;
+  --on-primary: #faf9f5;
+  --primary-container: #f2b705;
+  --on-primary-container: #17181a;
+  --secondary: #1f4e5f;
+  --tertiary: #785008;
+  --error: #b42318;
+  --on-error: #ffffff;
+
+  --data-1: #1f4e5f;
+  --data-2: #d99000;
+  --data-3: #2b6e52;
+  --data-4: #b84a39;
+  --data-context: #c4bfb2;
+
+  --font-headline: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-label: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 0.25rem;
+
+  --section-rule: 1.5px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+  --button-border: 1px solid var(--outline-variant);
+  --badge-radius: 2px;
+  --heading-tracking: -0.02em;
+  --label-tracking: 0.08em;
+
+  /* 2. Shared foundation tokens */
+  --positive: #2b6e52;
+  --positive-surface: #eaf3ee;
+  --warning: #9a6300;
+  --warning-surface: #fdf3dc;
+  --error-surface: #fbeae9;
+  --tag-surface: #f5e6c4;
+  --focus: #1f4e5f;
+
+  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+  --pill-size: 0.6875rem;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  max-width: 1180px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Focus rings */
+:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Dossier Header & Section Bar */
+.dossier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.dossier-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.dossier-pill {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--pill-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  padding: 0.1875rem 0.5rem;
+  border-radius: var(--badge-radius);
+  display: inline-block;
+}
+.dossier-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--display-size);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.08;
+  color: var(--on-surface);
+  margin: 0;
+}
+.standfirst {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  color: var(--secondary);
+  margin: var(--space-xs) 0 0 0;
+  max-width: 72ch;
+}
+
+/* Telemetry / Exam HUD */
+.hud-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.figure-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.card-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.figure-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.figure-value {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: clamp(1.65rem, 1.35rem + 0.9vw, 2.15rem);
+  line-height: 1.05;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--on-surface);
+}
+.figure-value.warn { color: var(--warning); }
+.figure-value.urgent { color: var(--error); }
+.figure-sub {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+/* Progress Bar */
+.meter-track {
+  width: 100%;
+  height: 6px;
+  background: var(--surface-container);
+  border-radius: var(--badge-radius);
+  overflow: hidden;
+}
+.meter-fill {
+  height: 100%;
+  background: var(--secondary);
+  transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.meter-fill.warn { background: var(--data-2); }
+.meter-fill.urgent { background: var(--error); }
+
+/* Buttons & Controls */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border-radius: var(--rounded);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--body-size);
+  cursor: pointer;
+  border: var(--button-border);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn:hover:not(:disabled) {
+  background: var(--surface-container);
+  border-color: var(--outline);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--secondary);
+  border-color: var(--secondary);
+}
+.btn-accent {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: var(--outline);
+}
+.btn-accent:hover:not(:disabled) {
+  background: var(--surface-container-high);
+}
+.btn-danger {
+  color: var(--error);
+  border-color: var(--outline-variant);
+}
+.btn-danger:hover:not(:disabled) {
+  background: var(--error-surface);
+  border-color: var(--error);
+}
+.btn-danger.armed {
+  background: var(--error);
+  color: var(--on-error);
+  border-color: var(--error);
+}
+.btn-sm {
+  min-height: 38px;
+  padding: 0 var(--space-sm);
+  font-size: var(--label-size);
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Stage Jump Strip */
+.stage-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding-top: var(--space-xs);
+}
+.nav-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 36px;
+  padding: 0 var(--space-sm);
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.nav-chip:hover {
+  background: var(--surface-container-high);
+}
+.nav-chip.done {
+  border-color: var(--positive);
+  background: var(--positive-surface);
+  color: var(--positive);
+}
+
+/* Status Tags */
+.tag {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: var(--pill-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--rounded);
+  background: var(--tag-surface);
+  color: var(--tertiary);
+}
+.tag.done {
+  background: var(--positive-surface);
+  color: var(--positive);
+}
+.tag.active {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.tag.warn {
+  background: var(--warning-surface);
+  color: var(--warning);
+}
+
+/* Exam Prompt & Side-by-Side Texts */
+.aside-box {
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+.prompt-heading {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--headline-size);
+  letter-spacing: var(--heading-tracking);
+  margin: 0 0 var(--space-xs) 0;
+}
+.prompt-list {
+  margin: var(--space-sm) 0 0 0;
+  padding-left: var(--space-lg);
+}
+.prompt-list li + li {
+  margin-top: var(--space-xs);
+}
+
+.sources-wrapper {
+  container-type: inline-size;
+}
+.sources-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-md);
+}
+@container (max-width: 760px) {
+  .sources-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.source-panel {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+.source-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.source-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  margin: 0;
+  color: var(--on-surface);
+}
+.source-byline {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+}
+.script-block {
+  border-left: 2px solid var(--secondary);
+  padding-left: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.timestamp-badge {
+  font-family: var(--font-label);
+  font-size: var(--pill-size);
+  font-weight: 600;
+  color: var(--secondary);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+.dialogue-line {
+  margin: 0 0 var(--space-xs) 0;
+  max-width: 65ch;
+}
+.speaker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--on-surface);
+  margin-right: var(--space-xs);
+}
+.recap-quote {
+  margin: 0 0 var(--space-sm) 0;
+  max-width: 65ch;
+}
+.context-note {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  background: var(--surface-container);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  margin: var(--space-sm) 0 0 0;
+}
+
+/* Simulation Stage Sections */
+.stage-section {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+}
+.stage-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+.index-num {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--headline-size);
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+.stage-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--headline-size);
+  letter-spacing: var(--heading-tracking);
+  margin: 0;
+}
+.stage-sub {
+  margin: var(--space-xs) 0 0 0;
+  color: var(--on-surface-variant);
+  max-width: 68ch;
+}
+.stage-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Question Items (Stage 01 & 02) */
+.q-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+}
+.q-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.q-stem {
+  font-weight: 600;
+  color: var(--on-surface);
+  margin: 0;
+  max-width: 72ch;
+}
+.q-excerpt-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.q-excerpt {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-left: 3px solid var(--secondary);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-size: 0.92rem;
+}
+.q-excerpt.source-b {
+  border-left-color: var(--data-2);
+}
+.q-excerpt-label {
+  font-family: var(--font-label);
+  font-size: var(--pill-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+/* Option Radios */
+.options-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xs);
+}
+.option-label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.option-label:hover {
+  background: var(--surface-container);
+  border-color: var(--outline);
+}
+.option-label input[type="radio"] {
+  margin-top: 0.25rem;
+  flex-shrink: 0;
+  accent-color: var(--secondary);
+  width: 16px;
+  height: 16px;
+}
+.option-label.selected {
+  background: var(--surface-container);
+  border-color: var(--secondary);
+}
+.option-label.correct-choice {
+  background: var(--positive-surface);
+  border-color: var(--positive);
+}
+.option-label.wrong-choice {
+  background: var(--error-surface);
+  border-color: var(--error);
+}
+
+/* Select & Input Fields */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface);
+}
+.select-input, .text-input, .textarea-input {
+  width: 100%;
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: 0.625rem 0.75rem;
+  color: var(--on-surface);
+  transition: border-color var(--dur-micro) var(--ease-out);
+}
+.select-input {
+  min-height: 44px;
+  padding-right: 2rem;
+}
+.text-input {
+  min-height: 44px;
+}
+.textarea-input {
+  min-height: 150px;
+  resize: vertical;
+  line-height: 1.6;
+}
+.select-input:focus, .text-input:focus, .textarea-input:focus {
+  border-color: var(--secondary);
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+/* Feedback & Model Comparison Panels */
+.feedback-box {
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.92rem;
+  border: var(--card-border);
+  background: var(--surface-container);
+}
+.feedback-box.ok {
+  background: var(--positive-surface);
+  border-color: var(--positive);
+  color: var(--on-surface);
+}
+.feedback-box.err {
+  background: var(--error-surface);
+  border-color: var(--error);
+  color: var(--on-surface);
+}
+.feedback-box.info {
+  background: var(--surface-container);
+  border-color: var(--outline-variant);
+}
+
+.starter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.starter-chip {
+  min-height: 34px;
+  padding: 0.25rem 0.6rem;
+  font-family: var(--font-label);
+  font-size: var(--pill-size);
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  cursor: pointer;
+  color: var(--secondary);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.starter-chip:hover {
+  background: var(--surface-container-high);
+  border-color: var(--secondary);
+}
+
+.writing-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.word-counter {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: var(--space-md);
+  border-top: var(--section-rule);
+  padding-top: var(--space-md);
+}
+.model-box {
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+.model-box h4 {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--secondary);
+  margin: 0 0 var(--space-sm) 0;
+}
+.checklist-box {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.checklist-box h4 {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-xs) 0;
+}
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  min-height: 40px;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+  cursor: pointer;
+}
+.check-item:hover {
+  background: var(--surface-container);
+}
+.check-item input[type="checkbox"] {
+  margin-top: 0.25rem;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--positive);
+  flex-shrink: 0;
+}
+
+/* Scorecard Table */
+.score-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface-container-low);
+}
+.score-table th {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border-top: var(--section-rule);
+  border-bottom: var(--section-rule);
+  color: var(--on-surface-variant);
+}
+.score-table td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--card-border);
+  vertical-align: middle;
+}
+.score-table td.num, .score-table th.num {
+  text-align: right;
+  font-family: var(--font-label);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.score-table tr.total-row td {
+  font-weight: 700;
+  border-top: var(--section-rule);
+  border-bottom: var(--section-rule);
+  background: var(--surface-container);
+}
+
+.export-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-md);
+}
+.export-controls .field-group {
+  flex: 1 1 260px;
+}
+
+.hidden { display: none !important; }
+
+/* Responsive mobile rule */
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-sm);
+    gap: var(--space-md);
+  }
+  .stage-section, .figure-card, .source-panel {
+    padding: var(--space-md);
+  }
+  .hud-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .export-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-grid">
+
+  <!-- HEADER & EXAM BRIEF -->
+  <header>
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="dossier-pill">GCSE Paper 2 · Sec A · Q4</span>
+        <span class="dossier-meta">AO3 Comparative Perspectives &amp; Methods · 16 Marks · 20 Minutes · B2+–C1</span>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="reset-all-btn" class="btn btn-sm btn-danger" onclick="handleResetAll(this)">Reset All Work</button>
+      </div>
+    </div>
+    <h1 class="title"><em>The Gilded Age</em> (1.1) — Comparative Exam Simulator</h1>
+    <p class="standfirst">Timed AO3 text simulation comparing Julian Fellowes’s episode script (01:02:10–01:07:10) with Liz Kocan’s <em>Decider</em> episode recap (“Never The New”).</p>
+  </header>
+
+  <!-- LIVE TELEMETRY HUD -->
+  <section class="hud-grid" aria-label="Exam timer and score overview">
+    <div class="figure-card">
+      <div class="card-kicker">
+        <span>Exam Countdown</span>
+        <span id="timer-status" class="tag">Ready</span>
+      </div>
+      <div class="figure-row">
+        <span id="timer-display" class="figure-value">20:00</span>
+        <span id="elapsed-display" class="figure-sub">Elapsed: 00:00</span>
+      </div>
+      <div class="meter-track" aria-hidden="true">
+        <div id="timer-bar" class="meter-fill" style="width: 100%;"></div>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="timer-toggle-btn" class="btn btn-primary btn-sm" onclick="toggleTimer()">Start 20:00 Timer</button>
+        <button type="button" id="timer-reset-btn" class="btn btn-sm" onclick="resetTimerOnly()">Restart Clock</button>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="card-kicker">
+        <span>Live AO3 Total Score</span>
+        <span id="band-badge" class="tag">Unassessed</span>
+      </div>
+      <div class="figure-row">
+        <span id="total-score-display" class="figure-value">0 / 16</span>
+        <span id="percent-display" class="figure-sub">0% · Auto 0/8 + Self 0/8</span>
+      </div>
+      <div class="meter-track" aria-hidden="true">
+        <div id="score-bar" class="meter-fill" style="width: 0%;"></div>
+      </div>
+      <div class="figure-sub" id="score-breakdown-line">Stages completed: 0 of 4</div>
+    </div>
+
+    <div class="figure-card">
+      <div class="card-kicker">
+        <span>Simulation Stages</span>
+        <span class="figure-sub">20-Min Pacing</span>
+      </div>
+      <nav class="stage-nav" aria-label="Jump to simulation stage">
+        <button type="button" id="nav-s1" class="nav-chip" onclick="jumpToStage('stage-1')">01 Attitudes (3m)</button>
+        <button type="button" id="nav-s2" class="nav-chip" onclick="jumpToStage('stage-2')">02 Methods (4m)</button>
+        <button type="button" id="nav-s3" class="nav-chip" onclick="jumpToStage('stage-3')">03 Synthesis (6m)</button>
+        <button type="button" id="nav-s4" class="nav-chip" onclick="jumpToStage('stage-4')">04 Evaluation (7m)</button>
+        <button type="button" id="nav-report" class="nav-chip" onclick="jumpToStage('report-section')">Report &amp; .TXT</button>
+      </nav>
+      <div id="global-status-msg" class="figure-sub" aria-live="polite">Timer auto-starts on your first interaction or when you press Start.</div>
+    </div>
+  </section>
+
+  <!-- QUESTION 4 EXAM BRIEF -->
+  <section class="aside-box" aria-labelledby="q4-brief-heading">
+    <h2 id="q4-brief-heading" class="prompt-heading">Question 4 Exam Task (16 Marks · AO3 · 20 Minutes)</h2>
+    <p style="margin: 0;">For this question, you need to refer to the whole of <strong>Source A</strong> (<em>The Gilded Age</em> 1.1 script excerpt, 01:02:10–01:07:10) together with <strong>Source B</strong> (<em>‘The Gilded Age’ Episode 1 Recap: “Never The New”</em>). Compare how the two writers convey their differing attitudes, values, and perspectives toward inherited class rules, family grievance, and social ambition.</p>
+    <ul class="prompt-list">
+      <li>Compare their differing <strong>attitudes, values, and tones</strong> across both texts.</li>
+      <li>Evaluate explicit <strong>methods</strong> used to convey those perspectives: <strong>rhetoric, anecdotes, humor, and structure</strong>.</li>
+      <li>Support your analysis with <strong>direct textual references</strong> from both sources.</li>
+    </ul>
+  </section>
+
+  <!-- SIDE-BY-SIDE SOURCE TEXTS -->
+  <section aria-labelledby="sources-heading">
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="dossier-pill">Source Texts</span>
+        <h2 id="sources-heading" class="source-title" style="margin: 0;">Primary Comparison Texts (Reference Panel)</h2>
+      </div>
+      <button type="button" id="toggle-sources-btn" class="btn btn-sm" onclick="toggleSourcesPanel()">Collapse Texts</button>
+    </div>
+
+    <div id="sources-container" class="sources-wrapper">
+      <div class="sources-grid">
+        <!-- SOURCE A -->
+        <article class="source-panel">
+          <div class="source-header">
+            <h3 class="source-title">Source A: Episode 1.1 Script Excerpt</h3>
+            <span class="source-byline">Julian Fellowes · 01:02:10–01:07:10</span>
+          </div>
+
+          <div class="script-block">
+            <span class="timestamp-badge">01:02:42 – 01:03:01 · Drawing Room (Ada &amp; Marian)</span>
+            <p class="dialogue-line"><span class="speaker">Ada:</span> Her life has not always been easy.</p>
+            <p class="dialogue-line"><span class="speaker">Marian:</span> Why did she hate my father so?</p>
+            <p class="dialogue-line"><span class="speaker">Ada:</span> He sold our family farms. He sold the house where we were born and where we had lived for a century and a half. And then he just spent the money. He bought nothing. He saved nothing. He gave us, his sisters, nothing.</p>
+          </div>
+
+          <div class="script-block">
+            <span class="timestamp-badge">01:06:04 – 01:06:25 · Van Rhijn House (Agnes &amp; Ada)</span>
+            <p class="dialogue-line"><span class="speaker">Agnes:</span> Did you tell her?</p>
+            <p class="dialogue-line"><span class="speaker">Ada:</span> I did, but I tried not to make it too vivid.</p>
+            <p class="dialogue-line"><span class="speaker">Agnes:</span> She can be so like him at times. She speaks and I hear Henry’s voice, challenging everything just as he did. And look how that turned out.</p>
+            <p class="dialogue-line"><span class="speaker">Ada:</span> Well, I like her strong views. I like her energy.</p>
+          </div>
+
+          <div class="script-block">
+            <span class="timestamp-badge">01:07:29 – 01:07:43 · Russell Mansion Soirée (Cut across Fifth Avenue)</span>
+            <p class="dialogue-line"><span class="speaker">Bertha Russell:</span> Miss Brook, what a nice surprise. Are your aunts with you?</p>
+            <p class="dialogue-line"><span class="speaker">Marian:</span> I’m afraid they couldn’t get away.</p>
+            <p class="dialogue-line"><span class="speaker">Bertha Russell:</span> But you are made of sterner stuff. Ah, Larry. May I present my son, Larry Russell. Miss Marian Brook. You’re neighbors. You should know each other.</p>
+          </div>
+
+          <p class="context-note"><strong>Episode 1.1 Context Anchors:</strong> Earlier in the episode, Agnes warns Marian: <em>“We only receive the old people in this house, not the new. Never the new.”</em> Across the street, George tells Bertha, <em>“Things are changing, Bertha,”</em> and she replies, <em>“They can’t change fast enough for me.”</em></p>
+        </article>
+
+        <!-- SOURCE B -->
+        <article class="source-panel">
+          <div class="source-header">
+            <h3 class="source-title">Source B: Episode 1 Recap (“Never The New”)</h3>
+            <span class="source-byline">Liz Kocan · Decider Review</span>
+          </div>
+
+          <p class="recap-quote"><strong>On Old vs. New Rich:</strong> “Fellowes excels at telling the upstairs-downstairs stories of rich and their servants, ad while there is some of that here, the dichotomy that’s presented in greater detail here is of the old rich and the new rich. Don’t think there’s a difference between two kinds of rich? How very middle class of you.”</p>
+
+          <p class="recap-quote"><strong>On Marion’s Inheritance &amp; Agnes:</strong> “Marion Brook … is receiving the distressing news that her recently deceased father, General Henry Brook, has left her not with the great fortune she assumed she would be inheriting, but a tidy sum of $30. Even in 1882, a New York slice cost a dollar, so Marion knows she’s screwed.” / “As Agnes, unapologetically upper crust till the day she dies, says, ‘I don’t know which is worse, the noise of the builders, or the chance of running into her in the street.’”</p>
+
+          <p class="recap-quote"><strong>On Apartments &amp; Agnes’s Rules:</strong> “As the camera offers us a tour of the interior of the Russell’s new palatial home, filled with treasures of Europe, I can’t help but think of all the time I’ve spent in New York City apartment buildings, many of which have been subdivided old single family brownstones that now hold no less than 48 units. It’s a real thrill to see what these majestic old buildings would have looked like before each individual room was turned into a junior four.” / “Agnes also explains that Marion is not to get a real job unless it’s at an acceptable charity, and she may only dress in certain clothing created by Agnes’s dressmaker. Oh, and she’s not allowed to mourn her father in this house.”</p>
+
+          <p class="recap-quote"><strong>On the Party &amp; Stanford White:</strong> “Though Agnes has forbade anyone from their family from attending the Russell’s party, with Peggy’s help Marion sneaks out of the house to attend. Marion explains to Larry Russell that, unlike her aunts, she admires Mrs. Russell and doesn’t adhere to the old ways of thinking.” / “Okay, Stanford White, we had you pegged as the Bobby Berk of this episode of <em>Queer Eye For The Gilded Age</em>, but here you come doubling down as the Karamo, too, dropping hot wisdom nuggets faster than you can drop Italianate floor tiles.” / “Peggy tells her, ‘You’re a New Yorker now. Anything is possible.’ That’s a message that Bertha Russell takes to heart, too.”</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 01: PERSPECTIVES, VALUES & TONES -->
+  <section id="stage-1" class="stage-section" aria-labelledby="s1-heading">
+    <div class="stage-head">
+      <div>
+        <div class="stage-title-wrap">
+          <span class="index-num">01</span>
+          <h2 id="s1-heading" class="stage-title">Comparative Attitudes, Values &amp; Tones</h2>
+        </div>
+        <p class="stage-sub">Select the sharpest AO3 comparison for each aspect of perspective across Source A and Source B. (4 Marks · Recommended: 3 minutes)</p>
+      </div>
+      <div class="stage-meta">
+        <span id="s1-status" class="tag">Not Checked</span>
+        <span id="s1-score-tag" class="tag">0 / 4 Marks</span>
+      </div>
+    </div>
+
+    <div id="stage-1-items" class="q-grid"></div>
+
+    <div class="btn-row">
+      <button type="button" id="check-s1-btn" class="btn btn-primary" onclick="checkStage1()">Check Stage 01 Answers</button>
+      <span id="s1-msg" class="figure-sub" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <!-- STAGE 02: EXPLICIT METHODS & EVIDENCE -->
+  <section id="stage-2" class="stage-section" aria-labelledby="s2-heading">
+    <div class="stage-head">
+      <div>
+        <div class="stage-title-wrap">
+          <span class="index-num">02</span>
+          <h2 id="s2-heading" class="stage-title">Method Identification &amp; Comparative Effect</h2>
+        </div>
+        <p class="stage-sub">For each quote pairing, classify the primary writer’s method (rhetoric, anecdote, humor, or structure) and select the accurate evaluative comparison. (4 Marks · Recommended: 4 minutes)</p>
+      </div>
+      <div class="stage-meta">
+        <span id="s2-status" class="tag">Not Checked</span>
+        <span id="s2-score-tag" class="tag">0 / 4 Marks</span>
+      </div>
+    </div>
+
+    <div id="stage-2-items" class="q-grid"></div>
+
+    <div class="btn-row">
+      <button type="button" id="check-s2-btn" class="btn btn-primary" onclick="checkStage2()">Check Stage 02 Methods</button>
+      <span id="s2-msg" class="figure-sub" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <!-- STAGE 03: GUIDED COMPARATIVE SYNTHESIS -->
+  <section id="stage-3" class="stage-section" aria-labelledby="s3-heading">
+    <div class="stage-head">
+      <div>
+        <div class="stage-title-wrap">
+          <span class="index-num">03</span>
+          <h2 id="s3-heading" class="stage-title">Comparative Synthesis: Grievance vs. Defiance</h2>
+        </div>
+        <p class="stage-sub">Write one focused AO3 paragraph comparing how Fellowes and Kocan convey differing attitudes toward inherited rules and Marian’s rebellion, evaluating at least one explicit method from each text. (4 Marks · Recommended: 6 minutes)</p>
+      </div>
+      <div class="stage-meta">
+        <span id="s3-status" class="tag">Drafting</span>
+        <span id="s3-score-tag" class="tag">0 / 4 Marks</span>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <span class="field-label">Comparative Discourse Inserts (Click to append to your draft)</span>
+      <div class="starter-row">
+        <button type="button" class="starter-chip" onclick="insertPhrase('s3-textarea', `Whereas Fellowes conveys Agnes’s bitterness through `)">Whereas Fellowes conveys…</button>
+        <button type="button" class="starter-chip" onclick="insertPhrase('s3-textarea', `In sharp contrast, Kocan adopts a satirical tone, using `)">In sharp contrast, Kocan…</button>
+        <button type="button" class="starter-chip" onclick="insertPhrase('s3-textarea', `Structurally, Source A juxtaposes `)">Structurally, Source A juxtaposes…</button>
+        <button type="button" class="starter-chip" onclick="insertPhrase('s3-textarea', `Both texts highlight Marian’s defiance, yet `)">Both texts highlight…</button>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label for="s3-textarea" class="field-label">Your Comparative AO3 Paragraph (Target: 90–140 words)</label>
+      <textarea id="s3-textarea" class="textarea-input" placeholder="Compare Source A’s dramatic rhetoric/structure with Source B’s humor/commentary, embedding short quotes from both texts…" oninput="handleWritingInput('s3')"></textarea>
+      <div class="writing-meta">
+        <span id="s3-words" class="word-counter">0 words</span>
+        <span id="s3-msg" class="figure-sub" aria-live="polite">Write at least 25 words to unlock model comparison &amp; self-evaluation.</span>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" id="eval-s3-btn" class="btn btn-accent" onclick="toggleModelCompare('s3')">Reveal Model &amp; Self-Evaluate</button>
+    </div>
+
+    <div id="s3-compare-panel" class="comparison-grid hidden">
+      <div class="model-box">
+        <h4>Level 4 Model Comparison (AO3 · B2+–C1)</h4>
+        <p style="margin: 0 0 var(--space-sm) 0;">Whereas Fellowes treats inherited class rigidity as the product of real personal loss, Kocan satirises it as outmoded snobbery. In Source A, Ada’s anaphoric list—<em>“He bought nothing. He saved nothing. He gave us, his sisters, nothing.”</em>—uses triadic repetition to make Agnes’s fear of Marian <em>“challenging everything”</em> emotionally comprehensible, before a sharp structural cut places Marian inside Bertha’s house, where Bertha praises her as <em>“made of sterner stuff.”</em> In contrast, Kocan’s recap employs mocking sarcasm and bathos—<em>“Oh, and she’s not allowed to mourn her father in this house”</em>—to expose Agnes’s rules as absurd, reframing Marian’s sneaking out as modern empowerment rather than dangerous family disloyalty.</p>
+      </div>
+
+      <div class="checklist-box">
+        <h4>Self-Evaluation Rubric (1 Mark per Criterion)</h4>
+        <label class="check-item">
+          <input type="checkbox" id="s3-c0" onchange="updateSelfEval('s3')">
+          <span><strong>Attitudes &amp; Values:</strong> Directly compared differing perspectives on family rules/loyalty versus defiance.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="s3-c1" onchange="updateSelfEval('s3')">
+          <span><strong>Source A Method + Quote:</strong> Evaluated a method in Source A (e.g., anaphora, family anecdote, or structural cut) with evidence.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="s3-c2" onchange="updateSelfEval('s3')">
+          <span><strong>Source B Method + Quote:</strong> Evaluated a method in Source B (e.g., sarcastic aside, bathos, or pop allusion) with evidence.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="s3-c3" onchange="updateSelfEval('s3')">
+          <span><strong>Tone &amp; Comparative Links:</strong> Used comparative connectives and analysed how tone shapes reader sympathy.</span>
+        </label>
+        <div class="field-group" style="margin-top: var(--space-xs);">
+          <label for="s3-note" class="field-label">Brief Self-Evaluation Note (Included in .TXT Report)</label>
+          <input type="text" id="s3-note" class="text-input" placeholder="e.g., Included Source A anaphora quote, need sharper analysis of Kocan’s tone." oninput="handleNoteInput('s3')">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 04: EVALUATIVE CONCLUSION -->
+  <section id="stage-4" class="stage-section" aria-labelledby="s4-heading">
+    <div class="stage-head">
+      <div>
+        <div class="stage-title-wrap">
+          <span class="index-num">04</span>
+          <h2 id="s4-heading" class="stage-title">Evaluative Analysis: Genre, Tone &amp; Audience Effect</h2>
+        </div>
+        <p class="stage-sub">Evaluate why both writers use contrasting tones, anecdotes, and structural choices to position the audience toward class ambition and the future of New York society. (4 Marks · Recommended: 7 minutes)</p>
+      </div>
+      <div class="stage-meta">
+        <span id="s4-status" class="tag">Drafting</span>
+        <span id="s4-score-tag" class="tag">0 / 4 Marks</span>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <span class="field-label">Evaluative Discourse Inserts (Click to append to your draft)</span>
+      <div class="starter-row">
+        <button type="button" class="starter-chip" onclick="insertPhrase('s4-textarea', `Ultimately, Source A’s dramatic structure positions the viewer to `)">Ultimately, Source A positions…</button>
+        <button type="button" class="starter-chip" onclick="insertPhrase('s4-textarea', `Conversely, Kocan’s use of personal anecdote and pop-culture humor `)">Conversely, Kocan’s anecdote…</button>
+        <button type="button" class="starter-chip" onclick="insertPhrase('s4-textarea', `Through this contrast in tone, both writers invite the audience to `)">Through this contrast in tone…</button>
+        <button type="button" class="starter-chip" onclick="insertPhrase('s4-textarea', `While Fellowes maintains serious tension, Kocan deflates grandeur by `)">While Fellowes maintains…</button>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label for="s4-textarea" class="field-label">Your Evaluative AO3 Response (Target: 80–130 words)</label>
+      <textarea id="s4-textarea" class="textarea-input" placeholder="Evaluate how Source A’s serious family history &amp; scene cut compare with Source B’s NYC apartment anecdote, pizza-slice bathos, or Queer Eye analogy…" oninput="handleWritingInput('s4')"></textarea>
+      <div class="writing-meta">
+        <span id="s4-words" class="word-counter">0 words</span>
+        <span id="s4-msg" class="figure-sub" aria-live="polite">Write at least 25 words to unlock model comparison &amp; self-evaluation.</span>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" id="eval-s4-btn" class="btn btn-accent" onclick="toggleModelCompare('s4')">Reveal Model &amp; Self-Evaluate</button>
+    </div>
+
+    <div id="s4-compare-panel" class="comparison-grid hidden">
+      <div class="model-box">
+        <h4>Level 4 Model Evaluation (AO3 · B2+–C1)</h4>
+        <p style="margin: 0 0 var(--space-sm) 0;">Ultimately, the two writers’ opposing tones reflect their distinct purposes. Writing period drama, Fellowes balances Agnes’s warning—<em>“look how that turned out”</em>—with Ada’s quiet endorsement—<em>“I like her energy”</em>—structuring internal disagreement before Marian crosses Fifth Avenue, so the audience feels both the weight of old grief and the pull of new ambition. Conversely, Kocan writes as an irreverent modern commentator: her personal anecdote about brownstones <em>“turned into a junior four”</em> and her bathetic joke that <em>“a New York slice cost a dollar, so Marion knows she’s screwed”</em> collapse historical distance. By casting Stanford White as <em>“the Bobby Berk of… Queer Eye For The Gilded Age”</em> before quoting Peggy’s <em>“Anything is possible,”</em> Kocan mocks elite pretension while cheering on modern social mobility.</p>
+      </div>
+
+      <div class="checklist-box">
+        <h4>Self-Evaluation Rubric (1 Mark per Criterion)</h4>
+        <label class="check-item">
+          <input type="checkbox" id="s4-c0" onchange="updateSelfEval('s4')">
+          <span><strong>Purpose &amp; Tone Judgement:</strong> Explained why Source A is dramatic/balanced while Source B is irreverent/satirical.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="s4-c1" onchange="updateSelfEval('s4')">
+          <span><strong>Anecdote Evaluation:</strong> Analysed how anecdote works differently (Ada’s 150-year loss vs. Kocan’s NYC apartment experience).</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="s4-c2" onchange="updateSelfEval('s4')">
+          <span><strong>Humor / Structural Framing:</strong> Evaluated Source B’s pop-culture humor or bathos alongside Source A’s structural tension.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="s4-c3" onchange="updateSelfEval('s4')">
+          <span><strong>Audience Positioning:</strong> Reached a clear conclusion about how both writers steer the audience’s sympathy.</span>
+        </label>
+        <div class="field-group" style="margin-top: var(--space-xs);">
+          <label for="s4-note" class="field-label">Brief Self-Evaluation Note (Included in .TXT Report)</label>
+          <input type="text" id="s4-note" class="text-input" placeholder="e.g., Evaluated Queer Eye metaphor and Ada’s anecdote clearly." oninput="handleNoteInput('s4')">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERFORMANCE REPORT & DOWNLOADABLE .TXT -->
+  <section id="report-section" class="stage-section" aria-labelledby="report-heading">
+    <div class="stage-head">
+      <div>
+        <div class="stage-title-wrap">
+          <span class="index-num">05</span>
+          <h2 id="report-heading" class="stage-title">Exam Scorecard &amp; Downloadable .TXT Report</h2>
+        </div>
+        <p class="stage-sub">Review your 16-mark AO3 breakdown and export a complete plain-text report with your total score placed at the very top of the file.</p>
+      </div>
+      <div class="stage-meta">
+        <span id="report-band-tag" class="tag">Band Pending</span>
+      </div>
+    </div>
+
+    <table class="score-table">
+      <thead>
+        <tr>
+          <th>Simulation Stage</th>
+          <th>AO3 Focus</th>
+          <th>Status</th>
+          <th class="num">Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>01 · Perspectives &amp; Tones</strong></td>
+          <td>Attitudes, values &amp; tone contrast (Auto-scored)</td>
+          <td id="tbl-s1-status">Not checked</td>
+          <td id="tbl-s1-score" class="num">0 / 4</td>
+        </tr>
+        <tr>
+          <td><strong>02 · Methods &amp; Evidence</strong></td>
+          <td>Rhetoric, anecdote, humor &amp; structure (Auto-scored)</td>
+          <td id="tbl-s2-status">Not checked</td>
+          <td id="tbl-s2-score" class="num">0 / 4</td>
+        </tr>
+        <tr>
+          <td><strong>03 · Comparative Synthesis</strong></td>
+          <td>Grievance vs. defiance paragraph (Self-evaluated)</td>
+          <td id="tbl-s3-status">Not evaluated</td>
+          <td id="tbl-s3-score" class="num">0 / 4</td>
+        </tr>
+        <tr>
+          <td><strong>04 · Evaluative Conclusion</strong></td>
+          <td>Genre, tone &amp; audience positioning (Self-evaluated)</td>
+          <td id="tbl-s4-status">Not evaluated</td>
+          <td id="tbl-s4-score" class="num">0 / 4</td>
+        </tr>
+        <tr class="total-row">
+          <td colspan="2">Total GCSE Paper 2 Q4 Score (AO3)</td>
+          <td id="tbl-band">Unassessed</td>
+          <td id="tbl-total-score" class="num">0 / 16 (0%)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="export-controls">
+      <div class="field-group">
+        <label for="student-name" class="field-label">Student Name / Class Label (Optional)</label>
+        <input type="text" id="student-name" class="text-input" placeholder="e.g., Alex M. — Year 11 Set 2" oninput="handleNameInput()">
+      </div>
+      <div class="btn-row">
+        <button type="button" id="download-txt-btn" class="btn btn-primary" onclick="downloadTxtReport()">Download .TXT Report</button>
+        <button type="button" id="preview-txt-btn" class="btn" onclick="toggleReportPreview()">Preview Report Text</button>
+      </div>
+    </div>
+
+    <div id="export-status-msg" class="figure-sub" aria-live="polite"></div>
+
+    <pre id="report-preview" class="model-box hidden" style="white-space: pre-wrap; font-family: var(--font-label); font-size: 0.82rem; line-height: 1.5; max-height: 360px; overflow-y: auto;"></pre>
+  </section>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+// All strings use template literals to protect apostrophes and quotes cleanly.
+
+const TOTAL_EXAM_SECONDS = 20 * 60;
+
+const STAGE1_DATA = [
+  {
+    id: `s1q0`,
+    stem: `1. How do the two texts differ in framing Agnes van Rhijn’s hostility toward change and her brother’s legacy?`,
+    options: [
+      `Source A grounds Agnes’s bitterness in the concrete loss of 150 years of family property, whereas Source B caricatures her rigidity as comedic elite snobbery.`,
+      `Source A mocks Agnes for inventing excuses about her brother, whereas Source B treats her rules with deep tragic sympathy.`,
+      `Both texts present Agnes as an affectionate mentor who secretly hopes Marian will modernize the family estate.`,
+      `Source A focuses purely on Agnes’s admiration for the Russells’ builders, whereas Source B ignores her dislike of new money.`
+    ],
+    correct: 0,
+    rationale: `Fellowes uses Ada’s historical testimony ("lived for a century and a half") to explain Agnes’s guardedness, while Kocan ridicules Agnes as "unapologetically upper crust" and highlights the absurdity of banning mourning.`
+  },
+  {
+    id: `s1q1`,
+    stem: `2. What differing values shape how money and Marian’s $30 inheritance are presented across the two texts?`,
+    options: [
+      `Source A celebrates reckless spending as noble generosity, whereas Source B argues Marian should invest her $30 in railroads.`,
+      `Source A treats squandered inheritance as a moral betrayal of family duty, whereas Source B turns the $30 poverty reveal into punchy modern bathos.`,
+      `Both texts agree that $30 in 1882 was enough to live comfortably on East 61st Street without assistance.`,
+      `Source A avoids discussing financial ruin altogether, whereas Source B offers a solemn economic history of Pennsylvania.`
+    ],
+    correct: 1,
+    rationale: `Source A emphasizes moral and familial duty ("He bought nothing. He saved nothing. He gave us, his sisters, nothing"), whereas Source B deflates the tragedy with comic anachronism ("Even in 1882, a New York slice cost a dollar, so Marion knows she’s screwed").`
+  },
+  {
+    id: `s1q2`,
+    stem: `3. How do the tones of Source A and Source B diverge regarding Marian’s decision to attend the Russells’ party?`,
+    options: [
+      `Source A presents Bertha’s reception with harsh contempt, while Source B condemns Marian for betraying Agnes.`,
+      `Both texts use identical slapstick humor to describe Marian sneaking across Fifth Avenue.`,
+      `Source A creates hushed dramatic tension between caution and admiration ("I like her energy" vs. Bertha’s welcome), while Source B treats it as an upbeat victory over outdated rules.`,
+      `Source A implies Marian only attends to spy for Agnes, while Source B claims Marian dislikes Mrs. Russell.`
+    ],
+    correct: 2,
+    rationale: `Fellowes sets Agnes’s dread against Ada’s quiet approval and Bertha’s flattering "sterner stuff", whereas Kocan cheerily narrates Marian’s defiance and ends with Peggy’s empowering "Anything is possible."`
+  },
+  {
+    id: `s1q3`,
+    stem: `4. How does Kocan’s narratorial stance on the "old rich vs. new rich" divide contrast with Fellowes’s script?`,
+    options: [
+      `Fellowes speaks directly to the audience in first person to scold old money, while Kocan remains completely neutral and invisible.`,
+      `Fellowes lets characters voice competing class philosophies through dramatic conflict, while Kocan uses direct second-person mockery to tease readers from the outside.`,
+      `Both writers adopt an identical formal, distant tone to avoid offending wealthy viewers.`,
+      `Fellowes relies on modern pop-culture references to explain class boundaries, while Kocan sticks strictly to 1880s dialogue.`
+    ],
+    correct: 1,
+    rationale: `In Source A, class tension emerges through characters’ competing lines (Agnes’s "Never the new" vs. George’s "Things are changing"). In Source B, Kocan directly addresses the reader ("How very middle class of you") with knowing satirical distance.`
+  }
+];
+
+const METHOD_CHOICES = [
+  { value: ``, label: `-- Select primary method --` },
+  { value: `rhetoric`, label: `Rhetoric (Anaphora / Direct Address)` },
+  { value: `anecdote`, label: `Anecdote (Personal / Family History)` },
+  { value: `humor`, label: `Humor (Satire / Bathos / Pop Allusion)` },
+  { value: `structure`, label: `Structure (Juxtaposition / Pacing)` }
+];
+
+const STAGE2_DATA = [
+  {
+    id: `s2q0`,
+    title: `Pair 2.1 · Quantifying Grievance vs. Mocking Class Distinction`,
+    quoteA: `“He bought nothing. He saved nothing. He gave us, his sisters, nothing.” (Source A, 01:02:56)`,
+    quoteB: `“Don’t think there’s a difference between two kinds of rich? How very middle class of you.” (Source B)`,
+    expectedMethod: `rhetoric`,
+    effects: [
+      `Source A’s triadic anaphora builds solemn moral weight around family betrayal, whereas Source B’s rhetorical question and mock-snobbish retort tease the reader to expose class vanity.`,
+      `Both writers use rhetorical questions to show that Agnes and Ada secretly admire middle-class thrift.`,
+      `Source A uses casual slang to dismiss Henry, while Source B uses formal legal rhetoric to defend the Astors.`
+    ],
+    correctEffect: 0,
+    rationale: `Method: Rhetoric. Fellowes’s repeated "nothing" hammers home absolute financial abandonment; Kocan’s direct rhetorical question ("Don’t think…?") and sarcastic punchline invert aristocratic snobbery for comic effect.`
+  },
+  {
+    id: `s2q1`,
+    title: `Pair 2.2 · Heritage Narrative vs. Relatable Urban Memory`,
+    quoteA: `“He sold our family farms. He sold the house where we were born and where we had lived for a century and a half.” (Source A, 01:02:47)`,
+    quoteB: `“I can’t help but think of all the time I’ve spent in New York City apartment buildings… turned into a junior four.” (Source B)`,
+    expectedMethod: `anecdote`,
+    effects: [
+      `Source A uses a real-estate anecdote to advertise Pennsylvania farms, while Source B mourns the loss of 19th-century aristocrats.`,
+      `Source A’s family anecdote establishes deep-rooted ancestral pride as the cause of bitterness, while Source B’s first-person NYC anecdote grounds palatial wealth in witty, relatable modern experience.`,
+      `Both anecdotes serve to prove that Agnes and Bertha grew up in identical subdivided brownstones.`
+    ],
+    correctEffect: 1,
+    rationale: `Method: Anecdote. Ada’s account of 150 years of family history legitimizes Agnes’s fear of ruin, whereas Kocan’s personal memory of cramped modern "junior four" apartments makes 1882 opulence accessible and playfully grounded.`
+  },
+  {
+    id: `s2q2`,
+    title: `Pair 2.3 · Dry Warning vs. Anachronistic Bathos & Pop Allusion`,
+    quoteA: `“She speaks and I hear Henry’s voice, challenging everything just as he did. And look how that turned out.” (Source A, 01:06:12)`,
+    quoteB: `“Even in 1882, a New York slice cost a dollar, so Marion knows she’s screwed.” / “…the Bobby Berk of this episode of Queer Eye For The Gilded Age…” (Source B)`,
+    expectedMethod: `humor`,
+    effects: [
+      `Source A avoids comedy so Agnes’s bleak warning carries genuine menace, whereas Source B’s bathos (pizza slice) and pop-culture allusion (Queer Eye) puncture period solemnity with irreverent wit.`,
+      `Source A is purely slapstick comedy about pizza prices, while Source B delivers a solemn architectural lecture on Stanford White.`,
+      `Both writers rely on reality-TV metaphors to make the audience dislike Bertha Russell.`
+    ],
+    correctEffect: 0,
+    rationale: `Method: Humor. While Source A remains serious and tense ("And look how that turned out"), Source B thrives on comic contrast—mixing 1882 stakes with modern slang ("screwed") and reality-TV analogies to entertain and deflate pretension.`
+  },
+  {
+    id: `s2q3`,
+    title: `Pair 2.4 · Scene Juxtaposition vs. Escalating List & Hopeful Pivot`,
+    quoteA: `Ada: “I like her energy.” → [Cut to Russell Mansion] Bertha: “Miss Brook, what a nice surprise… But you are made of sterner stuff.” (Source A, 01:06:21–01:07:38)`,
+    quoteB: `“Oh, and she’s not allowed to mourn her father in this house.” → “…with Peggy’s help Marion sneaks out… ‘You’re a New Yorker now. Anything is possible.’” (Source B)`,
+    expectedMethod: `structure`,
+    effects: [
+      `Source A’s structure proves Marian agrees with Agnes’s rules, while Source B ends in total despair for both Marion and Bertha.`,
+      `Source A links Ada’s praise directly to Marian crossing into Bertha’s welcoming home, while Source B stacks Agnes’s absurd bans before pivoting to solidarity and optimism.`,
+      `Both texts use reverse chronology so the reader learns about the party before Marion leaves Pennsylvania.`
+    ],
+    correctEffect: 1,
+    rationale: `Method: Structure. Fellowes’s editing juxtaposes private encouragement ("I like her energy") with immediate physical defiance across Fifth Avenue; Kocan uses an ironic climax in her list of rules ("Oh, and…") before shifting structurally to hopeful agency ("Anything is possible").`
+  }
+];
+
+let timerInterval = null;
+
+function createDefaultState() {
+  return {
+    remainingSeconds: TOTAL_EXAM_SECONDS,
+    timerStatus: `ready`, // ready | running | paused | finished
+    s1Answers: [null, null, null, null],
+    s1Checked: false,
+    s2Methods: [``, ``, ``, ``],
+    s2Effects: [null, null, null, null],
+    s2Checked: false,
+    s3Text: ``,
+    s3Revealed: false,
+    s3Checks: [false, false, false, false],
+    s3Note: ``,
+    s4Text: ``,
+    s4Revealed: false,
+    s4Checks: [false, false, false, false],
+    s4Note: ``,
+    studentName: ``,
+    sourcesCollapsed: false
+  };
+}
+
+let appState = createDefaultState();
+
+function formatClock(sec) {
+  const clamped = Math.max(0, Math.floor(sec));
+  const m = Math.floor(clamped / 60);
+  const s = clamped % 60;
+  return `${String(m).padStart(2, `0`)}:${String(s).padStart(2, `0`)}`;
+}
+
+function countWords(text) {
+  const trimmed = (text || ``).trim();
+  if (!trimmed) return 0;
+  return trimmed.split(/\s+/).length;
+}
+
+function computeScores() {
+  let s1Score = 0;
+  if (appState.s1Checked) {
+    STAGE1_DATA.forEach((q, idx) => {
+      if (appState.s1Answers[idx] === q.correct) s1Score += 1;
+    });
+  }
+
+  let s2Score = 0;
+  if (appState.s2Checked) {
+    STAGE2_DATA.forEach((q, idx) => {
+      if (appState.s2Methods[idx] === q.expectedMethod) s2Score += 0.5;
+      if (appState.s2Effects[idx] === q.correctEffect) s2Score += 0.5;
+    });
+  }
+
+  const s3Score = appState.s3Revealed
+    ? appState.s3Checks.reduce((acc, v) => acc + (v ? 1 : 0), 0)
+    : 0;
+  const s4Score = appState.s4Revealed
+    ? appState.s4Checks.reduce((acc, v) => acc + (v ? 1 : 0), 0)
+    : 0;
+
+  const autoScore = s1Score + s2Score;
+  const selfScore = s3Score + s4Score;
+  const total = autoScore + selfScore;
+  const percent = Math.round((total / 16) * 100);
+
+  let stagesDone = 0;
+  if (appState.s1Checked) stagesDone += 1;
+  if (appState.s2Checked) stagesDone += 1;
+  if (appState.s3Revealed) stagesDone += 1;
+  if (appState.s4Revealed) stagesDone += 1;
+
+  let band = `Unassessed`;
+  if (stagesDone > 0) {
+    if (total >= 13) band = `Level 4 · Perceptive & Detailed`;
+    else if (total >= 9) band = `Level 3 · Clear & Relevant`;
+    else if (total >= 5) band = `Level 2 · Some Attempts`;
+    else band = `Level 1 · Simple / Limited`;
+  }
+
+  return { s1Score, s2Score, s3Score, s4Score, autoScore, selfScore, total, percent, stagesDone, band };
+}
+
+function buildStatePayload() {
+  return {
+    remainingSeconds: appState.remainingSeconds,
+    timerStatus: appState.timerStatus === `running` ? `paused` : appState.timerStatus,
+    s1Answers: appState.s1Answers,
+    s1Checked: appState.s1Checked,
+    s2Methods: appState.s2Methods,
+    s2Effects: appState.s2Effects,
+    s2Checked: appState.s2Checked,
+    s3Text: appState.s3Text,
+    s3Revealed: appState.s3Revealed,
+    s3Checks: appState.s3Checks,
+    s3Note: appState.s3Note,
+    s4Text: appState.s4Text,
+    s4Revealed: appState.s4Revealed,
+    s4Checks: appState.s4Checks,
+    s4Note: appState.s4Note,
+    studentName: appState.studentName,
+    sourcesCollapsed: appState.sourcesCollapsed
+  };
+}
+
+async function persistState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    try {
+      await window.notebookAppApi.setAppState(buildStatePayload());
+    } catch (err) {
+      // Standalone offline fallback
+    }
+  }
+}
+
+async function loadSavedState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        const def = createDefaultState();
+        appState = {
+          ...def,
+          ...saved,
+          s1Answers: Array.isArray(saved.s1Answers) && saved.s1Answers.length === 4 ? saved.s1Answers : def.s1Answers,
+          s2Methods: Array.isArray(saved.s2Methods) && saved.s2Methods.length === 4 ? saved.s2Methods : def.s2Methods,
+          s2Effects: Array.isArray(saved.s2Effects) && saved.s2Effects.length === 4 ? saved.s2Effects : def.s2Effects,
+          s3Checks: Array.isArray(saved.s3Checks) && saved.s3Checks.length === 4 ? saved.s3Checks : def.s3Checks,
+          s4Checks: Array.isArray(saved.s4Checks) && saved.s4Checks.length === 4 ? saved.s4Checks : def.s4Checks
+        };
+      }
+    } catch (err) {
+      // Standalone offline fallback
+    }
+  }
+}
+
+function autoStartTimerIfNeeded() {
+  if (appState.timerStatus === `ready`) {
+    startTimer();
+  }
+}
+
+function startTimer() {
+  if (appState.remainingSeconds <= 0) {
+    appState.timerStatus = `finished`;
+    updateTimerUI();
+    return;
+  }
+  if (timerInterval) clearInterval(timerInterval);
+  appState.timerStatus = `running`;
+  timerInterval = setInterval(() => {
+    if (appState.remainingSeconds > 0) {
+      appState.remainingSeconds -= 1;
+      if (appState.remainingSeconds === 0) {
+        appState.timerStatus = `finished`;
+        clearInterval(timerInterval);
+        timerInterval = null;
+        persistState();
+      } else if (appState.remainingSeconds % 15 === 0) {
+        persistState();
+      }
+      updateTimerUI();
+    }
+  }, 1000);
+  updateTimerUI();
+  persistState();
+}
+
+function toggleTimer() {
+  if (appState.timerStatus === `running`) {
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = null;
+    appState.timerStatus = `paused`;
+    updateTimerUI();
+    persistState();
+  } else if (appState.timerStatus === `finished`) {
+    resetTimerOnly();
+    startTimer();
+  } else {
+    startTimer();
+  }
+}
+
+function resetTimerOnly() {
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = null;
+  appState.remainingSeconds = TOTAL_EXAM_SECONDS;
+  appState.timerStatus = `ready`;
+  updateTimerUI();
+  persistState();
+}
+
+function updateTimerUI() {
+  const disp = document.getElementById(`timer-display`);
+  const elapsedEl = document.getElementById(`elapsed-display`);
+  const bar = document.getElementById(`timer-bar`);
+  const statusEl = document.getElementById(`timer-status`);
+  const btn = document.getElementById(`timer-toggle-btn`);
+
+  const rem = appState.remainingSeconds;
+  const elapsed = TOTAL_EXAM_SECONDS - rem;
+  const pct = Math.max(0, Math.min(100, (rem / TOTAL_EXAM_SECONDS) * 100));
+
+  if (disp) {
+    disp.textContent = formatClock(rem);
+    disp.classList.remove(`warn`, `urgent`);
+    if (rem <= 60) disp.classList.add(`urgent`);
+    else if (rem <= 300) disp.classList.add(`warn`);
+  }
+  if (elapsedEl) elapsedEl.textContent = `Elapsed: ${formatClock(elapsed)}`;
+  if (bar) {
+    bar.style.width = `${pct}%`;
+    bar.classList.remove(`warn`, `urgent`);
+    if (rem <= 60) bar.classList.add(`urgent`);
+    else if (rem <= 300) bar.classList.add(`warn`);
+  }
+  if (statusEl) {
+    statusEl.className = `tag`;
+    if (appState.timerStatus === `running`) {
+      statusEl.textContent = `Running`;
+      statusEl.classList.add(`active`);
+    } else if (appState.timerStatus === `paused`) {
+      statusEl.textContent = `Paused`;
+      statusEl.classList.add(`warn`);
+    } else if (appState.timerStatus === `finished`) {
+      statusEl.textContent = `Time Up`;
+      statusEl.classList.add(`warn`);
+    } else {
+      statusEl.textContent = `Ready`;
+    }
+  }
+  if (btn) {
+    if (appState.timerStatus === `running`) btn.textContent = `Pause Timer`;
+    else if (appState.timerStatus === `paused`) btn.textContent = `Resume Timer`;
+    else if (appState.timerStatus === `finished`) btn.textContent = `Restart 20:00`;
+    else btn.textContent = `Start 20:00 Timer`;
+  }
+}
+
+function jumpToStage(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+}
+
+function toggleSourcesPanel() {
+  appState.sourcesCollapsed = !appState.sourcesCollapsed;
+  applySourcesVisibility();
+  persistState();
+}
+
+function applySourcesVisibility() {
+  const container = document.getElementById(`sources-container`);
+  const btn = document.getElementById(`toggle-sources-btn`);
+  if (container) {
+    if (appState.sourcesCollapsed) container.classList.add(`hidden`);
+    else container.classList.remove(`hidden`);
+  }
+  if (btn) {
+    btn.textContent = appState.sourcesCollapsed ? `Show Texts` : `Collapse Texts`;
+  }
+}
+
+function renderStage1() {
+  const container = document.getElementById(`stage-1-items`);
+  if (!container) return;
+  container.innerHTML = STAGE1_DATA.map((q, qIdx) => {
+    const selected = appState.s1Answers[qIdx];
+    const checked = appState.s1Checked;
+    const optionsHtml = q.options.map((optText, oIdx) => {
+      const isSelected = selected === oIdx;
+      let cls = `option-label`;
+      if (checked) {
+        if (oIdx === q.correct) cls += ` correct-choice`;
+        else if (isSelected && oIdx !== q.correct) cls += ` wrong-choice`;
+      } else if (isSelected) {
+        cls += ` selected`;
+      }
+      const letter = [`A`, `B`, `C`, `D`][oIdx];
+      return `
+        <label class="${cls}">
+          <input type="radio" name="${q.id}" value="${oIdx}" ${isSelected ? `checked` : ``} ${checked ? `disabled` : ``} onchange="selectS1(${qIdx}, ${oIdx})">
+          <span><strong>${letter}.</strong> ${optText}</span>
+        </label>
+      `;
+    }).join(``);
+
+    let feedbackHtml = ``;
+    if (checked) {
+      const ok = selected === q.correct;
+      feedbackHtml = `
+        <div class="feedback-box ${ok ? `ok` : `err`}">
+          <strong>${ok ? `1 / 1 Mark — Accurate AO3 Comparison:` : `0 / 1 Mark — Expected Option ${[`A`, `B`, `C`, `D`][q.correct]}:`}</strong> ${q.rationale}
+        </div>
+      `;
+    }
+
+    return `
+      <div class="q-card">
+        <p class="q-stem">${q.stem}</p>
+        <div class="options-list">${optionsHtml}</div>
+        ${feedbackHtml}
+      </div>
+    `;
+  }).join(``);
+}
+
+function selectS1(qIdx, oIdx) {
+  if (appState.s1Checked) return;
+  autoStartTimerIfNeeded();
+  appState.s1Answers[qIdx] = oIdx;
+  const msg = document.getElementById(`s1-msg`);
+  if (msg) msg.textContent = ``;
+  renderStage1();
+  persistState();
+}
+
+function checkStage1() {
+  const msg = document.getElementById(`s1-msg`);
+  if (appState.s1Answers.some(a => a === null)) {
+    if (msg) msg.textContent = `Please answer all 4 questions before checking Stage 01.`;
+    return;
+  }
+  autoStartTimerIfNeeded();
+  appState.s1Checked = true;
+  if (msg) msg.textContent = `Stage 01 scored and locked. Review the AO3 rationales above.`;
+  renderStage1();
+  updateScoreUI();
+  persistState();
+}
+
+function renderStage2() {
+  const container = document.getElementById(`stage-2-items`);
+  if (!container) return;
+  container.innerHTML = STAGE2_DATA.map((item, idx) => {
+    const selMethod = appState.s2Methods[idx];
+    const selEffect = appState.s2Effects[idx];
+    const checked = appState.s2Checked;
+
+    const methodOptionsHtml = METHOD_CHOICES.map(mc => `
+      <option value="${mc.value}" ${selMethod === mc.value ? `selected` : ``}>${mc.label}</option>
+    `).join(``);
+
+    const effectOptionsHtml = item.effects.map((eff, eIdx) => {
+      const isSelected = selEffect === eIdx;
+      let cls = `option-label`;
+      if (checked) {
+        if (eIdx === item.correctEffect) cls += ` correct-choice`;
+        else if (isSelected && eIdx !== item.correctEffect) cls += ` wrong-choice`;
+      } else if (isSelected) {
+        cls += ` selected`;
+      }
+      const letter = [`A`, `B`, `C`][eIdx];
+      return `
+        <label class="${cls}">
+          <input type="radio" name="${item.id}-eff" value="${eIdx}" ${isSelected ? `checked` : ``} ${checked ? `disabled` : ``} onchange="selectS2Effect(${idx}, ${eIdx})">
+          <span><strong>${letter}.</strong> ${eff}</span>
+        </label>
+      `;
+    }).join(``);
+
+    let feedbackHtml = ``;
+    if (checked) {
+      const mOk = selMethod === item.expectedMethod;
+      const eOk = selEffect === item.correctEffect;
+      const itemMarks = (mOk ? 0.5 : 0) + (eOk ? 0.5 : 0);
+      const boxCls = itemMarks === 1 ? `ok` : (itemMarks === 0.5 ? `info` : `err`);
+      const expMethodLabel = METHOD_CHOICES.find(m => m.value === item.expectedMethod)?.label || item.expectedMethod;
+      feedbackHtml = `
+        <div class="feedback-box ${boxCls}">
+          <strong>${itemMarks} / 1 Mark:</strong> Method ${mOk ? `correct` : `expected: ${expMethodLabel}`}; Effect ${eOk ? `correct` : `expected: Option ${[`A`, `B`, `C`][item.correctEffect]}`}. ${item.rationale}
+        </div>
+      `;
+    }
+
+    return `
+      <div class="q-card">
+        <p class="q-stem">${item.title}</p>
+        <div class="q-excerpt-pair">
+          <div class="q-excerpt">
+            <span class="q-excerpt-label">Source A (Script)</span>
+            ${item.quoteA}
+          </div>
+          <div class="q-excerpt source-b">
+            <span class="q-excerpt-label">Source B (Recap)</span>
+            ${item.quoteB}
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="s2-method-${idx}" class="field-label">Primary Method Shared / Contrasted</label>
+          <select id="s2-method-${idx}" class="select-input" ${checked ? `disabled` : ``} onchange="selectS2Method(${idx}, this.value)">
+            ${methodOptionsHtml}
+          </select>
+        </div>
+        <div class="field-group">
+          <span class="field-label">Evaluative Effect Comparison</span>
+          <div class="options-list">${effectOptionsHtml}</div>
+        </div>
+        ${feedbackHtml}
+      </div>
+    `;
+  }).join(``);
+}
+
+function selectS2Method(idx, val) {
+  if (appState.s2Checked) return;
+  autoStartTimerIfNeeded();
+  appState.s2Methods[idx] = val;
+  const msg = document.getElementById(`s2-msg`);
+  if (msg) msg.textContent = ``;
+  persistState();
+}
+
+function selectS2Effect(idx, eIdx) {
+  if (appState.s2Checked) return;
+  autoStartTimerIfNeeded();
+  appState.s2Effects[idx] = eIdx;
+  const msg = document.getElementById(`s2-msg`);
+  if (msg) msg.textContent = ``;
+  renderStage2();
+  persistState();
+}
+
+function checkStage2() {
+  const msg = document.getElementById(`s2-msg`);
+  const incomplete = appState.s2Methods.some(m => !m) || appState.s2Effects.some(e => e === null);
+  if (incomplete) {
+    if (msg) msg.textContent = `Please select both a method and an evaluative effect for all 4 pairs.`;
+    return;
+  }
+  autoStartTimerIfNeeded();
+  appState.s2Checked = true;
+  if (msg) msg.textContent = `Stage 02 scored and locked. Review the method evaluations above.`;
+  renderStage2();
+  updateScoreUI();
+  persistState();
+}
+
+function insertPhrase(textareaId, phrase) {
+  const ta = document.getElementById(textareaId);
+  if (!ta) return;
+  autoStartTimerIfNeeded();
+  const current = ta.value;
+  const needsSpace = current.length > 0 && !/\s$/.test(current);
+  ta.value = current + (needsSpace ? ` ` : ``) + phrase;
+  ta.focus();
+  const key = textareaId.startsWith(`s3`) ? `s3` : `s4`;
+  handleWritingInput(key);
+}
+
+function handleWritingInput(stageKey) {
+  autoStartTimerIfNeeded();
+  const ta = document.getElementById(`${stageKey}-textarea`);
+  if (!ta) return;
+  if (stageKey === `s3`) appState.s3Text = ta.value;
+  else appState.s4Text = ta.value;
+
+  updateWritingMeta(stageKey);
+  persistState();
+}
+
+function updateWritingMeta(stageKey) {
+  const text = stageKey === `s3` ? appState.s3Text : appState.s4Text;
+  const words = countWords(text);
+  const wc = document.getElementById(`${stageKey}-words`);
+  const msg = document.getElementById(`${stageKey}-msg`);
+  const revealed = stageKey === `s3` ? appState.s3Revealed : appState.s4Revealed;
+
+  if (wc) wc.textContent = `${words} ${words === 1 ? `word` : `words`}`;
+  if (msg) {
+    if (revealed) {
+      msg.textContent = `Model comparison open — tick each criterion your draft satisfies.`;
+    } else if (words < 25) {
+      msg.textContent = `Write at least 25 words to unlock model comparison & self-evaluation (${25 - words} more needed).`;
+    } else {
+      msg.textContent = `Draft ready — click Reveal Model & Self-Evaluate when finished.`;
+    }
+  }
+}
+
+function toggleModelCompare(stageKey) {
+  const text = stageKey === `s3` ? appState.s3Text : appState.s4Text;
+  const words = countWords(text);
+  const msg = document.getElementById(`${stageKey}-msg`);
+  const revealed = stageKey === `s3` ? appState.s3Revealed : appState.s4Revealed;
+
+  if (!revealed && words < 25) {
+    if (msg) msg.textContent = `Write at least 25 words first so you test your own comparative phrasing before viewing the model.`;
+    return;
+  }
+
+  autoStartTimerIfNeeded();
+  if (stageKey === `s3`) appState.s3Revealed = true;
+  else appState.s4Revealed = true;
+
+  applyWritingPanels();
+  updateScoreUI();
+  persistState();
+}
+
+function updateSelfEval(stageKey) {
+  const checks = [];
+  for (let i = 0; i < 4; i += 1) {
+    const cb = document.getElementById(`${stageKey}-c${i}`);
+    checks.push(Boolean(cb && cb.checked));
+  }
+  if (stageKey === `s3`) appState.s3Checks = checks;
+  else appState.s4Checks = checks;
+  updateScoreUI();
+  persistState();
+}
+
+function handleNoteInput(stageKey) {
+  const inp = document.getElementById(`${stageKey}-note`);
+  if (!inp) return;
+  if (stageKey === `s3`) appState.s3Note = inp.value;
+  else appState.s4Note = inp.value;
+  persistState();
+}
+
+function applyWritingPanels() {
+  [`s3`, `s4`].forEach(key => {
+    const ta = document.getElementById(`${key}-textarea`);
+    const note = document.getElementById(`${key}-note`);
+    const panel = document.getElementById(`${key}-compare-panel`);
+    const btn = document.getElementById(`eval-${key}-btn`);
+    const text = key === `s3` ? appState.s3Text : appState.s4Text;
+    const noteVal = key === `s3` ? appState.s3Note : appState.s4Note;
+    const revealed = key === `s3` ? appState.s3Revealed : appState.s4Revealed;
+    const checks = key === `s3` ? appState.s3Checks : appState.s4Checks;
+
+    if (ta && ta.value !== text) ta.value = text;
+    if (note && note.value !== noteVal) note.value = noteVal;
+    for (let i = 0; i < 4; i += 1) {
+      const cb = document.getElementById(`${key}-c${i}`);
+      if (cb) cb.checked = Boolean(checks[i]);
+    }
+    if (panel) {
+      if (revealed) panel.classList.remove(`hidden`);
+      else panel.classList.add(`hidden`);
+    }
+    if (btn) {
+      btn.textContent = revealed ? `Model & Self-Evaluation Open` : `Reveal Model & Self-Evaluate`;
+      btn.disabled = revealed;
+    }
+    updateWritingMeta(key);
+  });
+}
+
+function handleNameInput() {
+  const inp = document.getElementById(`student-name`);
+  if (inp) appState.studentName = inp.value;
+  persistState();
+}
+
+function updateScoreUI() {
+  const sc = computeScores();
+
+  const totalDisp = document.getElementById(`total-score-display`);
+  const pctDisp = document.getElementById(`percent-display`);
+  const bandBadge = document.getElementById(`band-badge`);
+  const scoreBar = document.getElementById(`score-bar`);
+  const line = document.getElementById(`score-breakdown-line`);
+
+  if (totalDisp) totalDisp.textContent = `${sc.total} / 16`;
+  if (pctDisp) pctDisp.textContent = `${sc.percent}% · Auto ${sc.autoScore}/8 + Self ${sc.selfScore}/8`;
+  if (bandBadge) {
+    bandBadge.textContent = sc.band;
+    bandBadge.className = `tag ${sc.total >= 9 ? `done` : (sc.stagesDone > 0 ? `active` : ``)}`;
+  }
+  if (scoreBar) scoreBar.style.width = `${sc.percent}%`;
+  if (line) line.textContent = `Stages completed: ${sc.stagesDone} of 4`;
+
+  // Stage badges & nav chips
+  const s1Status = document.getElementById(`s1-status`);
+  const s1ScoreTag = document.getElementById(`s1-score-tag`);
+  const checkS1Btn = document.getElementById(`check-s1-btn`);
+  if (s1Status) {
+    s1Status.textContent = appState.s1Checked ? `Evaluated` : `Not Checked`;
+    s1Status.className = `tag ${appState.s1Checked ? `done` : ``}`;
+  }
+  if (s1ScoreTag) s1ScoreTag.textContent = `${sc.s1Score} / 4 Marks`;
+  if (checkS1Btn) checkS1Btn.disabled = appState.s1Checked;
+
+  const s2Status = document.getElementById(`s2-status`);
+  const s2ScoreTag = document.getElementById(`s2-score-tag`);
+  const checkS2Btn = document.getElementById(`check-s2-btn`);
+  if (s2Status) {
+    s2Status.textContent = appState.s2Checked ? `Evaluated` : `Not Checked`;
+    s2Status.className = `tag ${appState.s2Checked ? `done` : ``}`;
+  }
+  if (s2ScoreTag) s2ScoreTag.textContent = `${sc.s2Score} / 4 Marks`;
+  if (checkS2Btn) checkS2Btn.disabled = appState.s2Checked;
+
+  const s3Status = document.getElementById(`s3-status`);
+  const s3ScoreTag = document.getElementById(`s3-score-tag`);
+  if (s3Status) {
+    s3Status.textContent = appState.s3Revealed ? `Self-Evaluated` : `Drafting`;
+    s3Status.className = `tag ${appState.s3Revealed ? `done` : ``}`;
+  }
+  if (s3ScoreTag) s3ScoreTag.textContent = `${sc.s3Score} / 4 Marks`;
+
+  const s4Status = document.getElementById(`s4-status`);
+  const s4ScoreTag = document.getElementById(`s4-score-tag`);
+  if (s4Status) {
+    s4Status.textContent = appState.s4Revealed ? `Self-Evaluated` : `Drafting`;
+    s4Status.className = `tag ${appState.s4Revealed ? `done` : ``}`;
+  }
+  if (s4ScoreTag) s4ScoreTag.textContent = `${sc.s4Score} / 4 Marks`;
+
+  // Nav chips
+  const navMap = [
+    [`nav-s1`, appState.s1Checked],
+    [`nav-s2`, appState.s2Checked],
+    [`nav-s3`, appState.s3Revealed],
+    [`nav-s4`, appState.s4Revealed]
+  ];
+  navMap.forEach(([id, done]) => {
+    const el = document.getElementById(id);
+    if (el) {
+      if (done) el.classList.add(`done`);
+      else el.classList.remove(`done`);
+    }
+  });
+
+  // Scorecard table
+  const setTxt = (id, txt) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = txt;
+  };
+  setTxt(`tbl-s1-status`, appState.s1Checked ? `Checked` : `Not checked`);
+  setTxt(`tbl-s1-score`, `${sc.s1Score} / 4`);
+  setTxt(`tbl-s2-status`, appState.s2Checked ? `Checked` : `Not checked`);
+  setTxt(`tbl-s2-score`, `${sc.s2Score} / 4`);
+  setTxt(`tbl-s3-status`, appState.s3Revealed ? `Self-evaluated` : `Not evaluated`);
+  setTxt(`tbl-s3-score`, `${sc.s3Score} / 4`);
+  setTxt(`tbl-s4-status`, appState.s4Revealed ? `Self-evaluated` : `Not evaluated`);
+  setTxt(`tbl-s4-score`, `${sc.s4Score} / 4`);
+  setTxt(`tbl-band`, sc.band);
+  setTxt(`tbl-total-score`, `${sc.total} / 16 (${sc.percent}%)`);
+  setTxt(`report-band-tag`, sc.band);
+
+  const preview = document.getElementById(`report-preview`);
+  if (preview && !preview.classList.contains(`hidden`)) {
+    preview.textContent = generateTxtReport();
+  }
+}
+
+function generateTxtReport() {
+  const sc = computeScores();
+  const elapsed = TOTAL_EXAM_SECONDS - appState.remainingSeconds;
+  const student = (appState.studentName || ``).trim() || `Unnamed Candidate`;
+  const today = new Date().toISOString().slice(0, 10);
+
+  const lines = [];
+  // TOTAL SCORE AT THE VERY BEGINNING OF THE EXPORTED .TXT FILE
+  lines.push(`TOTAL SCORE: ${sc.total} / 16 (${sc.percent}% — ${sc.band})`);
+  lines.push(`EXAM: GCSE English Language Paper 2, Section A — Question 4 (AO3, 16 Marks)`);
+  lines.push(`SOURCE A: The Gilded Age 1.1 Script Excerpt (01:02:10–01:07:10)`);
+  lines.push(`SOURCE B: "The Gilded Age" Episode 1 Recap: "Never The New" (Liz Kocan, Decider)`);
+  lines.push(`CANDIDATE: ${student} | DATE: ${today} | TIME USED: ${formatClock(elapsed)} / 20:00`);
+  lines.push(`SCORE BREAKDOWN: Stage 01 (${sc.s1Score}/4) + Stage 02 (${sc.s2Score}/4) + Stage 03 (${sc.s3Score}/4) + Stage 04 (${sc.s4Score}/4)`);
+  lines.push(`================================================================================`);
+  lines.push(``);
+
+  // STAGE 01
+  lines.push(`STAGE 01 — COMPARATIVE ATTITUDES, VALUES & TONES (${sc.s1Score} / 4 Marks)`);
+  lines.push(`Status: ${appState.s1Checked ? `Checked` : `Not checked yet`}`);
+  lines.push(`--------------------------------------------------------------------------------`);
+  STAGE1_DATA.forEach((q, idx) => {
+    const ans = appState.s1Answers[idx];
+    const letters = [`A`, `B`, `C`, `D`];
+    const ansLabel = ans !== null ? `${letters[ans]}. ${q.options[ans]}` : `[No answer selected]`;
+    const corrLabel = `${letters[q.correct]}. ${q.options[q.correct]}`;
+    const mark = appState.s1Checked ? (ans === q.correct ? `1 / 1` : `0 / 1`) : `Pending`;
+    lines.push(`${q.stem}`);
+    lines.push(`  Student Answer: ${ansLabel}`);
+    lines.push(`  Correct Answer: ${corrLabel}`);
+    lines.push(`  Evaluation (${mark}): ${q.rationale}`);
+    lines.push(``);
+  });
+
+  // STAGE 02
+  lines.push(`STAGE 02 — EXPLICIT METHODS & COMPARATIVE EFFECT (${sc.s2Score} / 4 Marks)`);
+  lines.push(`Status: ${appState.s2Checked ? `Checked` : `Not checked yet`}`);
+  lines.push(`--------------------------------------------------------------------------------`);
+  STAGE2_DATA.forEach((item, idx) => {
+    const mVal = appState.s2Methods[idx];
+    const mLabel = METHOD_CHOICES.find(m => m.value === mVal)?.label || `[No method selected]`;
+    const expMLabel = METHOD_CHOICES.find(m => m.value === item.expectedMethod)?.label || item.expectedMethod;
+    const eIdx = appState.s2Effects[idx];
+    const letters = [`A`, `B`, `C`];
+    const eLabel = eIdx !== null ? `${letters[eIdx]}. ${item.effects[eIdx]}` : `[No effect selected]`;
+    const corrELabel = `${letters[item.correctEffect]}. ${item.effects[item.correctEffect]}`;
+    const mMark = appState.s2Checked ? (mVal === item.expectedMethod ? 0.5 : 0) : 0;
+    const eMark = appState.s2Checked ? (eIdx === item.correctEffect ? 0.5 : 0) : 0;
+    const markStr = appState.s2Checked ? `${mMark + eMark} / 1` : `Pending`;
+
+    lines.push(`${item.title}`);
+    lines.push(`  Source A: ${item.quoteA}`);
+    lines.push(`  Source B: ${item.quoteB}`);
+    lines.push(`  Student Method: ${mLabel} (Expected: ${expMLabel})`);
+    lines.push(`  Student Effect: ${eLabel}`);
+    lines.push(`  Expected Effect: ${corrELabel}`);
+    lines.push(`  Evaluation (${markStr}): ${item.rationale}`);
+    lines.push(``);
+  });
+
+  // STAGE 03
+  const s3Labels = [
+    `Attitudes & Values compared`,
+    `Source A Method + Quote evaluated`,
+    `Source B Method + Quote evaluated`,
+    `Tone & Comparative Links analysed`
+  ];
+  lines.push(`STAGE 03 — COMPARATIVE SYNTHESIS PARAGRAPH (${sc.s3Score} / 4 Marks)`);
+  lines.push(`Status: ${appState.s3Revealed ? `Self-evaluated` : `Not yet self-evaluated`} | Word Count: ${countWords(appState.s3Text)}`);
+  lines.push(`--------------------------------------------------------------------------------`);
+  lines.push(`Student Response:`);
+  lines.push((appState.s3Text || ``).trim() || `[No written response entered]`);
+  lines.push(``);
+  lines.push(`Self-Evaluation Checklist:`);
+  s3Labels.forEach((lbl, i) => {
+    const tick = appState.s3Revealed && appState.s3Checks[i] ? `[X] 1/1` : `[ ] 0/1`;
+    lines.push(`  ${tick} — ${lbl}`);
+  });
+  lines.push(`Student Self-Reflection Note: ${(appState.s3Note || ``).trim() || `[None]`}`);
+  lines.push(``);
+  lines.push(`Level 4 Model Comparison Reference:`);
+  lines.push(`Whereas Fellowes treats inherited class rigidity as the product of real personal loss, Kocan satirises it as outmoded snobbery. In Source A, Ada’s anaphoric list—"He bought nothing. He saved nothing. He gave us, his sisters, nothing."—uses triadic repetition to make Agnes’s fear of Marian "challenging everything" emotionally comprehensible, before a sharp structural cut places Marian inside Bertha’s house, where Bertha praises her as "made of sterner stuff." In contrast, Kocan’s recap employs mocking sarcasm and bathos—"Oh, and she’s not allowed to mourn her father in this house"—to expose Agnes’s rules as absurd, reframing Marian’s sneaking out as modern empowerment rather than dangerous family disloyalty.`);
+  lines.push(``);
+
+  // STAGE 04
+  const s4Labels = [
+    `Purpose & Tone Judgement explained`,
+    `Anecdote Evaluation across both texts`,
+    `Humor / Structural Framing evaluated`,
+    `Audience Positioning conclusion reached`
+  ];
+  lines.push(`STAGE 04 — EVALUATIVE ANALYSIS: GENRE, TONE & AUDIENCE EFFECT (${sc.s4Score} / 4 Marks)`);
+  lines.push(`Status: ${appState.s4Revealed ? `Self-evaluated` : `Not yet self-evaluated`} | Word Count: ${countWords(appState.s4Text)}`);
+  lines.push(`--------------------------------------------------------------------------------`);
+  lines.push(`Student Response:`);
+  lines.push((appState.s4Text || ``).trim() || `[No written response entered]`);
+  lines.push(``);
+  lines.push(`Self-Evaluation Checklist:`);
+  s4Labels.forEach((lbl, i) => {
+    const tick = appState.s4Revealed && appState.s4Checks[i] ? `[X] 1/1` : `[ ] 0/1`;
+    lines.push(`  ${tick} — ${lbl}`);
+  });
+  lines.push(`Student Self-Reflection Note: ${(appState.s4Note || ``).trim() || `[None]`}`);
+  lines.push(``);
+  lines.push(`Level 4 Model Evaluation Reference:`);
+  lines.push(`Ultimately, the two writers’ opposing tones reflect their distinct purposes. Writing period drama, Fellowes balances Agnes’s warning—"look how that turned out"—with Ada’s quiet endorsement—"I like her energy"—structuring internal disagreement before Marian crosses Fifth Avenue, so the audience feels both the weight of old grief and the pull of new ambition. Conversely, Kocan writes as an irreverent modern commentator: her personal anecdote about brownstones "turned into a junior four" and her bathetic joke that "a New York slice cost a dollar, so Marion knows she’s screwed" collapse historical distance. By casting Stanford White as "the Bobby Berk of… Queer Eye For The Gilded Age" before quoting Peggy’s "Anything is possible," Kocan mocks elite pretension while cheering on modern social mobility.`);
+  lines.push(``);
+  lines.push(`================================================================================`);
+  lines.push(`END OF REPORT — TOTAL SCORE: ${sc.total} / 16 (${sc.percent}% — ${sc.band})`);
+
+  return lines.join(`\n`);
+}
+
+function toggleReportPreview() {
+  const pre = document.getElementById(`report-preview`);
+  const btn = document.getElementById(`preview-txt-btn`);
+  if (!pre) return;
+  const willShow = pre.classList.contains(`hidden`);
+  if (willShow) {
+    pre.textContent = generateTxtReport();
+    pre.classList.remove(`hidden`);
+    if (btn) btn.textContent = `Hide Report Preview`;
+  } else {
+    pre.classList.add(`hidden`);
+    if (btn) btn.textContent = `Preview Report Text`;
+  }
+}
+
+function downloadTxtReport() {
+  const content = generateTxtReport();
+  const filename = `Gilded_Age_GCSE_P2_Q4_Report.txt`;
+  const msg = document.getElementById(`export-status-msg`);
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: content,
+      contentType: `text/plain`,
+      encoding: `UTF-8`,
+      filename: filename
+    });
+  } else {
+    const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement(`a`);
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }
+
+  const sc = computeScores();
+  if (msg) {
+    msg.textContent = `Exported ${filename} — Total Score ${sc.total}/16 placed on line 1.`;
+  }
+}
+
+function handleResetAll(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.classList.add(`armed`);
+    btn.textContent = `Click Again to Confirm Reset`;
+    setTimeout(() => {
+      if (btn.dataset.armed === `true`) {
+        btn.dataset.armed = `false`;
+        btn.classList.remove(`armed`);
+        btn.textContent = `Reset All Work`;
+      }
+    }, 4500);
+    return;
+  }
+
+  btn.dataset.armed = `false`;
+  btn.classList.remove(`armed`);
+  btn.textContent = `Reset All Work`;
+
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+  appState = createDefaultState();
+
+  const nameEl = document.getElementById(`student-name`);
+  if (nameEl) nameEl.value = ``;
+  const s1Msg = document.getElementById(`s1-msg`);
+  if (s1Msg) s1Msg.textContent = ``;
+  const s2Msg = document.getElementById(`s2-msg`);
+  if (s2Msg) s2Msg.textContent = ``;
+  const expMsg = document.getElementById(`export-status-msg`);
+  if (expMsg) expMsg.textContent = ``;
+  const gMsg = document.getElementById(`global-status-msg`);
+  if (gMsg) gMsg.textContent = `All stages and timer reset to 20:00.`;
+
+  renderStage1();
+  renderStage2();
+  applyWritingPanels();
+  applySourcesVisibility();
+  updateTimerUI();
+  updateScoreUI();
+  persistState();
+}
+
+async function initApp() {
+  await loadSavedState();
+
+  const nameEl = document.getElementById(`student-name`);
+  if (nameEl) nameEl.value = appState.studentName || ``;
+
+  renderStage1();
+  renderStage2();
+  applyWritingPanels();
+  applySourcesVisibility();
+  updateTimerUI();
+  updateScoreUI();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>
