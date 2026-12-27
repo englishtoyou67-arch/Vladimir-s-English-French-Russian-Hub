@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOEFL iBT® Task C Reading Homework Simulation — 3 Passages (v2)</title>
+<style>
+  :root {
+    --bg-page: #f8fafc;
+    --bg-card: #ffffff;
+    --navy: #0f172a;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --teal: #0f766e;
+    --border: #cbd5e1;
+    --text-main: #1e293b;
+    --text-muted: #475569;
+    --ok-bg: #dcfce7;
+    --ok-border: #16a34a;
+    --ok-text: #14532d;
+    --err-bg: #fee2e2;
+    --err-border: #dc2626;
+    --err-text: #7f1d1d;
+    --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    --font-serif: Georgia, 'Times New Roman', serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); background: var(--bg-page); color: var(--text-main); line-height: 1.62; padding-bottom: 64px; }
+
+  /* 1. Distraction-Free Exam Header & Countdown Timer */
+  .topbar {
+    position: sticky; top: 0; z-index: 1000;
+    background: var(--navy); color: #ffffff;
+    padding: 12px 24px; border-bottom: 3px solid #3b82f6;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.2);
+  }
+
+  .topbar-inner {
+    max-width: 1080px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  }
+
+  .brand-title { font-size: 1.02rem; font-weight: 700; display: block; }
+  .brand-sub { font-size: 0.78rem; color: #cbd5e1; }
+  .controls-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+  .student-field {
+    background: #1e293b; border: 1px solid #64748b; color: #ffffff;
+    padding: 6px 12px; border-radius: 6px; font-size: 0.86rem; font-weight: 600; width: 190px;
+  }
+
+  .timer-box {
+    display: flex; align-items: center; gap: 7px;
+    background: #1e293b; border: 1px solid #60a5fa;
+    padding: 6px 12px; border-radius: 8px;
+  }
+
+  .timer-lbl { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: #bfdbfe; }
+  .timer-clock { font-family: 'Courier New', monospace; font-size: 1.06rem; font-weight: 700; min-width: 54px; text-align: center; color: #ffffff; }
+  .timer-clock.warn { color: #fbbf24; }
+  .timer-clock.end { color: #f87171; }
+
+  .btn-ctrl {
+    background: #2563eb; color: #ffffff; border: 1px solid #60a5fa;
+    padding: 4px 9px; border-radius: 5px; font-size: 0.75rem; font-weight: 600; cursor: pointer;
+  }
+  .btn-ctrl:hover { background: #1d4ed8; }
+
+  .container { max-width: 1040px; margin: 24px auto; padding: 0 18px; }
+
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 22px 24px; margin-bottom: 22px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  }
+
+  .card-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid #e2e8f0;
+  }
+
+  .card-head h2 { font-size: 1.08rem; color: var(--navy); }
+  .pill { font-size: 0.76rem; font-weight: 700; background: var(--accent-soft); color: var(--accent); padding: 3px 10px; border-radius: 999px; border: 1px solid #bfdbfe; }
+
+  /* Tabs */
+  .passage-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-btn {
+    padding: 8px 14px; border-radius: 8px; border: 1.5px solid #cbd5e1;
+    background: #f8fafc; color: #334155; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+  }
+  .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+  .passage-pane { display: none; }
+  .passage-pane.active { display: block; }
+
+  .academic-text {
+    font-family: var(--font-serif); font-size: 0.99rem; line-height: 1.78;
+    background: #f8fafc; border-left: 4px solid #2563eb;
+    padding: 16px 20px; border-radius: 8px; margin-bottom: 16px;
+  }
+
+  /* MCQs */
+  .mcq-item {
+    background: #ffffff; border: 1px solid #cbd5e1;
+    border-radius: 12px; padding: 14px 16px; margin-bottom: 12px;
+  }
+
+  .mcq-q-header {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px;
+  }
+
+  .mcq-type-tag {
+    font-size: 0.72rem; font-weight: 700; background: #eff6ff; color: #1d4ed8;
+    border: 1px solid #bfdbfe; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+  }
+
+  .mcq-options { display: flex; flex-direction: column; gap: 7px; }
+
+  .mcq-option-btn {
+    text-align: left; background: #f8fafc; border: 1.5px solid #cbd5e1;
+    border-radius: 8px; padding: 9px 13px; font-size: 0.91rem; color: #1e293b;
+    cursor: pointer; font-family: var(--font-sans);
+  }
+
+  .mcq-option-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .mcq-option-btn.selected { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; font-weight: 600; }
+  .mcq-option-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 600; }
+  .mcq-option-btn.wrong { background: var(--err-bg); border-bottom-color: var(--err-border); border-color: var(--err-border); color: var(--err-text); }
+
+  .mcq-feedback {
+    margin-top: 9px; padding: 9px 12px; border-radius: 8px;
+    font-size: 0.87rem; display: none;
+  }
+  .mcq-feedback.show { display: block; }
+  .fb-correct { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
+  .fb-wrong { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
+
+  /* 4-Step Verification Protocol */
+  .protocol-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 12px; margin-bottom: 12px;
+  }
+  .protocol-step {
+    background: #f0fdfa; border: 1.5px solid #5eead4;
+    border-radius: 10px; padding: 12px 14px; font-size: 0.86rem;
+  }
+  .protocol-step strong { color: #0f766e; display: block; margin-bottom: 4px; }
+
+  textarea.work-area {
+    width: 100%; min-height: 92px; padding: 12px; border-radius: 10px;
+    border: 1.5px solid #94a3b8; font-family: var(--font-sans); font-size: 0.92rem; resize: vertical;
+  }
+
+  /* Russian Toggles */
+  .expr-row {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    padding: 9px 12px; border: 1px solid #e2e8f0; border-radius: 8px;
+    margin-bottom: 8px; background: #f8fafc; gap: 8px;
+  }
+  .btn-ru {
+    background: #fef9c3; border: 1px solid #eab308; color: #713f12;
+    font-size: 0.77rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; cursor: pointer;
+  }
+  .ru-hidden {
+    display: none; font-weight: 700; color: #92400e; background: #fffbeb;
+    padding: 3px 8px; border-radius: 4px; border-left: 3px solid #d97706; font-size: 0.85rem;
+  }
+  .ru-hidden.open { display: inline-block; }
+
+  /* Rubric Table */
+  .audit-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.87rem; }
+  .audit-table th, .audit-table td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+  .audit-table th { background: #eff6ff; color: #1e3a8a; }
+
+  .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+  .btn-primary { background: var(--navy); color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+  .btn-export { background: var(--teal); color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+  .stat-pill { background: #f1f5f9; border: 1px solid #cbd5e1; padding: 5px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; }
+
+  .recall-json {
+    background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px;
+    padding: 12px; font-family: 'Courier New', monospace; font-size: 0.81rem;
+    overflow-x: auto; margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Header & Countdown Timer (5:00 per passage / 15:00 full set) -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <span class="brand-title">TOEFL iBT® Task C Reading Homework Simulation — 3 Academic Passages</span>
+        <span class="brand-sub">Recommended Subtask Time: 4.5–5:00 per Passage · 15 MCQs Total · Full Rationales &amp; .TXT Export</span>
+      </div>
+      <div class="controls-group">
+        <input type="text" id="studentName" class="student-field" value="Teenager (17, L1 Russian)" aria-label="Student Name">
+        <div class="timer-box">
+          <span class="timer-lbl">Timer:</span>
+          <span id="clockReadout" class="timer-clock">05:00</span>
+          <button type="button" class="btn-ctrl" onclick="startClock()">Start</button>
+          <button type="button" class="btn-ctrl" onclick="pauseClock()">Pause</button>
+          <button type="button" class="btn-ctrl" onclick="setTimer(300)">5m</button>
+          <button type="button" class="btn-ctrl" onclick="setTimer(900)">15m</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. Exam Simulation Area (3 Passages x 5 MCQs) -->
+    <section class="card" aria-label="TOEFL Task C Reading Simulation">
+      <div class="card-head">
+        <h2>1. Task C: "Read an Academic Passage" (3 Unseen Texts · 5 MCQs Each)</h2>
+        <span class="pill" id="liveScorePill">Score: Pending Submission (15 Items)</span>
+      </div>
+
+      <div class="passage-tabs">
+        <button type="button" class="tab-btn active" onclick="switchPassage(1, this)">Passage 1: Physical Science</button>
+        <button type="button" class="tab-btn" onclick="switchPassage(2, this)">Passage 2: Art History</button>
+        <button type="button" class="tab-btn" onclick="switchPassage(3, this)">Passage 3: Biology</button>
+      </div>
+
+      <!-- Passage 1: Physical Science (~202 words) -->
+      <div id="passage1" class="passage-pane active">
+        <div class="academic-text">
+          <strong>Passage 1 — Superconductivity at Low Temperatures (Physical Science · ~202 words)</strong><br>
+          In most ordinary metals, electric current encounters resistance as moving electrons collide with vibrating atoms inside the crystal lattice. These collisions convert electrical energy into waste heat, limiting the efficiency of power lines and electronic circuits. In 1911, however, Dutch physicist Heike Kamerlingh Onnes observed a remarkable phenomenon while cooling mercury below 4.2 Kelvin: its electrical resistance abruptly vanished. Materials exhibiting this zero-resistance state are known as superconductors. Besides conducting electricity without energy loss, superconductors display the Meissner effect, actively expelling magnetic fields from their interior rather than merely blocking new fields. As a result, a small magnet placed above a cooled superconductor levitates effortlessly in midair. For decades, practical applications remained restricted because maintaining temperatures near absolute zero required expensive liquid helium. The discovery of high-temperature ceramic superconductors in the late 1980s relaxed this constraint somewhat, allowing cooling with far cheaper liquid nitrogen. Nevertheless, these ceramic materials are brittle and difficult to shape into flexible wires. Consequently, engineers currently reserve superconducting cables mainly for specialized equipment such as magnetic resonance imaging (MRI) scanners and particle accelerators, while continuing to search for stable materials that operate near room temperature.
+        </div>
+        <div id="p1Mcqs"></div>
+      </div>
+
+      <!-- Passage 2: Art History (~199 words) -->
+      <div id="passage2" class="passage-pane">
+        <div class="academic-text">
+          <strong>Passage 2 — Chiaroscuro in Baroque Painting (Art History · ~199 words)</strong><br>
+          During the late sixteenth and seventeenth centuries, European painters developed chiaroscuro—a technique built on stark contrasts between illuminated figures and deep, surrounding shadows—to intensify emotional drama on canvas. The Italian master Caravaggio pushed this approach even further into tenebrism, where entire backgrounds disappear into near-total darkness while a single directional beam spotlights the central action. Rather than evenly lighting a serene scene as many Renaissance artists preferred, Baroque painters treated darkness as an active storytelling tool. By obscuring secondary details, strong light directs the viewer's eye immediately toward crucial gestures, facial expressions, and moments of moral tension. Furthermore, chiaroscuro creates a convincing illusion of three-dimensional volume on a flat surface, making fabric folds and outstretched hands appear almost tangible. Outside Italy, northern European artists adapted the technique for intimate domestic subjects; Johannes Vermeer, for example, softened the contrast by letting gentle daylight filter through side windows onto quiet household interiors. Although modern photography and cinema rely heavily on digital grading, contemporary directors still borrow Caravaggio's lighting geometry to frame suspenseful scenes without adding extra dialogue.
+        </div>
+        <div id="p2Mcqs"></div>
+      </div>
+
+      <!-- Passage 3: Biology (~204 words) -->
+      <div id="passage3" class="passage-pane">
+        <div class="academic-text">
+          <strong>Passage 3 — Bioluminescence in the Deep Ocean (Biology · ~204 words)</strong><br>
+          Below roughly 200 meters in the ocean, sunlight fades too rapidly to support photosynthesis, leaving vast regions in perpetual darkness. In this twilight and midnight zone, bioluminescence—the biochemical production of light by living organisms—serves as an essential survival adaptation. Most marine bioluminescence arises when a light-emitting molecule called luciferin reacts with oxygen in the presence of the enzyme luciferase. Because blue-green wavelengths travel farthest through seawater, the majority of deep-sea species emit light in that narrow color range rather than red or orange. Notably, organisms deploy this cold light for contrasting ecological purposes. Some predators, such as the anglerfish, dangle a glowing lure near their jaws to attract unsuspecting prey within striking distance. Conversely, certain squid release clouds of luminous mucus when startled, briefly blinding pursuing hunters while escaping unseen. Other species use bioluminescence as counter-illumination: light-producing organs along their undersides match the faint downwelling light from above, effectively erasing their dark silhouette from predators swimming below. Unlike incandescent bulbs, which waste substantial energy as heat, biological light converts nearly all chemical energy directly into visible illumination.
+        </div>
+        <div id="p3Mcqs"></div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn-primary" onclick="submitAndRevealAll()">Submit &amp; Reveal Full Answer Keys + Rationales</button>
+        <span class="stat-pill" id="answeredCount">Answered: 0 / 15</span>
+      </div>
+    </section>
+
+    <!-- 2. Key Expressions (Hidden Russian Toggles) -->
+    <section class="card" aria-label="Target Academic Expressions">
+      <div class="card-head">
+        <h2>2. Target Expressions (Click "Translate into Russian" Only to Verify)</h2>
+        <span class="pill">6 Cross-Passage Terms</span>
+      </div>
+      <div class="expr-row"><span><strong>1. abruptly vanished</strong> (P1)</span><div><span id="ru1" class="ru-hidden">резко исчезло</span> <button type="button" class="btn-ru" onclick="toggleRu('ru1', this)">Translate into Russian</button></div></div>
+      <div class="expr-row"><span><strong>2. relaxed this constraint</strong> (P1)</span><div><span id="ru2" class="ru-hidden">ослабило это ограничение</span> <button type="button" class="btn-ru" onclick="toggleRu('ru2', this)">Translate into Russian</button></div></div>
+      <div class="expr-row"><span><strong>3. stark contrasts</strong> (P2)</span><div><span id="ru3" class="ru-hidden">резкие контрасты</span> <button type="button" class="btn-ru" onclick="toggleRu('ru3', this)">Translate into Russian</button></div></div>
+      <div class="expr-row"><span><strong>4. obscuring secondary details</strong> (P2)</span><div><span id="ru4" class="ru-hidden">скрывая / затемняя второстепенные детали</span> <button type="button" class="btn-ru" onclick="toggleRu('ru4', this)">Translate into Russian</button></div></div>
+      <div class="expr-row"><span><strong>5. perpetual darkness</strong> (P3)</span><div><span id="ru5" class="ru-hidden">вечная / постоянная темнота</span> <button type="button" class="btn-ru" onclick="toggleRu('ru5', this)">Translate into Russian</button></div></div>
+      <div class="expr-row"><span><strong>6. erasing their dark silhouette</strong> (P3)</span><div><span id="ru6" class="ru-hidden">стирая свой тёмный силуэт</span> <button type="button" class="btn-ru" onclick="toggleRu('ru6', this)">Translate into Russian</button></div></div>
+    </section>
+
+    <!-- 3. 4-Step Post-Test Answer-Analysis Protocol -->
+    <section class="card" aria-label="4-Step Post-Test Protocol">
+      <div class="card-head">
+        <h2>3. 4-Step Post-Test Answer-Analysis Protocol (Required Even at 100%)</h2>
+        <span class="pill">Error &amp; Trap Audit</span>
+      </div>
+      <div class="protocol-grid">
+        <div class="protocol-step"><strong>Step 1: Anchor the Line</strong>Locate the exact sentence in the passage that proves the correct option.</div>
+        <div class="protocol-step"><strong>Step 2: Classify the Trap</strong>Label the wrong option: <em>Reversed logic? Wrong number? Too extreme? Not mentioned?</em></div>
+        <div class="protocol-step"><strong>Step 3: Check Lexical Match</strong>Match exact synonyms (<em>abruptly = suddenly</em>, <em>tangible = touchable</em>, <em>perpetual = constant</em>).</div>
+        <div class="protocol-step"><strong>Step 4: Log One Takeaway</strong>Record one reading rule to apply on your next timed passage.</div>
+      </div>
+      <textarea id="auditNotes" class="work-area" placeholder="Write your Step 1–4 verification notes here (even if you scored 15/15, record 1 distractor trap you spotted)..."></textarea>
+    </section>
+
+    <!-- 4. Tier A Self-Evaluation Rubric & .TXT Export -->
+    <section class="card" aria-label="Self-Evaluation Rubric and Export">
+      <div class="card-head">
+        <h2>4. Tier A (Band 7.5–8.5 Mastery) Self-Audit &amp; .TXT Export</h2>
+        <span class="pill">Offline .TXT</span>
+      </div>
+      <table class="audit-table">
+        <thead>
+          <tr>
+            <th>Mastery Criterion (Tier A: Band 7.5–8.5)</th>
+            <th>Self-Rating</th>
+            <th>Evidence / Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Factual &amp; Negative Factual Precision</strong></td>
+            <td>
+              <select id="rub1" style="padding:5px;border-radius:6px;border:1px solid #94a3b8;">
+                <option value="Achieved (Band 8.0-8.5)">Achieved (Band 8.0–8.5)</option>
+                <option value="Approaching (Band 7.5)" selected>Approaching (Band 7.5)</option>
+                <option value="Needs Review">Needs Review</option>
+              </select>
+            </td>
+            <td><input type="text" id="ev1" style="width:100%;padding:5px;border:1px solid #cbd5e1;border-radius:5px;" placeholder="e.g., checked P1 brittle ceramic detail"></td>
+          </tr>
+          <tr>
+            <td><strong>2. Vocabulary &amp; Sentence Function</strong></td>
+            <td>
+              <select id="rub2" style="padding:5px;border-radius:6px;border:1px solid #94a3b8;">
+                <option value="Achieved (Band 8.0-8.5)">Achieved (Band 8.0–8.5)</option>
+                <option value="Approaching (Band 7.5)" selected>Approaching (Band 7.5)</option>
+                <option value="Needs Review">Needs Review</option>
+              </select>
+            </td>
+            <td><input type="text" id="ev2" style="width:100%;padding:5px;border:1px solid #cbd5e1;border-radius:5px;" placeholder="e.g., decoded 'obscuring' from context"></td>
+          </tr>
+          <tr>
+            <td><strong>3. Timing &amp; 4-Step Audit Discipline</strong></td>
+            <td>
+              <select id="rub3" style="padding:5px;border-radius:6px;border:1px solid #94a3b8;">
+                <option value="Achieved (Band 8.0-8.5)">Achieved (Band 8.0–8.5)</option>
+                <option value="Approaching (Band 7.5)" selected>Approaching (Band 7.5)</option>
+                <option value="Needs Review">Needs Review</option>
+              </select>
+            </td>
+            <td><input type="text" id="ev3" style="width:100%;padding:5px;border:1px solid #cbd5e1;border-radius:5px;" placeholder="e.g., finished each passage in 5:00"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <pre id="recallJsonOut" class="recall-json">{
+  "student": "Lena (17, L1 Russian)",
+  "task": "TOEFL Task C Reading Homework Simulation (3 Passages, 15 MCQs)",
+  "score": "pending",
+  "targets": [
+    "abruptly vanished",
+    "relaxed this constraint",
+    "stark contrasts",
+    "obscuring secondary details",
+    "perpetual darkness",
+    "erasing their dark silhouette"
+  ],
+  "review_schedule": ["Day-3", "Day-7"]
+}</pre>
+
+      <div class="action-row">
+        <button type="button" class="btn-export" onclick="exportTxtReport()">Download Clean .TXT Homework Report</button>
+      </div>
+    </section>
+
+  </main>
+
+<script>
+  const QUESTIONS = {
+    p1: [
+      { id: 'p1q1', type: 'Factual Information', q: '1. According to Passage 1, what causes waste heat in ordinary metals carrying electric current?',
+        opts: ['Electrons colliding with vibrating atoms in the crystal lattice', 'Magnetic fields pushing electrons out of the wire', 'Cooling mercury below 4.2 Kelvin', 'Liquid nitrogen reacting with ceramic fibers'],
+        ans: 0, rat: 'Passage 1 states "moving electrons collide with vibrating atoms inside the crystal lattice. These collisions convert electrical energy into waste heat."' },
+      { id: 'p1q2', type: 'Vocabulary in Context', q: '2. The word "abruptly" in Passage 1 is closest in meaning to:',
+        opts: ['gradually', 'suddenly', 'partially', 'temporarily'],
+        ans: 1, rat: '"Abruptly vanished" means disappeared suddenly/immediately below 4.2 Kelvin.' },
+      { id: 'p1q3', type: 'Negative Factual / Detail', q: '3. Which of the following is NOT true of ceramic high-temperature superconductors?',
+        opts: ['They were discovered in the late 1980s.', 'They can be cooled with liquid nitrogen.', 'They are easy to bend into flexible household wires.', 'They are described as brittle.'],
+        ans: 2, rat: 'The text explicitly says "these ceramic materials are brittle and difficult to shape into flexible wires."' },
+      { id: 'p1q4', type: 'Sentence Function / Relationship', q: '4. What is the function of the sentence describing the Meissner effect?',
+        opts: ['To introduce a second defining property of superconductors beyond zero resistance.', 'To explain why liquid helium is expensive.', 'To prove that mercury is magnetic at room temperature.', 'To contradict Kamerlingh Onnes’s 1911 discovery.'],
+        ans: 0, rat: 'Starting with "Besides conducting electricity without energy loss," it adds a second key property explaining magnetic levitation.' },
+      { id: 'p1q5', type: 'Inference / Author Purpose', q: '5. What can be inferred about room-temperature superconductors from the final sentence?',
+        opts: ['They are already used in most home power lines.', 'Scientists have not yet found a stable one suitable for widespread everyday use.', 'They can only operate inside MRI scanners.', 'They require liquid helium to function.'],
+        ans: 1, rat: 'The phrase "continuing to search for stable materials that operate near room temperature" implies none are yet widely viable.' }
+    ],
+    p2: [
+      { id: 'p2q1', type: 'Factual Information', q: '1. According to Passage 2, how does Caravaggio’s tenebrism differ from typical Renaissance lighting?',
+        opts: ['It lights every corner of a serene scene evenly.', 'It plunges backgrounds into near-total darkness with a single spotlight.', 'It avoids showing facial expressions or hand gestures.', 'It relies exclusively on soft northern window daylight.'],
+        ans: 1, rat: 'The text states "entire backgrounds disappear into near-total darkness while a single directional beam spotlights the central action."' },
+      { id: 'p2q2', type: 'Vocabulary in Context', q: '2. The word "tangible" in Passage 2 is closest in meaning to:',
+        opts: ['invisible', 'touchable / real', 'ancient', 'fragile'],
+        ans: 1, rat: 'Creating an illusion of 3D volume makes fabric and hands appear "almost tangible" (physically real/touchable).' },
+      { id: 'p2q3', type: 'Negative Factual / Detail', q: '3. Which of the following is NOT mentioned as an effect or use of chiaroscuro?',
+        opts: ['Directing the viewer’s eye to key gestures', 'Creating an illusion of three-dimensional volume', 'Lowering the cost of oil pigments in Italy', 'Influencing lighting in contemporary cinema'],
+        ans: 2, rat: 'Pigment cost is never mentioned in Passage 2.' },
+      { id: 'p2q4', type: 'Sentence Function / Relationship', q: '4. Why does the author mention Johannes Vermeer?',
+        opts: ['To contrast a softer northern domestic adaptation with Caravaggio’s starker style.', 'To argue that Baroque painting rejected light completely.', 'To prove that Caravaggio painted only household interiors.', 'To introduce digital color grading in photography.'],
+        ans: 0, rat: 'Vermeer is introduced to show how northern European artists "softened the contrast" for quiet domestic scenes.' },
+      { id: 'p2q5', type: 'Inference / Author Purpose', q: '5. What does the final sentence imply about Baroque lighting techniques?',
+        opts: ['They became obsolete once digital cameras appeared.', 'Their visual storytelling power remains relevant in modern filmmaking.', 'Modern directors only use them for comedy dialogue.', 'They are banned in contemporary art schools.'],
+        ans: 1, rat: 'Saying "contemporary directors still borrow Caravaggio’s lighting geometry to frame suspenseful scenes" shows enduring relevance.' }
+    ],
+    p3: [
+      { id: 'p3q1', type: 'Factual Information', q: '1. According to Passage 3, what reacts with oxygen to produce most marine bioluminescence?',
+        opts: ['Chlorophyll', 'Luciferin (with luciferase)', 'Liquid nitrogen', 'Red-orange pigments'],
+        ans: 1, rat: 'Passage 3 explicitly states "a light-emitting molecule called luciferin reacts with oxygen in the presence of the enzyme luciferase."' },
+      { id: 'p3q2', type: 'Vocabulary in Context', q: '2. The word "perpetual" in Passage 3 is closest in meaning to:',
+        opts: ['brief', 'constant / endless', 'artificial', 'colorful'],
+        ans: 1, rat: 'Below 200 m, sunlight fades too rapidly, leaving "perpetual darkness" (continuous/endless darkness).' },
+      { id: 'p3q3', type: 'Negative Factual / Detail', q: '3. Which ecological function of bioluminescence is NOT mentioned in Passage 3?',
+        opts: ['Attracting prey with a glowing lure', 'Escaping hunters with a luminous cloud', 'Matching downwelling light to hide a silhouette', 'Warming deep-sea water to protect fish eggs'],
+        ans: 3, rat: 'The passage notes cold biological light wastes almost no energy as heat and never mentions warming eggs.' },
+      { id: 'p3q4', type: 'Sentence Function / Relationship', q: '4. What is the relationship between the sentence about the anglerfish and the sentence starting with "Conversely"?',
+        opts: ['Contrasting uses (predation vs. defense/escape)', 'Chronological steps in a single hunt', 'Cause and chemical formula', 'Definition and exact synonym'],
+        ans: 0, rat: '"Conversely" contrasts an offensive tactic (anglerfish luring prey) with a defensive tactic (squid escaping hunters).' },
+      { id: 'p3q5', type: 'Inference / Author Purpose', q: '5. What can be inferred about red light in deep seawater compared to blue-green light?',
+        opts: ['Red light travels farther than blue-green light.', 'Red light is absorbed faster and does not travel as far through seawater.', 'Red light is produced by luciferase only in squid.', 'Red light creates less heat than blue-green light.'],
+        ans: 1, rat: 'Because "blue-green wavelengths travel farthest through seawater," red or orange wavelengths must fade over shorter distances.' }
+    ]
+  };
+
+  const userSelections = {};
+  let submitted = false;
+
+  function renderAllMcqs() {
+    ['p1', 'p2', 'p3'].forEach(key => {
+      const box = document.getElementById(key + 'Mcqs');
+      box.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      QUESTIONS[key].forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'mcq-item';
+        const optsHtml = item.opts.map((opt, idx) =>
+          `<button type="button" class="mcq-option-btn" id="btn-${item.id}-${idx}" onclick="selectAns('${item.id}', ${idx}, this)">${letters[idx]}) ${opt}</button>`
+        ).join('');
+        div.innerHTML = `
+          <div class="mcq-q-header">
+            <p><strong>${item.q}</strong></p>
+            <span class="mcq-type-tag">${item.type}</span>
+          </div>
+          <div class="mcq-options">${optsHtml}</div>
+          <div class="mcq-feedback" id="fb-${item.id}"><strong>Rationale:</strong> ${item.rat}</div>
+        `;
+        box.appendChild(div);
+      });
+    });
+  }
+
+  function selectAns(qid, idx, btn) {
+    if (submitted) return;
+    userSelections[qid] = idx;
+    btn.parentElement.querySelectorAll('.mcq-option-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    document.getElementById('answeredCount').textContent = 'Answered: ' + Object.keys(userSelections).length + ' / 15';
+  }
+
+  function submitAndRevealAll() {
+    pauseClock();
+    submitted = true;
+    let score = 0;
+    ['p1', 'p2', 'p3'].forEach(k => {
+      QUESTIONS[k].forEach(q => {
+        const chosen = userSelections[q.id];
+        const fb = document.getElementById('fb-' + q.id);
+        fb.classList.add('show');
+        q.opts.forEach((_, idx) => {
+          const b = document.getElementById('btn-' + q.id + '-' + idx);
+          b.classList.remove('selected', 'correct', 'wrong');
+          if (idx === q.ans) b.classList.add('correct');
+          else if (idx === chosen && chosen !== q.ans) b.classList.add('wrong');
+        });
+        if (chosen === q.ans) {
+          score++;
+          fb.classList.remove('fb-wrong');
+          fb.classList.add('fb-correct');
+        } else {
+          fb.classList.remove('fb-correct');
+          fb.classList.add('fb-wrong');
+        }
+      });
+    });
+    document.getElementById('liveScorePill').textContent = 'Final Score: ' + score + ' / 15';
+    syncJson(score + '/15');
+  }
+
+  function switchPassage(num, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.passage-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('passage' + num).classList.add('active');
+  }
+
+  function toggleRu(id, btn) {
+    const open = document.getElementById(id).classList.toggle('open');
+    btn.textContent = open ? 'Hide Russian' : 'Translate into Russian';
+  }
+
+  /* Countdown Timer */
+  let secLeft = 300, timerId = null;
+  function fmt(s) { return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }
+  function renderClock() {
+    const el = document.getElementById('clockReadout');
+    el.textContent = fmt(secLeft);
+    el.classList.remove('warn', 'end');
+    if (secLeft === 0) el.classList.add('end');
+    else if (secLeft <= 60) el.classList.add('warn');
+  }
+  function setTimer(s) { pauseClock(); secLeft = s; renderClock(); }
+  function startClock() { if (timerId || secLeft <= 0) return; timerId = setInterval(() => { if (secLeft > 0) { secLeft--; renderClock(); } else pauseClock(); }, 1000); }
+  function pauseClock() { clearInterval(timerId); timerId = null; }
+
+  function syncJson(scoreStr) {
+    const obj = {
+      student: document.getElementById('studentName').value.trim() || 'Lena (17, L1 Russian)',
+      task: 'TOEFL Task C Reading Homework Simulation (3 Passages, 15 MCQs)',
+      score: scoreStr || (submitted ? document.getElementById('liveScorePill').textContent.replace('Final Score: ', '') : 'pending'),
+      targets: ['abruptly vanished', 'relaxed this constraint', 'stark contrasts', 'obscuring secondary details', 'perpetual darkness', 'erasing their dark silhouette'],
+      review_schedule: ['Day-3', 'Day-7']
+    };
+    document.getElementById('recallJsonOut').textContent = JSON.stringify(obj, null, 2);
+  }
+
+  function exportTxtReport() {
+    if (!submitted) submitAndRevealAll();
+    const student = document.getElementById('studentName').value.trim() || 'Lena';
+    const letters = ['A', 'B', 'C', 'D'];
+    const lines = [
+      '====================================================================',
+      'TOEFL iBT TASK C READING HOMEWORK SIMULATION — DIAGNOSTIC REPORT',
+      '====================================================================',
+      'Student: ' + student,
+      document.getElementById('liveScorePill').textContent,
+      '',
+      'GRADED ANSWERS & RATIONALES:'
+    ];
+    ['p1', 'p2', 'p3'].forEach((k, idx) => {
+      lines.push('\n--- PASSAGE ' + (idx + 1) + ' ---');
+      QUESTIONS[k].forEach(q => {
+        const ch = userSelections[q.id];
+        const st = ch === undefined ? 'UNANSWERED' : (ch === q.ans ? 'CORRECT' : 'INCORRECT');
+        lines.push(`${q.q} [${q.type}]`);
+        lines.push(`  Chosen: ${ch !== undefined ? letters[ch] : '-'} | Correct: ${letters[q.ans]} [${st}]`);
+        lines.push(`  Rationale: ${q.rat}`);
+      });
+    });
+    lines.push(
+      '',
+      '4-STEP POST-TEST VERIFICATION NOTES:',
+      document.getElementById('auditNotes').value.trim() || '[None entered]',
+      '',
+      'TIER A (BAND 7.5-8.5 MASTERY) SELF-AUDIT:',
+      '- Factual & Negative Factual: ' + document.getElementById('rub1').value + ' | Evidence: ' + (document.getElementById('ev1').value || '-'),
+      '- Vocabulary & Sentence Function: ' + document.getElementById('rub2').value + ' | Evidence: ' + (document.getElementById('ev2').value || '-'),
+      '- Timing & 4-Step Audit: ' + document.getElementById('rub3').value + ' | Evidence: ' + (document.getElementById('ev3').value || '-'),
+      '',
+      'DAY-3 / DAY-7 SPACED-RECALL JSON BLOCK:',
+      document.getElementById('recallJsonOut').textContent,
+      '===================================================================='
+    );
+    const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'TOEFL_TaskC_Reading_Homework_Simulation_v2.txt';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  document.addEventListener('DOMContentLoaded', renderAllMcqs);
+</script>
+</body>
+</html>
