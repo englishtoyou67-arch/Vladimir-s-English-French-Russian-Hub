@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> New Year 2027 Speaking Quest — Mystery Band Challenge &amp; Magic Wish</title>
+<style>
+  :root {
+    --text-main: #1e293b;
+    --text-muted: #475569;
+    --card-radius: 16px;
+    --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+    --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    --font-serif: Georgia, 'Times New Roman', serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+    color: var(--text-main);
+    line-height: 1.62;
+    padding-bottom: 72px;
+  }
+
+  /* Sticky Top Nav */
+  .top-nav {
+    position: sticky; top: 0; z-index: 1000;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  }
+  .nav-inner {
+    max-width: 1140px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill-tag {
+    text-decoration: none; font-weight: 700; font-size: 0.81rem;
+    padding: 6px 11px; border-radius: 999px; border: 1.5px solid transparent;
+    transition: transform 0.15s ease;
+  }
+  .pill-tag:hover { transform: translateY(-1px); }
+  .p1 { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+  .p2 { background: #f0fdf4; border-color: #bbf7d0; color: #15803d; }
+  .p3 { background: #fefce8; border-color: #fef08a; color: #a16207; }
+  .p4 { background: #faf5ff; border-color: #e9d5ff; color: #7e22ce; }
+  .p5 { background: #fff1f2; border-color: #fecdd3; color: #be123c; }
+  .p6 { background: #eef2ff; border-color: #c7d2fe; color: #4338ca; }
+
+  .session-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .student-input {
+    padding: 6px 10px; border: 1.5px solid #cbd5e1; border-radius: 8px;
+    font-size: 0.84rem; font-weight: 600; color: #0f172a; width: 190px; background: #f8fafc;
+  }
+  .stopwatch-box {
+    display: flex; align-items: center; gap: 6px;
+    background: #f1f5f9; padding: 5px 10px; border-radius: 10px; border: 1px solid #cbd5e1;
+  }
+  .timer-display { font-family: 'Courier New', monospace; font-weight: 700; font-size: 0.94rem; min-width: 52px; text-align: center; }
+  .btn-mini {
+    padding: 4px 8px; border-radius: 6px; border: 1px solid #94a3b8;
+    background: #fff; font-size: 0.76rem; font-weight: 600; cursor: pointer; color: #334155;
+  }
+  .btn-mini:hover { background: #e2e8f0; }
+
+  .container { max-width: 1040px; margin: 24px auto; padding: 0 18px; }
+
+  .quest-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #312e81 100%);
+    color: #fff;
+    border-radius: var(--card-radius);
+    padding: 26px 30px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+    border-bottom: 4px solid #f59e0b;
+  }
+  .quest-banner h1 { font-size: 1.48rem; margin-bottom: 6px; }
+  .quest-banner p { font-size: 0.95rem; color: #e2e8f0; }
+  .progress-row {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center;
+  }
+  .prog-badge {
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
+    padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+  }
+
+  .card {
+    background: #ffffff; border-radius: var(--card-radius);
+    padding: 26px 30px; margin-bottom: 26px;
+    box-shadow: var(--shadow-sm); border: 2px solid transparent;
+    scroll-margin-top: 76px;
+  }
+  #intro { background: #eff6ff; border-color: #bfdbfe; }
+  #task1 { background: #f0fdf4; border-color: #bbf7d0; }
+  #task2 { background: #fefce8; border-color: #fef08a; }
+  #task3 { background: #faf5ff; border-color: #e9d5ff; }
+  #magic { background: linear-gradient(135deg, #fff1f2 0%, #fef3c7 100%); border-color: #fb7185; }
+  #finale { background: #eef2ff; border-color: #c7d2fe; }
+
+  .mod-header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(15,23,42,0.1);
+  }
+  .mod-tag {
+    font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+    padding: 4px 10px; border-radius: 6px; background: rgba(255,255,255,0.92); color: #0f172a;
+  }
+  .mod-title { font-size: 1.24rem; font-weight: 700; color: #0f172a; margin-top: 4px; }
+  .time-chip {
+    font-size: 0.79rem; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+    background: #fff; border: 1px solid rgba(15,23,42,0.14); color: #334155;
+  }
+
+  .panel {
+    background: #fff; border-radius: 12px; padding: 18px 20px;
+    margin-bottom: 14px; border: 1px solid rgba(15,23,42,0.08);
+  }
+
+  /* Mystery Clip Cards */
+  .clip-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px; margin-top: 12px;
+  }
+  .mystery-card {
+    background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 12px;
+    padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .mystery-card h3 { font-size: 1.02rem; color: #0f172a; margin-bottom: 6px; }
+  .btn-play {
+    background: #1e293b; color: #fff; border: none; padding: 7px 13px;
+    border-radius: 8px; font-weight: 700; font-size: 0.83rem; cursor: pointer;
+  }
+  .btn-play:hover { background: #0f172a; }
+  .btn-guess {
+    background: #fff; color: #1e293b; border: 1.5px solid #94a3b8;
+    padding: 6px 11px; border-radius: 7px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+  }
+  .btn-guess:hover { background: #e2e8f0; }
+  .btn-guess.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .btn-guess.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+  .btn-reveal {
+    background: #0f766e; color: #fff; border: none; padding: 6px 12px;
+    border-radius: 7px; font-weight: 700; font-size: 0.8rem; cursor: pointer; margin-top: 8px;
+  }
+  .btn-reveal:hover { background: #115e59; }
+
+  .reveal-panel {
+    display: none; margin-top: 10px; padding: 11px 13px;
+    background: #f0fdf4; border-left: 4px solid #16a34a;
+    border-radius: 7px; font-size: 0.87rem;
+  }
+  .reveal-panel.show { display: block; }
+
+  /* Collocations */
+  .colloc-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;
+  }
+  .colloc-card {
+    background: #fff; border: 1.5px solid #c084fc; border-radius: 12px; padding: 14px 16px;
+  }
+  .colloc-title { font-weight: 800; color: #6b21a8; font-size: 1rem; margin-bottom: 6px; }
+  .btn-ru {
+    background: #fef9c3; border: 1px solid #eab308; color: #713f12;
+    font-size: 0.76rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; cursor: pointer;
+  }
+  .ru-gloss {
+    display: none; margin-top: 6px; padding: 4px 8px; background: #fffbeb;
+    border-left: 3px solid #d97706; font-size: 0.84rem; font-weight: 600; color: #92400e;
+  }
+  .ru-gloss.show { display: block; }
+
+  /* Magic Question */
+  .magic-opt {
+    display: block; width: 100%; text-align: left;
+    background: #fff; border: 2px solid #cbd5e1; border-radius: 10px;
+    padding: 11px 15px; margin-bottom: 9px; font-size: 0.94rem; cursor: pointer;
+    font-family: var(--font-sans); transition: all 0.15s ease;
+  }
+  .magic-opt:hover { border-color: #f59e0b; background: #fffbeb; }
+  .magic-opt.win { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+  .magic-opt.miss { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+  .wish-vault {
+    display: none; margin-top: 16px; padding: 20px 22px;
+    background: linear-gradient(135deg, #fefce8 0%, #dcfce7 100%);
+    border: 2px solid #f59e0b; border-radius: 14px; text-align: center;
+  }
+  .wish-vault.unlocked { display: block; animation: popIn 0.4s ease; }
+  @keyframes popIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  .wish-input {
+    width: 100%; max-width: 580px; padding: 11px 14px; margin: 12px auto;
+    border: 2px solid #d97706; border-radius: 10px; font-size: 0.96rem;
+    font-family: var(--font-sans); display: block;
+  }
+
+  .btn-wish {
+    background: linear-gradient(135deg, #d97706, #ea580c); color: #fff;
+    border: none; padding: 11px 22px; border-radius: 10px;
+    font-weight: 800; font-size: 0.95rem; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(217,119,6,0.3);
+  }
+  .wish-sealed {
+    display: none; margin-top: 14px; font-size: 1.04rem; font-weight: 700; color: #166534;
+    background: #ffffff; border: 1.5px solid #86efac; border-radius: 10px; padding: 14px;
+  }
+  .wish-sealed.show { display: block; }
+
+  .btn-export {
+    background: #4338ca; color: #fff; border: none; padding: 10px 18px;
+    border-radius: 8px; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+  }
+  .status-txt { font-size: 0.78rem; font-weight: 700; color: #475569; margin-left: 6px; }
+</style>
+</head>
+<body>
+
+  <nav class="top-nav" aria-label="New Year Quest Navigation">
+    <div class="nav-inner">
+      <div class="pill-group">
+        <a href="#intro" class="pill-tag p1">Quest Map</a>
+        <a href="#task1" class="pill-tag p2">Task 1: Blind Clips</a>
+        <a href="#task2" class="pill-tag p3">Task 2: Free Time</a>
+        <a href="#task3" class="pill-tag p4">Task 3: Collocations &amp; Socratic</a>
+        <a href="#magic" class="pill-tag p5">✨ Magic Question</a>
+        <a href="#finale" class="pill-tag p6">Send-Off</a>
+      </div>
+      <div class="session-controls">
+        <input type="text" id="studentName" class="student-input" value="B2 Achieved!" aria-label="Student Name">
+        <div class="stopwatch-box">
+          <span style="font-size:0.73rem;font-weight:700;color:#475569;">LIVE:</span>
+          <span id="liveTimer" class="timer-display">00:00</span>
+          <button type="button" class="btn-mini" onclick="startTimer()">Start</button>
+          <button type="button" class="btn-mini" onclick="pauseTimer()">Pause</button>
+          <button type="button" class="btn-mini" onclick="resetTimer()">Reset</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <header class="quest-banner" id="intro">
+      <h1>New Year 2027 Speaking Quest: Crack the Bands &amp; Unlock Your Wish</h1>
+      <p>Three mystery audio challenges on <strong>New Year &amp; Free Time</strong>, followed by high-level collocations, Socratic questions, and one final <strong>Magic Question</strong>. Answer it right and make a wish for 2027!</p>
+      <div class="progress-row">
+        <span class="prog-badge">Mystery Clips Identified: <span id="clipScore">0</span> / 3</span>
+        <span class="prog-badge">Magic Wish Status: <span id="wishBadge">Locked 🔒</span></span>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         TASK 1: 3 MYSTERY RECORDINGS (BAND 6, 7, 8 — SHUFFLED & HIDDEN)
+    ====================================================================== -->
+    <section id="task1" class="card">
+      <div class="mod-header">
+        <div>
+          <span class="mod-tag">Task 1 · Mystery Audio Detective (New Year &amp; Free Time)</span>
+          <h2 class="mod-title">Listen Blind &amp; Guess Each Clip's IELTS Band (6, 7, or 8)</h2>
+        </div>
+        <span class="time-chip">3 Recordings · 12 Mins</span>
+      </div>
+
+      <p style="font-size:0.93rem;margin-bottom:10px;"><strong>Examiner Question:</strong> <em>"Why do you think people place so much importance on taking a break during the New Year holidays and having free time?"</em></p>
+      <p style="font-size:0.86rem;color:#475569;margin-bottom:10px;">The three recordings below are in <strong>random order</strong>. Listen first without looking at any labels, guess <strong>Band 6</strong>, <strong>Band 7</strong>, or <strong>Band 8</strong>, then click <strong>Reveal the Level</strong> to verify!</p>
+
+      <div class="clip-grid" id="mysteryGrid">
+        <!-- Populated dynamically in shuffled order on DOMContentLoaded -->
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TASK 2: FREE TIME & NEW YEAR SPEAKING UPGRADE (LIVE PROMPT)
+    ====================================================================== -->
+    <section id="task2" class="card">
+      <div class="mod-header">
+        <div>
+          <span class="mod-tag">Task 2 · Turn a Band 7.0 Answer Into Band 8.0+ Live</span>
+          <h2 class="mod-title">Free Time &amp; New Year Speaking Challenge (8 Mins Live)</h2>
+        </div>
+        <span class="time-chip">Speaking · No Notes</span>
+      </div>
+
+      <div class="panel">
+        <p style="margin-bottom:10px;"><strong>Your Challenge:</strong> Answer both prompts aloud in 45–60 seconds each. Try to replace <em>"very important"</em>, <em>"relax and recharge"</em>, and <em>"In addition"</em> with sharper pivots and imagery:</p>
+        <ul style="margin-left:20px;font-size:0.93rem;color:#1e293b;">
+          <li style="margin-bottom:8px;"><strong>Prompt A (Free Time):</strong> Do people today still know how to spend free time without feeling guilty about productivity?</li>
+          <li><strong>Prompt B (New Year):</strong> Are New Year resolutions a useful tradition, or mostly an illusion that fades by February?</li>
+        </ul>
+        <button type="button" class="btn-reveal" style="margin-top:14px;" onclick="const p=document.getElementById('task2-answers'); p.classList.toggle('show'); this.textContent = p.classList.contains('show') ? 'Hide Possible Answers' : 'Show Possible Answers';">Show Possible Answers</button>
+        <div id="task2-answers" class="reveal-panel" style="background:#fefce8;border-left-color:#ca8a04;">
+          <p style="margin-bottom:10px;"><strong>Possible Answer — Prompt A (Free Time, Band 8.0+):</strong><br>
+          <em>"Honestly, it's becoming much harder to switch off guilt-free. With hustle culture and constant notifications, many people treat leisure as something they have to optimize—turning even a relaxing hobby into another task on a checklist. That said, those who intentionally set boundaries and unwind on their own terms usually return far sharper and more creative."</em></p>
+          <p><strong>Possible Answer — Prompt B (New Year Resolutions, Band 8.0+):</strong><br>
+          <em>"I'd say they sit somewhere in between. On the surface, a sweeping promise made at midnight often fades by February—mostly because willpower alone rarely beats daily habits. Still, the ritual itself serves as a useful psychological reset: drawing a clean line under the past year helps people step back, pick one realistic shift, and hit the ground running in January."</em></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TASK 3: ESSENTIAL COLLOCATIONS & SOCRATIC QUESTIONS
+    ====================================================================== -->
+    <section id="task3" class="card">
+      <div class="mod-header">
+        <div>
+          <span class="mod-tag">Task 3 · Essential Collocations &amp; Socratic Discussion</span>
+          <h2 class="mod-title">New Year &amp; Free-Time Toolkit + Deep Questions (15 Mins Live)</h2>
+        </div>
+        <span class="time-chip">5 Phrases · 3 Questions</span>
+      </div>
+
+      <div class="colloc-grid" style="margin-bottom:18px;">
+        <div class="colloc-card">
+          <div class="colloc-title">1. a psychological reset</div>
+          <button type="button" class="btn-ru" onclick="toggleRu('r1', this)">Translate</button>
+          <div id="r1" class="ru-gloss">психологическая перезагрузка</div>
+          <p style="font-size:0.86rem;margin-top:6px;">Upgrades <em>"a really good rest"</em> when describing holidays.</p>
+        </div>
+        <div class="colloc-card">
+          <div class="colloc-title">2. switch off guilt-free</div>
+          <button type="button" class="btn-ru" onclick="toggleRu('r2', this)">Translate</button>
+          <div id="r2" class="ru-gloss">отключиться от дел без чувства вины</div>
+          <p style="font-size:0.86rem;margin-top:6px;">Upgrades <em>"stop thinking about work or exams"</em>.</p>
+        </div>
+        <div class="colloc-card">
+          <div class="colloc-title">3. draw a clean line under</div>
+          <button type="button" class="btn-ru" onclick="toggleRu('r3', this)">Translate</button>
+          <div id="r3" class="ru-gloss">подвести черту под (прошлым годом / этапом)</div>
+          <p style="font-size:0.86rem;margin-top:6px;">Ideal for closing out December and moving into 2027.</p>
+        </div>
+        <div class="colloc-card">
+          <div class="colloc-title">4. unwind on your own terms</div>
+          <button type="button" class="btn-ru" onclick="toggleRu('r4', this)">Translate</button>
+          <div id="r4" class="ru-gloss">отдыхать по своим правилам / в своём темпе</div>
+          <p style="font-size:0.86rem;margin-top:6px;">Upgrades <em>"relax however I want"</em>.</p>
+        </div>
+        <div class="colloc-card">
+          <div class="colloc-title">5. hit the ground running</div>
+          <button type="button" class="btn-ru" onclick="toggleRu('r5', this)">Translate</button>
+          <div id="r5" class="ru-gloss">сразу активно взяться за дело</div>
+          <p style="font-size:0.86rem;margin-top:6px;">Great for starting January 2027 with momentum.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 style="color:#6b21a8;">3 Socratic Questions (Weave In At Least 2 Collocations)</h3>
+        <p style="margin-bottom:10px;"><strong>1. Paradox:</strong> Why do people often feel <em>more</em> exhausted after a busy holiday than during an ordinary workweek?</p>
+        <p style="margin-bottom:10px;"><strong>2. Identity:</strong> When you finally get a whole week of free time, do your habits reveal who you <em>actually</em> are—or who you wish you were?</p>
+        <p><strong>3. Calendar Illusion:</strong> Does changing the date from December 31 to January 1 genuinely change human behaviour, or is it just a comforting story we tell ourselves?</p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         THE MAGIC QUESTION — UNLOCK YOUR 2027 WISH!
+    ====================================================================== -->
+    <section id="magic" class="card">
+      <div class="mod-header">
+        <div>
+          <span class="mod-tag">✨ Final Boss · The Magic New Year Question</span>
+          <h2 class="mod-title">Answer Correctly to Unlock the 2027 Wish Vault!</h2>
+        </div>
+        <span class="time-chip">1 Difficult Question</span>
+      </div>
+
+      <div class="panel" style="border: 2px solid #f59e0b;">
+        <p style="font-size:1.02rem;font-weight:700;color:#0f172a;margin-bottom:10px;">
+          In idiomatic C1/C2 English, which sentence uses <u>both</u> New Year collocations accurately <u>and</u> demonstrates the exact nuanced qualification that lifts a Band 7.0 answer into Band 8.0+?
+        </p>
+
+        <button type="button" class="magic-opt" onclick="checkMagic(this, false)">
+          A) Holidays are always a psychological reset for everyone, so we can draw a clean line below 2026 and definitely hit the ground to run in January.
+        </button>
+        <button type="button" class="magic-opt" onclick="checkMagic(this, true)">
+          B) While a short break rarely solves chronic burnout on its own, it can offer a much-needed psychological reset—provided we give ourselves permission to switch off guilt-free and draw a clean line under the past year.
+        </button>
+        <button type="button" class="magic-opt" onclick="checkMagic(this, false)">
+          C) I want to unwind on my own conditions during the holidays, because this will guarantee a psychological reset with zero stress in 2027.
+        </button>
+        <button type="button" class="magic-opt" onclick="checkMagic(this, false)">
+          D) Drawing the clean line over the past year is very useful, and in addition people can switch off without guiltiness and run into the ground on January 1st.
+        </button>
+
+        <div id="magicHint" style="margin-top:8px;font-weight:700;font-size:0.9rem;"></div>
+
+        <div id="wishVault" class="wish-vault">
+          <h3 style="font-size:1.3rem;color:#92400e;">🎉 You Unlocked the Magic 2027 Wish Vault!</h3>
+          <p style="margin-top:6px;font-size:0.95rem;color:#1e293b;">Type your secret or bold wish for <strong>2027</strong> below and click <strong>Seal My Wish</strong> — and since you aced the Magic Question, your wish is officially set to come true! ✨</p>
+          <input type="password" id="wishInput" class="wish-input" placeholder="Write your secret 2027 wish here (masked with dots)..." autocomplete="off">
+          <button type="button" class="btn-wish" onclick="sealWish()">✨ Seal My Wish for 2027 ✨</button>
+          <div id="wishSealed" class="wish-sealed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         FINALE EXPORT
+    ====================================================================== -->
+    <section id="finale" class="card">
+      <div class="mod-header">
+        <div>
+          <span class="mod-tag">Quest Complete · Export Keepsake</span>
+          <h2 class="mod-title">Download  New Year 2027 Quest Certificate &amp; Wish (.TXT)</h2>
+        </div>
+        <span class="time-chip">Offline .TXT</span>
+      </div>
+      <div class="panel">
+        <button type="button" class="btn-export" onclick="downloadQuestTxt()">Download Quest Keepsake &amp; Sealed Wish (.TXT)</button>
+      </div>
+    </section>
+
+  </main>
+
+<script>
+  const clipsData = [
+    {
+      id: 'b6',
+      band: 6,
+      rate: 0.85,
+      text: "Er... yes, I think sometimes holidays are very important for people. Um, because all year they work a lot and, like, feel tired. So in New Year, they can rest and have fun with family and friends. Also they can do their hobbies and not think about work, you know? So... yes, it is good for everyone.",
+      why: "Mid-sentence fillers ('er', 'um', 'like', 'you know'), broad everyday vocabulary ('very important', 'good for everyone'), and simple repetitive clauses."
+    },
+    {
+      id: 'b7',
+      band: 7,
+      rate: 0.94,
+      text: "I believe taking a break at New Year is essential mainly because people experience a lot of stress throughout the year. Having a few days off gives them a chance to relax and recharge, spend quality time with relatives, and catch up on free-time activities they usually postpone. In addition, it marks a fresh start, so people feel more motivated when they return to work.",
+      why: "Clear and fluent with solid collocations ('relax and recharge', 'quality time'), though it relies on standard linkers ('mainly because', 'In addition') and stays fairly direct."
+    },
+    {
+      id: 'b8',
+      band: 8,
+      rate: 1.02,
+      text: "More than anything, it acts as a psychological reset. Throughout the year, people run on autopilot, so a shared holiday gives them permission to switch off guilt-free, reconnect with loved ones, and pursue low-stakes hobbies simply for pleasure. That said, what makes New Year distinct from an ordinary weekend is the collective symbolism: drawing a clean line under the past year helps us approach new goals with genuine momentum.",
+      why: "Effortless, natural pacing; seamless pivots ('More than anything', 'That said'); sharp C1 imagery ('psychological reset', 'switch off guilt-free', 'drawing a clean line under')."
+    }
+  ];
+
+  let guessedCorrect = {};
+
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+
+  function renderMysteryClips() {
+    const grid = document.getElementById('mysteryGrid');
+    const shuffled = shuffle([...clipsData]);
+    const labels = ['Mystery Recording A', 'Mystery Recording B', 'Mystery Recording C'];
+    grid.innerHTML = '';
+    shuffled.forEach((c, idx) => {
+      const div = document.createElement('div');
+      div.className = 'mystery-card';
+      div.innerHTML = `
+        <div>
+          <h3>🎧 ${labels[idx]}</h3>
+          <div style="display:flex;align-items:center;gap:6px;margin:10px 0;">
+            <button type="button" class="btn-play" onclick="playMystery('${c.id}', ${c.rate}, this)">▶ Play Audio</button>
+            <button type="button" class="btn-mini" onclick="stopAudio()">■ Stop</button>
+            <span class="status-txt" id="st-${c.id}"></span>
+          </div>
+          <p style="font-size:0.84rem;font-weight:700;color:#334155;margin:8px 0 6px;">Guess the level:</p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-guess" onclick="guessBand('${c.id}', 6, ${c.band}, this)">Band 6</button>
+            <button type="button" class="btn-guess" onclick="guessBand('${c.id}', 7, ${c.band}, this)">Band 7</button>
+            <button type="button" class="btn-guess" onclick="guessBand('${c.id}', 8, ${c.band}, this)">Band 8</button>
+          </div>
+          <div id="gf-${c.id}" style="font-size:0.82rem;font-weight:700;margin-top:6px;"></div>
+        </div>
+        <div>
+          <button type="button" class="btn-reveal" onclick="document.getElementById('rev-${c.id}').classList.toggle('show')">Reveal the Level</button>
+          <div id="rev-${c.id}" class="reveal-panel">
+            <strong>Official Level: Band ${c.band}</strong><br>
+            <span style="color:#334155;">${c.why}</span>
+            <p style="margin-top:6px;font-style:italic;color:#0f172a;">"${c.text}"</p>
+          </div>
+        </div>
+      `;
+      grid.appendChild(div);
+    });
+  }
+
+  function stopAudio() {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    clipsData.forEach(c => {
+      const el = document.getElementById('st-' + c.id);
+      if (el) el.textContent = '';
+    });
+  }
+
+  function playMystery(id, rate) {
+    stopAudio();
+    const item = clipsData.find(x => x.id === id);
+    if (!item || !('speechSynthesis' in window)) return;
+    const u = new SpeechSynthesisUtterance(item.text);
+    u.lang = 'en-GB';
+    u.rate = rate;
+    const st = document.getElementById('st-' + id);
+    if (st) st.textContent = 'Playing...';
+    u.onend = () => { if (st) st.textContent = 'Done'; };
+    window.speechSynthesis.speak(u);
+  }
+
+  function guessBand(id, picked, actual, btn) {
+    btn.parentElement.querySelectorAll('.btn-guess').forEach(b => b.classList.remove('correct', 'wrong'));
+    const fb = document.getElementById('gf-' + id);
+    if (picked === actual) {
+      btn.classList.add('correct');
+      fb.textContent = 'Spot on! That is Band ' + actual + '.';
+      fb.style.color = '#15803d';
+      guessedCorrect[id] = true;
+    } else {
+      btn.classList.add('wrong');
+      fb.textContent = 'Close — listen to the pacing and linkers, then try again!';
+      fb.style.color = '#b91c1c';
+    }
+    document.getElementById('clipScore').textContent = Object.keys(guessedCorrect).length;
+  }
+
+  function toggleRu(id, btn) {
+    const open = document.getElementById(id).classList.toggle('show');
+    btn.textContent = open ? 'Hide' : 'Translate';
+  }
+
+  let wishUnlocked = false;
+  let sealedWishText = '';
+
+  function checkMagic(btn, isCorrect) {
+    document.querySelectorAll('.magic-opt').forEach(b => b.classList.remove('win', 'miss'));
+    const hint = document.getElementById('magicHint');
+    if (isCorrect) {
+      btn.classList.add('win');
+      hint.textContent = 'BRILLIANT! All collocations are exact ("draw a clean line under", "switch off guilt-free") and hedged smoothly ("rarely... provided...").';
+      hint.style.color = '#15803d';
+      wishUnlocked = true;
+      document.getElementById('wishVault').classList.add('unlocked');
+      document.getElementById('wishBadge').textContent = 'Unlocked! ✨';
+    } else {
+      btn.classList.add('miss');
+      hint.textContent = 'Not quite! Watch for preposition errors ("below/over", "conditions", "guiltiness", "run into the ground") and absolute words ("always", "guarantee"). Try again!';
+      hint.style.color = '#b91c1c';
+    }
+  }
+
+  function sealWish() {
+    const input = document.getElementById('wishInput');
+    const val = input.value.trim();
+    if (!val) return;
+    sealedWishText = '[SEALED IN SECRET VAULT]';
+    input.value = '';
+    input.disabled = true;
+    input.placeholder = '🔒 Sealed and hidden from all eyes';
+    const out = document.getElementById('wishSealed');
+    out.innerHTML = '✨ Your secret wish is sealed inside the 2027 vault — hidden from all eyes so it comes true! ✨';
+    out.classList.add('show');
+  }
+
+  let liveSec = 0, liveId = null;
+  function fmt(s) { return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }
+  function startTimer() { if (liveId) return; liveId = setInterval(() => { liveSec++; document.getElementById('liveTimer').textContent = fmt(liveSec); }, 1000); }
+  function pauseTimer() { clearInterval(liveId); liveId = null; }
+  function resetTimer() { pauseTimer(); liveSec = 0; document.getElementById('liveTimer').textContent = '00:00'; }
+
+  function downloadQuestTxt() {
+    const content = [
+      '================================================================',
+      ' NEW YEAR 2027 SPEAKING QUEST — KEEPSAKE & WISH',
+      '================================================================',
+      'Student: ' + (document.getElementById('studentName').value.trim() || '--'),
+      'Mystery Clips Identified Correctly: ' + Object.keys(guessedCorrect).length + ' / 3',
+      'Magic Question: ' + (wishUnlocked ? 'SOLVED! Wish Vault Unlocked.' : 'In progress'),
+      '2027 Wish: ' + (sealedWishText ? '[SEALED IN SECRET VAULT — kept private so it comes true!]' : '[Not sealed yet]'),
+      '',
+      'ESSENTIAL NEW YEAR COLLOCATIONS:',
+      '- a psychological reset',
+      '- switch off guilt-free',
+      '- draw a clean line under',
+      '- unwind on your own terms',
+      '- hit the ground running',
+      '================================================================'
+    ].join('\n');
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'New_Year_2027_Speaking_Quest.txt';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  document.addEventListener('DOMContentLoaded', renderMysteryClips);
+</script>
+</body>
+</html>
